@@ -2778,3 +2778,5 @@ document.addEventListener("DOMContentLoaded", () => {
     bindAdminForms();
   }
 });
+
+    document.querySelectorAll('.footer-inner').forEach(function (f) { var p = document.createElement('p'); p.className = 'footer-legal'; p.textContent = '© 2026 OH WAU PATITAS LLC'; f.appendChild(p); });
