@@ -12,10 +12,48 @@
       const DROP_OFF_NOTE_EN = "Drop-off address is confirmed when we reply.";
       const DROP_OFF_NOTE_ES = "Confirmamos la dirección de entrega cuando contestemos.";
 
-      // Promo codes: code → percent off the visit. First-groom code is for new clients only.
+      // Promo codes. pct = percent off, off = dollars off, package = no money off today
+      // (the deal is applied later), until = last day the code works (YYYY-MM-DD).
+      // en / es = the note the client sees ($AMT is replaced with the discount).
       const PROMO_CODES = {
-        WELCOME10: 10,
+        WELCOME10: {
+          pct: 10,
+          en: "WELCOME10: 10% off your first groom (−$AMT). For new clients.",
+          es: "WELCOME10: 10% de descuento en tu primer grooming (−$AMT). Para clientes nuevos.",
+        },
+        // Holiday test, group A (texted to past clients)
+        GROOM4FREE: {
+          package: true,
+          until: "2026-12-31",
+          en: "GROOM4FREE: book 3 grooms and your 4th is FREE. We'll set up your 4 dates when we reply.",
+          es: "GROOM4FREE: reserva 3 groomings y el 4.º es GRATIS. Coordinamos las 4 fechas cuando te contestemos.",
+        },
+        // Holiday test, group B (texted to past clients)
+        HOLIDAY25: {
+          off: 25,
+          until: "2026-12-31",
+          en: "HOLIDAY25: $25 off your December groom (−$AMT).",
+          es: "HOLIDAY25: $25 de descuento en tu grooming de diciembre (−$AMT).",
+        },
+        // Public code for social media posts
+        PAWLIDAYS25: {
+          off: 25,
+          until: "2026-12-31",
+          en: "PAWLIDAYS25: $25 off your holiday groom (−$AMT).",
+          es: "PAWLIDAYS25: $25 de descuento en tu grooming navideño (−$AMT).",
+        },
       };
+
+      function activePromo(code) {
+        const promo = PROMO_CODES[code];
+        if (!promo) return null;
+        if (promo.until) {
+          const now = new Date();
+          const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+          if (today > promo.until) return null;
+        }
+        return promo;
+      }
 
       const PRICES = {
         bath: { xs: 45, s: 55, m: 70, l: 85, xl: 100 },
@@ -114,8 +152,7 @@
           summaryMobile: "VISIT · SIZE · SERVICE",
           promo: "Promo code",
           promoPh: "e.g. WELCOME10",
-          promoOk: "WELCOME10: 10% off your first groom (−$AMT). For new clients.",
-          promoBad: "That code isn’t valid. Check the spelling and try again.",
+          promoBad: "That code isn’t valid or has expired. Check the spelling and try again.",
         },
         es: {
           kicker: "Estimado de grooming",
@@ -168,8 +205,7 @@
           dropoff: "Entrega",
           promo: "Código de descuento",
           promoPh: "ej. WELCOME10",
-          promoOk: "WELCOME10: 10% de descuento en tu primer grooming (−$AMT). Para clientes nuevos.",
-          promoBad: "Ese código no es válido. Revisa cómo lo escribiste e intenta de nuevo.",
+          promoBad: "Ese código no es válido o ya venció. Revisa cómo lo escribiste e intenta de nuevo.",
         },
       };
 
@@ -231,9 +267,10 @@
         if (!note) return;
         const p = pack();
         const typed = promoInput();
+        const promo = activePromo(typed);
         if (!typed) note.textContent = "";
-        else if (quote?.promoCode) note.textContent = p.promoOk.replace("AMT", String(quote.promoOff));
-        else if (PROMO_CODES[typed]) note.textContent = "";
+        else if (quote?.promoCode && promo) note.textContent = promo[lang() === "es" ? "es" : "en"].replace("AMT", String(quote.promoOff));
+        else if (promo) note.textContent = "";
         else note.textContent = p.promoBad;
       }
 
@@ -248,8 +285,12 @@
         const drop = visitType === "dropoff" ? DROP_OFF_DISCOUNT : 0;
         const beforePromo = Math.max(0, base + addons + travel - drop);
         const promoCode = promoInput();
-        const promoPct = PROMO_CODES[promoCode] || 0;
-        const promoOff = Math.round((beforePromo * promoPct) / 100);
+        const promo = activePromo(promoCode);
+        const promoOff = !promo
+          ? 0
+          : promo.pct
+            ? Math.round((beforePromo * promo.pct) / 100)
+            : Math.min(beforePromo, promo.off || 0);
         const subtotal = beforePromo - promoOff;
         const fee = Math.round(subtotal * CARD_FEE_RATE);
         return {
@@ -261,7 +302,7 @@
           addonsTotal: addons,
           travel,
           drop,
-          promoCode: promoPct ? promoCode : "",
+          promoCode: promo ? promoCode : "",
           promoOff,
           card: subtotal,
           cash: Math.max(0, subtotal - fee),
@@ -380,7 +421,7 @@
           promoCode: quote.promoCode,
           promoDiscount: quote.promoOff,
           // The sheet has fixed columns, so the code also rides along in Notes.
-          notes: [quote.promoCode ? `PROMO ${quote.promoCode} (−$${quote.promoOff})` : "", field("notes").value.trim()]
+          notes: [quote.promoCode ? `PROMO ${quote.promoCode}${quote.promoOff ? ` (−$${quote.promoOff})` : " (4th groom free)"}` : "", field("notes").value.trim()]
             .filter(Boolean)
             .join(" · "),
           createdAt: new Date().toISOString(),
