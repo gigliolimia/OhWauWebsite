@@ -4,7 +4,7 @@
          Leave DRAFT = true until you have real competitor quotes.
       */
       const DRAFT = true;
-      const REQUEST_URL = "";
+      const REQUEST_URL = "https://script.google.com/macros/s/AKfycbx0o566JSri7i_P2A850Po45BzWz727LXxqfgOTzA2jSJ72PqJvMtbOc8P77hj1hIw/exec";
 
       const CARD_FEE_RATE = 0.03;
       const DROP_OFF_DISCOUNT = 12;
