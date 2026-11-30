@@ -81,6 +81,10 @@
                   <option value="chihuahua">Chihuahua</option>
                 </select>
               </label>
+              <label data-breed-other hidden
+                ><span data-est="breedOther">Which breed is your pup?</span>
+                <input name="breedOther" autocomplete="off" data-est-placeholder="breedOtherPh" />
+              </label>
               <label
                 ><span data-est="size">Size</span>
                 <select name="pupSize" id="est-size" required>
@@ -120,6 +124,25 @@
                 <label class="check"><input type="checkbox" name="addon" value="teeth" /> <span data-est="addonTeeth">Teeth Brushing &amp; Breath Spray</span></label>
                 <label class="check"><input type="checkbox" name="addon" value="facial" /> <span data-est="addonFacial">Berry Facial</span></label>
                 <label class="check"><input type="checkbox" name="addon" value="shampoo" /> <span data-est="addonShampoo">Enhanced Shampoo &amp; Conditioner</span></label>
+                <label class="check"><input type="checkbox" name="addon" value="deshed" /> <span data-est="addonDeshed">De-shedding Treatment</span></label>
+                <label class="check"><input type="checkbox" name="addon" value="dematting" /> <span data-est="addonDematting">Dematting</span></label>
+                <label class="check"><input type="checkbox" name="addon" value="flea" /> <span data-est="addonFlea">Flea Treatment</span></label>
+                <label class="check"><input type="checkbox" name="addon" value="whiteMask" /> <span data-est="addonWhiteMask">White Coat Brightening Mask</span></label>
+                <label class="check"><input type="checkbox" name="addon" value="shineMask" /> <span data-est="addonShineMask">Shine Hair Mask</span></label>
+                <p class="empty" data-addon-visit-note></p>
+              </fieldset>
+
+              <fieldset class="est-addons">
+                <legend data-est="accomTitle">Special accommodations</legend>
+                <p class="empty" data-est="accomLead">Tell us what helps your pup feel safe and comfortable.</p>
+                <label class="check"><input type="checkbox" name="accom" value="anxious" /> <span data-est="accomAnxious">Nervous or anxious</span></label>
+                <label class="check"><input type="checkbox" name="accom" value="senior" /> <span data-est="accomSenior">Senior pup</span></label>
+                <label class="check"><input type="checkbox" name="accom" value="puppy" /> <span data-est="accomPuppy">Puppy (first grooms)</span></label>
+                <label class="check"><input type="checkbox" name="accom" value="breaks" /> <span data-est="accomBreaks">Needs breaks or can’t stand for long</span></label>
+                <label class="check"><input type="checkbox" name="accom" value="medical" /> <span data-est="accomMedical">Medical condition or sensitive skin</span></label>
+                <label class="check"><input type="checkbox" name="accom" value="nips" /> <span data-est="accomNips">May nip or bite (muzzle OK)</span></label>
+                <label class="check"><input type="checkbox" name="accom" value="dogs" /> <span data-est="accomDogs">Doesn’t get along with other dogs</span></label>
+                <label><span data-est="accomMore">Anything else we should know?</span> <textarea name="accomNotes" rows="2" data-est-placeholder="accomMorePh"></textarea></label>
               </fieldset>
 
               <div class="est-grid" id="request">
@@ -137,7 +160,14 @@
                   </select>
                 </label>
                 <label><span data-est="date">Preferred date</span> <input name="date" type="date" /></label>
-                <label><span data-est="time">Preferred time</span> <input name="time" type="time" /></label>
+                <label
+                  ><span data-est="timeFrom">Available from</span>
+                  <select name="timeFrom" data-time-select></select>
+                </label>
+                <label
+                  ><span data-est="timeTo">Until</span>
+                  <select name="timeTo" data-time-select></select>
+                </label>
               </div>
               <label><span data-est="notes">Notes</span> <textarea name="notes" rows="3" data-est-placeholder="notesPh"></textarea></label>
               <label
@@ -145,9 +175,27 @@
                 <input name="promo" id="est-promo" autocomplete="off" autocapitalize="characters" data-est-placeholder="promoPh" />
               </label>
               <p class="empty" data-promo-note aria-live="polite"></p>
+              <section class="est-steps" aria-labelledby="est-steps-title">
+                <h3 id="est-steps-title" data-est="stepsTitle">How booking works</h3>
+                <ol>
+                  <li data-est="step1">Get your estimate and send your request.</li>
+                  <li data-est="step2">We text you to confirm the day, time and address.</li>
+                  <li data-est="step3">Pay a small deposit to lock in your spot. It goes toward your total.</li>
+                  <li data-est="step4">We text you a “you’re all set!” confirmation.</li>
+                  <li data-est="step5">On groom day, pay the rest plus any add-ons. Tips are always appreciated!</li>
+                </ol>
+                <h3 data-est="policyTitle">Our policies</h3>
+                <ul>
+                  <li data-est="policyDeposit">Deposit: a small deposit is needed to book. It goes toward your final price.</li>
+                  <li data-est="policyCancel">Cancellations: please cancel at least 5 hours before your appointment, or the deposit is not refunded.</li>
+                  <li data-est="policyLate">Late pickup (drop-off): a $50 fee applies if pickup is more than 15 minutes late.</li>
+                  <li data-est="policyMatch">Price match: show us a lower quote from an active grooming business, and we’ll match it plus give you an extra discount.</li>
+                  <li data-est="policyDiscounts">Discounts: 10% off your first groom, and 10% off every visit for veterans, teachers and medical staff with ID.</li>
+                </ul>
+              </section>
               <label class="check">
                 <input name="disclosure" type="checkbox" required />
-                <span data-est="disclosureAgree">I have read and agree to the grooming disclosure.</span>
+                <span data-est="disclosureAgree">I have read and agree to the grooming disclosure and booking policies.</span>
               </label>
               <p class="empty" data-est="disclosureBody">
                 I understand grooming involves bathing, clipping, and handling. I confirm my pet is reasonably healthy, current on vaccines as required, and I accept that coats, skin, and behavior can affect the result. Oh Wau, Patitas! is not liable for pre-existing conditions revealed during grooming. I agree to be present or reachable during the visit.

@@ -1,105 +1,92 @@
-/* Paw walk: a dog's trail of real paw prints (from Laura's photos) that winds
-   down the page behind the content. Prints appear step by step as you scroll,
-   like a pup walking ahead of you. Left and right feet alternate, the way a
-   dog really walks. */
+/* Paw walk: an invisible pup wanders around the screen behind the content,
+   leaving real paw prints (made from Laura's photos) that slowly fade away.
+   Left and right feet take turns, and the pup turns, stops to sniff and
+   changes direction on its own, so it looks like a dog is walking around. */
 (function () {
   const PAW_SRC = "images/paw-print-real.png?v=1";
-  const STEP = 64; // px between steps along the path
-  const SIDE = 20; // px between left and right feet
-  const SIZE = 34; // px width of one print
+  const SIZE = 30; // px width of one print
+  const STRIDE = 46; // px between steps
+  const SIDE = 11; // px between left and right feet
+  const STEP_MS = 420; // time between steps
+  const FADE_MS = 6500; // how long a print stays before it fades away
 
-  function build() {
-    document.querySelector(".paw-walk")?.remove();
+  function start() {
+    if (document.querySelector(".paw-walk")) return;
     const layer = document.createElement("div");
     layer.className = "paw-walk";
     layer.setAttribute("aria-hidden", "true");
+    document.body.appendChild(layer);
 
-    const pageH = Math.max(document.documentElement.scrollHeight, window.innerHeight);
-    const pageW = document.documentElement.clientWidth;
-    const lane = Math.min(pageW * 0.34, 360); // how far the path swings side to side
-    const center = pageW * (pageW < 700 ? 0.82 : 0.5);
-    const swing = pageW < 700 ? pageW * 0.1 : lane;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const W = () => document.documentElement.clientWidth;
+    const H = () => window.innerHeight;
 
-    // A gentle winding path: x(y) = center + swing * sin(...)
-    const pathX = (y) => center + swing * Math.sin(y / 520) * Math.cos(y / 1900);
-
-    const prints = [];
-    let y = 120;
+    // The pup's position and the direction it faces (radians, 0 = right)
+    let x = W() * 0.15;
+    let y = H() * 0.75;
+    let heading = -0.6;
+    let turn = 0; // how much it is turning each step
     let foot = 0;
-    while (y < pageH - 80) {
-      const x = pathX(y);
-      const dx = pathX(y + 1) - x; // direction of travel
-      const heading = (Math.atan2(1, dx) * 180) / Math.PI - 90; // 0 = straight down
-      const left = foot % 2 === 0 ? -1 : 1;
-      // Perpendicular offset to the left or right of the path
-      const nx = Math.cos((heading * Math.PI) / 180);
-      const ny = Math.sin((heading * Math.PI) / 180);
-      const px = x + nx * SIDE * left;
-      const py = y + ny * SIDE * left;
-      // Left and right feet alternate, toes turned out a little
-      prints.push({ x: px, y: py, rot: heading + 180 + left * 9 });
-      y += STEP;
-      foot += 1;
-    }
+    let pause = 0; // steps left to stand still (sniffing around)
 
-    const els = prints.map((p) => {
+    function step() {
+      if (pause > 0) {
+        pause -= 1;
+        return;
+      }
+      // Wander: slowly change how much it turns, sometimes stop to sniff
+      turn += (Math.random() - 0.5) * 0.18;
+      turn = Math.max(-0.22, Math.min(0.22, turn));
+      heading += turn;
+      if (Math.random() < 0.015) pause = 3 + Math.floor(Math.random() * 4);
+
+      // Turn back toward the middle near the edges of the screen
+      const margin = 60;
+      if (x < margin || x > W() - margin || y < margin || y > H() - margin) {
+        const toCenter = Math.atan2(H() / 2 - y, W() / 2 - x);
+        const diff = Math.atan2(Math.sin(toCenter - heading), Math.cos(toCenter - heading));
+        heading += diff * 0.35;
+        turn *= 0.5;
+      }
+
+      x += Math.cos(heading) * STRIDE;
+      y += Math.sin(heading) * STRIDE;
+
+      const side = foot % 2 === 0 ? -1 : 1;
+      foot += 1;
+      const px = x + Math.cos(heading + Math.PI / 2) * SIDE * side;
+      const py = y + Math.sin(heading + Math.PI / 2) * SIDE * side;
+      // The paw image points up; turn it to face where the pup is going
+      const rot = (heading * 180) / Math.PI + 90 + side * 8;
+
       const img = document.createElement("img");
       img.src = PAW_SRC;
       img.alt = "";
-      img.className = "paw-walk-print" + (p.hind ? " is-hind" : "");
-      img.style.left = `${p.x - SIZE / 2}px`;
-      img.style.top = `${p.y}px`;
-      img.style.setProperty("--rot", `${p.rot}deg`);
+      img.className = "paw-walk-print";
+      img.style.left = `${px - SIZE / 2}px`;
+      img.style.top = `${py - SIZE / 2}px`;
+      img.style.setProperty("--rot", `${rot}deg`);
       layer.appendChild(img);
-      return { el: img, y: p.y, shown: false };
-    });
+      if (reduce) {
+        img.classList.add("is-shown");
+        return;
+      }
+      requestAnimationFrame(() => img.classList.add("is-shown"));
+      window.setTimeout(() => img.classList.add("is-fading"), FADE_MS);
+      window.setTimeout(() => img.remove(), FADE_MS + 1600);
+    }
 
-    document.body.appendChild(layer);
-    layer.style.height = `${pageH}px`;
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      els.forEach((p) => p.el.classList.add("is-shown"));
+      // No movement: leave a short, still trail
+      for (let i = 0; i < 10; i += 1) step();
       return;
     }
 
-    let queue = [];
-    let walking = false;
-    function walk() {
-      const next = queue.shift();
-      if (!next) {
-        walking = false;
-        return;
-      }
-      next.el.classList.add("is-shown");
-      window.setTimeout(walk, 70);
-    }
-    function reveal() {
-      const edge = window.scrollY + window.innerHeight * 0.9;
-      els.forEach((p) => {
-        if (!p.shown && p.y < edge) {
-          p.shown = true;
-          queue.push(p);
-        }
-      });
-      if (!walking && queue.length) {
-        walking = true;
-        walk();
-      }
-    }
-    reveal();
-    window.addEventListener("scroll", reveal, { passive: true });
-  }
-
-  let timer;
-  function start() {
-    build();
-    // Rebuild if the page size changes (images loading, rotating a phone)
-    window.addEventListener("resize", () => {
-      clearTimeout(timer);
-      timer = setTimeout(build, 300);
+    let timer = window.setInterval(step, STEP_MS);
+    document.addEventListener("visibilitychange", () => {
+      window.clearInterval(timer);
+      if (!document.hidden) timer = window.setInterval(step, STEP_MS);
     });
-    window.addEventListener("load", () => setTimeout(build, 50));
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

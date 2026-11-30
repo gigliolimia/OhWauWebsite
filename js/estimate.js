@@ -67,7 +67,18 @@
         teeth: 18,
         facial: 20,
         shampoo: 15,
+        dematting: 15,
+        // null = priced at the visit (shown as "priced at your visit")
+        deshed: null,
+        flea: null,
+        whiteMask: null,
+        shineMask: null,
       };
+      // Hours people can pick for their time window (24-hour clock)
+      const TIME_FROM_HOUR = 7;
+      const TIME_TO_HOUR = 21;
+      const DEFAULT_FROM = 14; // 2 PM
+      const DEFAULT_TO = 21; // 9 PM
       /* ========== END EDIT THIS ========== */
 
       const BREEDS = [
@@ -131,7 +142,7 @@
           time: "Preferred time",
           notes: "Notes",
           notesPh: "Temperament, haircut, anything we should know",
-          disclosureAgree: "I have read and agree to the grooming disclosure.",
+          disclosureAgree: "I have read and agree to the grooming disclosure and booking policies.",
           disclosureBody:
             "I understand grooming involves bathing, clipping, and handling. I confirm my pet is reasonably healthy, current on vaccines as required, and I accept that coats, skin, and behavior can affect the result. Oh Wau, Patitas! is not liable for pre-existing conditions revealed during grooming. I agree to be present or reachable during the visit.",
           send: "Send request",
@@ -153,6 +164,41 @@
           promo: "Promo code",
           promoPh: "e.g. WELCOME10",
           promoBad: "That code isn’t valid or has expired. Check the spelling and try again.",
+          breedOther: "Which breed is your pup?",
+          breedOtherPh: "e.g. Goldendoodle, mixed, not sure",
+          addonDeshed: "De-shedding Treatment",
+          addonDematting: "Dematting",
+          addonFlea: "Flea Treatment",
+          addonWhiteMask: "White Coat Brightening Mask",
+          addonShineMask: "Shine Hair Mask",
+          addonAtVisit: "priced at your visit",
+          addonVisitNote: "Some add-ons you picked are priced at your visit, so they aren’t in the estimate yet.",
+          accomTitle: "Special accommodations",
+          accomLead: "Tell us what helps your pup feel safe and comfortable.",
+          accomAnxious: "Nervous or anxious",
+          accomSenior: "Senior pup",
+          accomPuppy: "Puppy (first grooms)",
+          accomBreaks: "Needs breaks or can’t stand for long",
+          accomMedical: "Medical condition or sensitive skin",
+          accomNips: "May nip or bite (muzzle OK)",
+          accomDogs: "Doesn’t get along with other dogs",
+          accomMore: "Anything else we should know?",
+          accomMorePh: "Fears, health notes, what calms them down",
+          timeFrom: "Available from",
+          timeTo: "Until",
+          timeBad: "Pick an end time that comes after the start time.",
+          stepsTitle: "How booking works",
+          step1: "Get your estimate and send your request.",
+          step2: "We text you to confirm the day, time and address.",
+          step3: "Pay a small deposit to lock in your spot. It goes toward your total.",
+          step4: "We text you a “you’re all set!” confirmation.",
+          step5: "On groom day, pay the rest plus any add-ons. Tips are always appreciated!",
+          policyTitle: "Our policies",
+          policyDeposit: "Deposit: a small deposit is needed to book. It goes toward your final price.",
+          policyCancel: "Cancellations: please cancel at least 5 hours before your appointment, or the deposit is not refunded.",
+          policyLate: "Late pickup (drop-off): a $50 fee applies if pickup is more than 15 minutes late.",
+          policyMatch: "Price match: show us a lower quote from an active grooming business, and we’ll match it plus give you an extra discount.",
+          policyDiscounts: "Discounts: 10% off your first groom, and 10% off every visit for veterans, teachers and medical staff with ID.",
         },
         es: {
           kicker: "Estimado de grooming",
@@ -185,7 +231,7 @@
           time: "Hora preferida",
           notes: "Notas",
           notesPh: "Temperamento, corte, lo que debamos saber",
-          disclosureAgree: "Leí y acepto la divulgación de grooming.",
+          disclosureAgree: "Leí y acepto la divulgación de grooming y las políticas de reserva.",
           disclosureBody:
             "Entiendo que el grooming incluye baño, corte y manejo. Confirmo que mi mascota está razonablemente sana, al día en vacunas según se requiera, y acepto que el pelaje, la piel y el carácter pueden afectar el resultado. Oh Wau, Patitas! no responde por condiciones preexistentes que aparezcan durante el grooming. Acepto estar presente o localizable durante la visita.",
           send: "Enviar solicitud",
@@ -206,6 +252,41 @@
           promo: "Código de descuento",
           promoPh: "ej. WELCOME10",
           promoBad: "Ese código no es válido o ya venció. Revisa cómo lo escribiste e intenta de nuevo.",
+          breedOther: "¿De qué raza es tu peludo?",
+          breedOtherPh: "ej. Goldendoodle, mezcla, no sé",
+          addonDeshed: "Tratamiento para muda de pelo",
+          addonDematting: "Desenredado de nudos",
+          addonFlea: "Tratamiento contra pulgas",
+          addonWhiteMask: "Mascarilla para pelo blanco",
+          addonShineMask: "Mascarilla de brillo",
+          addonAtVisit: "precio en tu visita",
+          addonVisitNote: "Algunos extras que elegiste se cotizan en tu visita, así que aún no están en el estimado.",
+          accomTitle: "Necesidades especiales",
+          accomLead: "Cuéntanos qué ayuda a tu peludo a sentirse seguro y cómodo.",
+          accomAnxious: "Nervioso o ansioso",
+          accomSenior: "Perrito mayor",
+          accomPuppy: "Cachorro (primeros groomings)",
+          accomBreaks: "Necesita descansos o no aguanta mucho de pie",
+          accomMedical: "Condición médica o piel sensible",
+          accomNips: "Puede morder (acepta bozal)",
+          accomDogs: "No se lleva bien con otros perros",
+          accomMore: "¿Algo más que debamos saber?",
+          accomMorePh: "Miedos, salud, qué lo calma",
+          timeFrom: "Disponible desde",
+          timeTo: "Hasta",
+          timeBad: "Elige una hora final después de la hora de inicio.",
+          stepsTitle: "Cómo reservar",
+          step1: "Calcula tu estimado y envía tu solicitud.",
+          step2: "Te escribimos para confirmar el día, la hora y la dirección.",
+          step3: "Pagas un pequeño depósito para apartar tu cita. Se descuenta de tu total.",
+          step4: "Te enviamos un mensaje de “¡todo listo!”.",
+          step5: "El día del grooming pagas el resto más los extras. ¡Las propinas siempre se agradecen!",
+          policyTitle: "Nuestras políticas",
+          policyDeposit: "Depósito: se necesita un pequeño depósito para reservar. Se descuenta de tu precio final.",
+          policyCancel: "Cancelaciones: cancela al menos 5 horas antes de tu cita, o el depósito no se devuelve.",
+          policyLate: "Recogida tarde (entrega): se cobra $50 si recoges a tu peludo más de 15 minutos tarde.",
+          policyMatch: "Igualamos precios: muéstranos una cotización más baja de un negocio de grooming activo, y la igualamos con un descuento extra.",
+          policyDiscounts: "Descuentos: 10% en tu primer grooming, y 10% en cada visita para veteranos, maestros y personal médico con identificación.",
         },
       };
 
@@ -235,6 +316,41 @@
         serviceSel.options[0].textContent = lang() === "es" ? "Baño y secado" : "Bath & Blow-Out";
         serviceSel.options[1].textContent = lang() === "es" ? "Corte según raza" : "Breed-Specific Haircut";
         serviceSel.options[2].textContent = lang() === "es" ? "Cepillado" : "Brush-Out";
+        fillTimes();
+      }
+
+      function hourLabel(h) {
+        const ampm = h < 12 ? "AM" : "PM";
+        const hh = h % 12 || 12;
+        return `${hh}:00 ${ampm}`;
+      }
+
+      function fillTimes() {
+        form.querySelectorAll("[data-time-select]").forEach((sel) => {
+          const keep = sel.value;
+          let html = "";
+          for (let h = TIME_FROM_HOUR; h <= TIME_TO_HOUR; h += 1) html += `<option value="${h}">${hourLabel(h)}</option>`;
+          sel.innerHTML = html;
+          sel.value = keep || String(sel.name === "timeFrom" ? DEFAULT_FROM : DEFAULT_TO);
+        });
+      }
+
+      function timeWindow() {
+        const from = Number(field("timeFrom")?.value);
+        const to = Number(field("timeTo")?.value);
+        if (!from || !to) return "";
+        return `${hourLabel(from)} – ${hourLabel(to)}`;
+      }
+
+      function showBreedOther() {
+        const box = form.querySelector("[data-breed-other]");
+        if (box) box.hidden = field("breed")?.value !== "other";
+      }
+
+      function selectedAccommodations() {
+        return [...form.querySelectorAll("[name=accom]:checked")].map(
+          (el) => el.closest("label")?.textContent.trim() || el.value,
+        );
       }
 
       function applyEstimateCopy() {
@@ -281,6 +397,7 @@
         const base = PRICES[service]?.[size];
         if (!base) return null;
         const addons = selectedAddons().reduce((sum, id) => sum + (ADDON_PRICES[id] || 0), 0);
+        const visitPriced = selectedAddons().some((id) => ADDON_PRICES[id] == null);
         const travel = visitType === "mobile" ? MOBILE_TRAVEL_FEE : 0;
         const drop = visitType === "dropoff" ? DROP_OFF_DISCOUNT : 0;
         const beforePromo = Math.max(0, base + addons + travel - drop);
@@ -304,6 +421,7 @@
           drop,
           promoCode: promo ? promoCode : "",
           promoOff,
+          visitPriced,
           card: subtotal,
           cash: Math.max(0, subtotal - fee),
           fee,
@@ -314,6 +432,9 @@
         const p = pack();
         const quote = estimate();
         showPromoNote(quote);
+        showBreedOther();
+        const visitNote = document.querySelector("[data-addon-visit-note]");
+        if (visitNote) visitNote.textContent = quote?.visitPriced ? p.addonVisitNote : "";
         const dropNote = document.querySelector("[data-drop-note]");
         dropNote.textContent = field("visitType").value === "dropoff" ? (lang() === "es" ? DROP_OFF_NOTE_ES : DROP_OFF_NOTE_EN) : "";
         const hair = document.querySelector("[data-haircut-note]");
@@ -364,7 +485,7 @@
         const addon = form.querySelector(`[name=addon][value="${service}"]`);
         if (service && addon) addon.checked = true;
         if (date && field("date")) field("date").value = date;
-        if (time && field("time")) field("time").value = time;
+        if (time && field("timeFrom")) field("timeFrom").value = String(parseInt(time, 10) || DEFAULT_FROM);
         if (visit && form.querySelector(`[name=visitType][value="${visit}"]`)) {
           form.querySelector(`[name=visitType][value="${visit}"]`).checked = true;
         }
@@ -389,6 +510,10 @@
           note.textContent = p.needService;
           return;
         }
+        if (Number(field("timeTo").value) <= Number(field("timeFrom").value)) {
+          note.textContent = p.timeBad;
+          return;
+        }
         if (!field("disclosure").checked) {
           note.textContent = p.disclosureAgree;
           return;
@@ -402,7 +527,10 @@
           lang: lang(),
           visitType: quote.visitType,
           breed: field("breed").value,
-          breedLabel: field("breed").selectedOptions[0].textContent,
+          breedLabel:
+            field("breed").value === "other" && field("breedOther").value.trim()
+              ? field("breedOther").value.trim()
+              : field("breed").selectedOptions[0].textContent,
           size: quote.size,
           coat: field("coat").value,
           service: quote.service,
@@ -417,11 +545,17 @@
           email: field("email").value.trim(),
           regionId: field("regionId").value,
           date: field("date").value,
-          time: field("time").value,
+          time: timeWindow(),
           promoCode: quote.promoCode,
           promoDiscount: quote.promoOff,
           // The sheet has fixed columns, so the code also rides along in Notes.
-          notes: [quote.promoCode ? `PROMO ${quote.promoCode}${quote.promoOff ? ` (−$${quote.promoOff})` : " (4th groom free)"}` : "", field("notes").value.trim()]
+          notes: [
+            quote.promoCode ? `PROMO ${quote.promoCode}${quote.promoOff ? ` (−$${quote.promoOff})` : " (4th groom free)"}` : "",
+            selectedAccommodations().length ? `SPECIAL CARE: ${selectedAccommodations().join(", ")}` : "",
+            field("accomNotes").value.trim() ? `Care notes: ${field("accomNotes").value.trim()}` : "",
+            quote.visitPriced ? "Some add-ons priced at visit" : "",
+            field("notes").value.trim(),
+          ]
             .filter(Boolean)
             .join(" · "),
           createdAt: new Date().toISOString(),
