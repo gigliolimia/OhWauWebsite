@@ -2705,3 +2705,34 @@ html { scroll-behavior: smooth; }
     background: transparent;
   }
 }
+
+/* Paw walk: real paw prints winding down the page behind the content */
+.paw-walk {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.paw-walk-print {
+  position: absolute;
+  width: 34px;
+  height: auto;
+  opacity: 0;
+  transform: rotate(var(--rot, 180deg)) scale(0.6);
+  transition: opacity 0.45s ease-out, transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.paw-walk-print.is-shown {
+  opacity: 0.2;
+  transform: rotate(var(--rot, 180deg)) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paw-walk-print {
+    transition: none;
+  }
+}
