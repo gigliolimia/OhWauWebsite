@@ -3,7 +3,14 @@
    Left and right feet take turns, and the pup turns, stops to sniff and
    changes direction on its own, so it looks like a dog is walking around. */
 (function () {
-  const PAW_SRC = "images/paw-print-real.png?v=1";
+  // 13 different paw prints taken from Laura's photos
+  const PAWS = Array.from({ length: 13 }, (_, i) => `images/paws/paw-${String(i + 1).padStart(2, "0")}.png?v=1`);
+  const pickPaw = (not) => {
+    let p;
+    do p = PAWS[Math.floor(Math.random() * PAWS.length)];
+    while (p === not && PAWS.length > 1);
+    return p;
+  };
   const SIZE = 30; // px width of one print
   const STRIDE = 46; // px between steps
   const SIDE = 11; // px between left and right feet
@@ -28,6 +35,8 @@
     let turn = 0; // how much it is turning each step
     let foot = 0;
     let pause = 0; // steps left to stand still (sniffing around)
+    let paw = pickPaw(); // the print this pup leaves
+    let stepsLeft = 18 + Math.floor(Math.random() * 14); // steps before a new pup takes over
 
     function step() {
       if (pause > 0) {
@@ -39,6 +48,13 @@
       turn = Math.max(-0.22, Math.min(0.22, turn));
       heading += turn;
       if (Math.random() < 0.015) pause = 3 + Math.floor(Math.random() * 4);
+      // After a while a different pup (a different paw print) takes over
+      stepsLeft -= 1;
+      if (stepsLeft <= 0) {
+        paw = pickPaw(paw);
+        stepsLeft = 18 + Math.floor(Math.random() * 14);
+        pause = 2 + Math.floor(Math.random() * 3);
+      }
 
       // Turn back toward the middle near the edges of the screen
       const margin = 60;
@@ -60,7 +76,7 @@
       const rot = (heading * 180) / Math.PI + 90 + side * 8;
 
       const img = document.createElement("img");
-      img.src = PAW_SRC;
+      img.src = paw;
       img.alt = "";
       img.className = "paw-walk-print";
       img.style.left = `${px - SIZE / 2}px`;
