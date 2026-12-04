@@ -12,17 +12,38 @@
   "stayEnd": "2026-12-15",
   "dueText": "Dec 15, 2026 (at drop-off)",
   "items": [
-    { "name": "Boarding – Joey", "qty": "2 nights", "unit": 40, "total": 80 },
-    { "name": "Boarding – Sky", "qty": "2 nights", "unit": 40, "total": 80 },
-    { "name": "Drop-off – we bring Joey & Sky home", "qty": "1", "unit": 30, "total": 30 }
+    {
+      "name": "Boarding – Joey (Dec 13–15)",
+      "qty": "1 stay",
+      "unit": 40,
+      "total": 40
+    },
+    {
+      "name": "Boarding – Sky (Dec 13–15)",
+      "qty": "1 stay",
+      "unit": 40,
+      "total": 40
+    },
+    {
+      "name": "Transportation – we drop Joey & Sky off at home",
+      "qty": "1",
+      "unit": 30,
+      "total": 30
+    }
   ],
   "discount": 0,
-  "total": 190,
+  "total": 110,
   "note": "Transportation included: on Dec 15, we'll bring Joey & Sky back to your house.",
   "cardLink": "",
   "pawsEarned": 2,
   "paws": [
-    { "label": "Full groom for Joey & Sky", "date": "Nov 19, 2026" },
-    { "label": "Boarding for Joey & Sky", "date": "Dec 13–15, 2026" }
+    {
+      "label": "Full groom for Joey & Sky",
+      "date": "Nov 19, 2026"
+    },
+    {
+      "label": "Boarding for Joey & Sky",
+      "date": "Dec 13–15, 2026"
+    }
   ]
 }
