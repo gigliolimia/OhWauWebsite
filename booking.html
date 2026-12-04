@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Booking · Oh Wau, Patitas!</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* One link per booking: invoice, pay, sign, paw card, review. Data: bookings/<code>.json, opened as booking.html?b=<code> */
+:root{--pink:#e8378f;--pink-d:#c2187a;--pink-s:#ffd6ec;--pink-xs:#fff0f7;--butter:#fff3b0;--brown:#6b574b;--ink:#3a2340;--mut:#6b5670;--line:#f3d3e4;--ok:#1f9d63}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--butter) 0%,var(--pink-s) 55%,var(--butter) 100%);background-attachment:fixed;min-height:100vh;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:720px;margin:0 auto;padding:22px 14px 40px}
+h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:14px;font:800 16px Nunito,sans-serif;color:#fff;background:var(--pink);text-decoration:none;cursor:pointer}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.btn.ghost{background:#fff;color:var(--pink-d);border:2px solid var(--pink-s)}
+.btn.block{width:100%;margin-top:12px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+</style></head><body>
+<style>
+.hero{background:#fff;border-radius:24px;padding:22px 18px 18px;text-align:center;box-shadow:0 10px 30px rgba(194,24,122,.12);position:relative}
+.pill{position:absolute;top:14px;left:14px;font:700 13px Nunito;padding:4px 12px;border-radius:999px;background:#ffe08a;color:#6b4a00}
+.pill.ok{background:#c9f5df;color:#0f6b41}
+.lang{position:absolute;top:12px;right:12px;font:700 13px Nunito;background:var(--pink-xs);color:var(--pink-d);border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;min-height:32px}
+.logo{width:110px;height:110px;margin:6px auto 4px;display:block}
+.hero .biz{font-size:13px;color:var(--mut);letter-spacing:.02em}
+.hero h1{font-size:clamp(26px,6vw,34px);color:var(--pink-d);line-height:1.1;margin:4px 0}
+.hero .who{font-weight:700}
+.hero .lead{margin:8px auto 0;max-width:460px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 0}
+.step{background:var(--pink-xs);border-radius:12px;padding:8px 4px;font:700 12px/1.25 Nunito;color:var(--mut);text-align:center;border:2px solid transparent}
+.step b{display:block;font:700 18px Fredoka;color:var(--pink)}
+.step.done{border-color:var(--ok);color:var(--ok)}.step.done b{color:var(--ok)}
+.tools{display:flex;justify-content:flex-end;margin:16px 4px 8px}
+.tools button{background:none;border:0;font:800 13px Nunito;color:var(--pink-d);cursor:pointer;min-height:36px}
+</style>
+<main class="wrap">
+<header class="hero">
+<span class="pill" id="pill">Pending</span>
+<button class="lang" id="lang" type="button">Español</button>
+<img class="logo" src="images/logo.png?v=paw4" alt="Oh Wau, Patitas! logo">
+<div class="biz">OH WAU, PATITAS! · WOMEN-OWNED PET CARE</div>
+<h1 id="title">Your booking</h1>
+<div class="who" id="who"></div>
+<p class="lead" id="lead">Everything for your stay in one place. Look over your invoice, pay, and sign the boarding agreement.</p>
+<div class="steps" id="steps"></div>
+</header>
+<div class="tools"><button type="button" id="toggleAll">Collapse all</button></div>
+<div id="app"><p style="text-align:center">Loading your booking…</p></div>
+</main>
+
+<style>
+details.sec{background:#fff;border-radius:20px;margin-bottom:14px;box-shadow:0 6px 20px rgba(194,24,122,.08);overflow:hidden}
+details.sec>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;min-height:56px}
+details.sec>summary::-webkit-details-marker{display:none}
+.num{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 16px Fredoka;color:#fff;background:var(--pink)}
+.sec.done .num{background:var(--ok)}
+summary h2{font-size:20px;flex:1}
+summary .tag{font:800 12px Nunito;color:var(--ok)}
+summary .chev{transition:transform .2s;color:var(--pink-d);font-weight:800}
+details[open]>summary .chev{transform:rotate(90deg)}
+.body{padding:0 18px 18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--brown);color:#fff;text-align:left;font-weight:700;padding:9px 8px;font-size:14px}
+th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.r{text-align:right;white-space:nowrap}
+.totrow td{border:0;font-weight:800;font-size:19px;color:var(--pink-d);padding-top:14px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+.meta div{background:var(--pink-xs);border-radius:12px;padding:8px 12px;font-size:14px}.meta b{display:block;font-size:12px;color:var(--mut)}
+.note{margin-top:12px;background:var(--butter);border-radius:12px;padding:10px 12px;font-size:14px}
+@media(max-width:520px){th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+
+<style>
+.pays{display:grid;gap:10px}
+.pay{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pay .badge{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 18px Fredoka;flex:none}
+.pay .t{flex:1 1 160px}.pay .t h3{font-size:17px}.pay .t p{margin:0;font-size:13px;color:var(--mut)}
+.pay .btn{flex:1 1 180px;min-height:44px}
+.pay.card .badge,.pay.card .btn{background:#635bff}
+.pay.zelle .badge,.pay.zelle .btn{background:#6d1ed4}
+.pay.cash .badge,.pay.cash .btn{background:#00b843}
+.pay.pp .badge,.pay.pp .btn{background:#0070e0}
+.payhint{font-size:14px;color:var(--mut);margin:12px 0 0}
+</style>
+
+<style>
+.terms h3{font-size:17px;color:var(--brown);margin:16px 0 4px}
+.terms ul{margin:0;padding-left:20px;font-size:15px}.terms li{margin:4px 0}
+.agree{display:flex;gap:10px;align-items:flex-start;background:var(--pink-xs);border-radius:12px;padding:10px 12px;margin-top:8px;cursor:pointer;font-weight:700;font-size:14px}
+.agree input{width:22px;height:22px;flex:none;accent-color:var(--pink);margin-top:1px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--mut)}
+label.f span.req{color:var(--pink)}
+.f input,.f textarea{width:100%;font:16px Nunito;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);margin-top:3px}
+.f textarea{min-height:70px;resize:vertical}
+.full{grid-column:1/-1}
+.sigbox{position:relative;border:2px dashed var(--pink);border-radius:14px;background:#fff;height:170px;margin-top:6px;touch-action:none}
+.sigbox canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.sigbox .ph{position:absolute;left:14px;bottom:10px;font-size:13px;color:#c9a6b8;pointer-events:none}
+.sigrow{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--mut)}
+.sigrow button{background:none;border:0;color:var(--pink-d);font:800 13px Nunito;cursor:pointer;min-height:36px}
+.err{color:#b3261e;font-weight:700;font-size:14px;margin-top:10px;min-height:20px}
+.signed{background:#e9fbf2;border:2px solid #9be3c0;border-radius:14px;padding:14px;color:#0f6b41;font-weight:700}
+.signed img{max-width:260px;background:#fff;border-radius:8px;margin-top:8px;display:block}
+</style>
+
+<style>
+.paw{position:relative;text-align:center;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#ffd3e8,#fff 70%);padding:16px 10px}
+.paw h3{color:var(--pink-d);font-size:20px}
+.paw p{margin:2px 0 14px;font-size:14px;color:var(--mut)}
+.dots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;justify-items:center;max-width:380px;margin:0 auto}
+.dot{width:min(100%,92px);aspect-ratio:1;border-radius:50%;border:3px dashed #ff9ccc;display:grid;place-items:center;font:600 14px/1.1 Fredoka;color:var(--brown);transition:transform .4s,box-shadow .6s,background .6s;background:#fff}
+.dot small{display:block;font:500 11px Nunito;color:var(--mut)}
+.dot svg{width:46%;height:46%;fill:#ff9ccc;opacity:.55}
+.dot.prize{border-style:solid;border-color:var(--brown);background:#fff7ef}
+.dot.on{border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#ffb3d6,#ff4fa3 70%);color:#fff;box-shadow:0 0 0 4px #ff9ccc,0 0 30px 8px rgba(255,79,163,.7);transform:scale(1.06)}
+.dot.on svg{fill:#fff;opacity:1}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.visits{list-style:none;padding:0;margin:14px 0 0;text-align:left;font-size:14px}
+.visits li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #ff9ccc}.visits b{color:var(--pink-d);white-space:nowrap}
+.review{text-align:center}
+.stars{font-size:30px;letter-spacing:4px;color:#f5b301}
+.foot{text-align:center;font-size:14px;color:var(--mut);padding:10px 0 0}
+.foot a{color:var(--pink-d);font-weight:800}
+</style>
+
+<!-- Netlify Forms: this hidden copy lets Netlify find the form at deploy time -->
+<form name="booking-agreement" data-netlify="true" netlify-honeypot="bot-field" hidden>
+<input name="bot-field"><input name="booking"><input name="invoice"><input name="client"><input name="pets"><input name="total">
+<input name="phone"><input name="email"><input name="address"><input name="emergency_contact"><input name="vet">
+<textarea name="food"></textarea><textarea name="meds"></textarea><textarea name="behavior"></textarea>
+<input name="vet_limit"><input name="photo_optout"><input name="agreed_sections"><input name="signed_name"><input name="signed_at"><textarea name="signature"></textarea>
+</form>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fmt=s=>pd(s).toLocaleDateString(L==="es"?"es-US":"en-US",{month:"short",day:"numeric",year:"numeric"});
+const REVIEW="https://g.page/r/CYl4eq5EfVMzEAE/review";
+const ZELLE="ohwaupatitas@hotmail.com";
+let L="en",B=null;const PAID=new URLSearchParams(location.search).get("paid")==="1";
+const T={
+ en:{title:"Your booking",lead:"Everything for your stay in one place. Look over your invoice, pay, and sign the boarding agreement.",steps:["Review","Pay","Sign","Enjoy!"],collapse:"Collapse all",expand:"Expand all",lang:"Español",
+  inv:"Your invoice",pay:"Pay",sign:"Boarding agreement",paw:"Your Paw Card",rev:"Leave us a review",
+  service:"Service",qty:"Qty",price:"Price",amt:"Amount",total:"Total due",stay:"Stay",due:"Due",invn:"Invoice #",
+  payLead:"Pick the way that's easiest for you. Once your payment is confirmed, we'll text you all the boarding details!",
+  card:"Credit or debit card",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pay by card",cardSoon:"Card link coming soon: text us",
+  zelleSub:"Send to "+ZELLE,copy:"Copy Zelle email",copied:"Copied! ✓",cashBtn:"Pay with Cash App",ppBtn:"Pay with PayPal",
+  signLead:"Please read each part and tick the box. Then fill in your pet's info and sign at the bottom.",agreeTick:"I have read and agree to this part",
+  info:"Your pet's info",phone:"Phone",email:"Email",addr:"Home address (for drop-off)",emerg:"Emergency contact (name and phone)",vet:"Your vet (name and phone)",food:"Food: brand, amount, times",meds:"Medicines: name, dose, times (or none)",beh:"Anything we should know? Fears, habits, ever bitten?",
+  vetlim:"If we can't reach you, OK to spend on vet care up to $",photo:"Please don't share photos of my pets online",
+  signName:"Type your full name",sigHere:"Sign here with your finger or mouse",clear:"Clear",submit:"Sign agreement",sending:"Sending…",
+  needAll:"Please tick every part, fill in the starred boxes and sign.",fail:"That didn't go through. Please try again, or text us at (772) 775-5227.",
+  signedOk:"Signed! Thank you, we got it. 🐾",signedOn:"Signed on",
+  pawLead:"Every visit earns a paw. Your 4th visit is 15% off, and your 6th is FREE!",magic:"✨ Sprinkle the magic again",paws:"paws stamped!",
+  revLead:"Loved your experience? A quick Google review helps our small, women-owned business so much.",revBtn:"Write a Google review",
+  q:"Questions? Text or call",lockedIn:"Signed",paidOk:"Payment received! Thank you 💖 We'll text you the boarding details soon.",opening:"Opening secure checkout…"},
+ es:{title:"Su reservación",lead:"Todo para su estadía en un solo lugar. Revise su factura, pague y firme el acuerdo de hospedaje.",steps:["Revisar","Pagar","Firmar","¡Listo!"],collapse:"Cerrar todo",expand:"Abrir todo",lang:"English",
+  inv:"Su factura",pay:"Pagar",sign:"Acuerdo de hospedaje",paw:"Su tarjeta de patitas",rev:"Déjenos una reseña",
+  service:"Servicio",qty:"Cant.",price:"Precio",amt:"Monto",total:"Total a pagar",stay:"Estadía",due:"Vence",invn:"Factura #",
+  payLead:"Elija la forma más fácil para usted. Cuando confirmemos su pago, le enviaremos todos los detalles del hospedaje.",
+  card:"Tarjeta de crédito o débito",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pagar con tarjeta",cardSoon:"Enlace de tarjeta pronto: escríbanos",
+  zelleSub:"Envíe a "+ZELLE,copy:"Copiar correo de Zelle",copied:"¡Copiado! ✓",cashBtn:"Pagar con Cash App",ppBtn:"Pagar con PayPal",
+  signLead:"Lea cada parte y marque la casilla. Luego complete la información de su mascota y firme abajo.",agreeTick:"Leí y acepto esta parte",
+  info:"Información de su mascota",phone:"Teléfono",email:"Correo",addr:"Dirección (para la entrega)",emerg:"Contacto de emergencia (nombre y teléfono)",vet:"Su veterinario (nombre y teléfono)",food:"Comida: marca, cantidad, horario",meds:"Medicinas: nombre, dosis, horario (o ninguna)",beh:"¿Algo que debamos saber? Miedos, hábitos, ¿ha mordido?",
+  vetlim:"Si no le encontramos, puede gastar en veterinario hasta $",photo:"Por favor no compartan fotos de mis mascotas en redes",
+  signName:"Escriba su nombre completo",sigHere:"Firme aquí con su dedo o el mouse",clear:"Borrar",submit:"Firmar acuerdo",sending:"Enviando…",
+  needAll:"Marque cada parte, complete las casillas con estrella y firme.",fail:"No se pudo enviar. Intente de nuevo o escríbanos al (772) 775-5227.",
+  signedOk:"¡Firmado! Gracias, lo recibimos. 🐾",signedOn:"Firmado el",
+  pawLead:"Cada visita gana una patita. ¡Su 4ª visita tiene 15% de descuento y la 6ª es GRATIS!",magic:"✨ Ver la magia otra vez",paws:"¡patitas selladas!",
+  revLead:"¿Le encantó? Una reseña rápida en Google ayuda muchísimo a nuestro pequeño negocio de mujeres.",revBtn:"Escribir reseña en Google",
+  q:"¿Preguntas? Escriba o llame al",lockedIn:"Firmado",paidOk:"¡Pago recibido! Gracias 💖 Pronto le enviaremos los detalles del hospedaje.",opening:"Abriendo pago seguro…"}};
+const TERMS={en:[
+ ["Health, vaccines and fleas",["Your pet is current on rabies, DHPP (distemper/parvo) and Bordetella, and you'll send vet records before the stay. Without them we may refuse the stay, and the deposit is not refunded.","Your pet is healthy and has had nothing contagious (kennel cough, parasites, skin infections) in the last 30 days.","Your pet is on flea and tick prevention. If we find fleas or ticks, we'll treat them at your cost ($15).","Female dogs in heat can't board.","New places can cause loose stool, less eating or small weight changes. These are normal and not our fault.","Senior pets and pets with health conditions carry more risk, and you accept that risk when you book."]],
+ ["Emergencies and vet care",["If your pet seems sick or hurt, we'll call you, then your emergency contact.","If we can't reach either of you, you authorize us to take your pet to your vet or the nearest emergency vet and approve care up to the amount you set below.","You pay all vet bills, medicine and transport costs.","We'll choose care in good faith and are not liable for the outcome of that care."]],
+ ["Behavior, play and risks",["Tell us if your pet has ever bitten, attacked or shown aggression, or tries to escape. If not shared, you're responsible for any damage, injury or vet bills that result.","Pets may play together unless you choose a Non-Social Stay ($65/night). Even with supervision, play can cause scratches or minor injuries.","If a pet shows aggression or stress that puts anyone at risk, we may separate them (Non-Social rate applies) or ask for an early pickup. No refund for unused nights.","You pay for any damage your pet causes to property, people or other animals.","We're not responsible for collars, leashes, beds or toys left with your pet."]],
+ ["Payment, cancellation, pickup and transport",["Your deposit locks in the stay and goes toward the total. The rest is due by the date on your invoice. We send boarding details once payment is confirmed.","Cancel at least 5 hours before drop-off to keep your deposit as credit. Later cancellations and no-shows lose the deposit.","Early pickup doesn't change the price of the booked stay.","Late pickup: $50 after 15 minutes, plus regular boarding rates for any extra night.","Pet transportation: you authorize us to drive your pet, secured in a crate or harness. Someone 18 or older must be home at drop-off, or you give us written directions. If no one is home, we bring your pet back and add another trip fee.","A pet not picked up within 24 hours of the end of the stay, with no word from you, may be reported to St. Lucie County Animal Services and treated as abandoned under Florida law (Fla. Stat. 705.19). You still owe all fees."]],
+ ["Release of liability and photos",["To the fullest extent Florida law allows, you release Oh Wau, Patitas! (OH WAU PATITAS LLC), its owners and helpers from liability for illness, injury, escape, loss or death of your pet during care, unless caused by gross negligence.","You agree to cover us for any claims, costs or legal fees caused by your pet.","We may share photos and videos of your pet on our website and social media, without your last name or address. Tick the box below to opt out.","This agreement covers all future stays until you sign a new one. If any part is found invalid, the rest still applies."]]],
+ es:[
+ ["Salud, vacunas y pulgas",["Su mascota tiene al día las vacunas de rabia, DHPP (moquillo/parvo) y Bordetella, y nos enviará los registros antes de la estadía. Sin ellos podemos rechazar la estadía y no se devuelve el depósito.","Su mascota está sana y no ha tenido nada contagioso (tos de perrera, parásitos, infecciones de piel) en los últimos 30 días.","Su mascota usa preventivo de pulgas y garrapatas. Si encontramos pulgas o garrapatas, las tratamos a su costo ($15).","Las perritas en celo no pueden hospedarse.","Un lugar nuevo puede causar heces sueltas, comer menos o pequeños cambios de peso. Es normal y no es nuestra culpa.","Las mascotas mayores o con condiciones de salud tienen más riesgo, y usted acepta ese riesgo al reservar."]],
+ ["Emergencias y veterinario",["Si su mascota parece enferma o herida, le llamamos a usted y luego a su contacto de emergencia.","Si no logramos comunicarnos, nos autoriza a llevar a su mascota a su veterinario o a la emergencia más cercana y aprobar atención hasta el monto que indique abajo.","Usted paga todos los gastos de veterinario, medicinas y transporte.","Elegimos la atención de buena fe y no somos responsables del resultado de esa atención."]],
+ ["Comportamiento, juego y riesgos",["Díganos si su mascota ha mordido, atacado o mostrado agresión, o si intenta escaparse. Si no lo comparte, usted es responsable de daños, lesiones o gastos de veterinario.","Las mascotas pueden jugar juntas, salvo que elija una Estadía No Social ($65/noche). Aun con supervisión, el juego puede causar rasguños o lesiones leves.","Si una mascota muestra agresión o estrés que ponga a alguien en riesgo, podemos separarla (aplica la tarifa No Social) o pedir que la recoja antes. No se reembolsan noches sin usar.","Usted paga cualquier daño que su mascota cause a propiedad, personas u otros animales.","No somos responsables de collares, correas, camas o juguetes que deje con su mascota."]],
+ ["Pago, cancelación, recogida y transporte",["Su depósito asegura la estadía y se descuenta del total. El resto vence en la fecha de su factura. Enviamos los detalles cuando confirmamos el pago.","Cancele al menos 5 horas antes de la entrega para guardar su depósito como crédito. Cancelaciones tardías y no presentarse pierden el depósito.","Recoger antes no cambia el precio de la estadía reservada.","Recogida tarde: $50 después de 15 minutos, más la tarifa regular por cualquier noche extra.","Transporte: nos autoriza a llevar a su mascota en nuestro vehículo, segura en jaula o arnés. Alguien mayor de 18 debe estar en casa al entregarla, o nos da instrucciones por escrito. Si no hay nadie, regresamos a la mascota y se cobra otro viaje.","Una mascota no recogida dentro de 24 horas del fin de la estadía, sin aviso, puede reportarse a St. Lucie County Animal Services y considerarse abandonada según la ley de Florida (Fla. Stat. 705.19). Usted aún debe todos los cargos."]],
+ ["Liberación de responsabilidad y fotos",["Hasta donde la ley de Florida lo permite, usted libera a Oh Wau, Patitas! (OH WAU PATITAS LLC), sus dueñas y ayudantes de responsabilidad por enfermedad, lesión, escape, pérdida o muerte de su mascota durante el cuidado, salvo negligencia grave.","Acepta cubrirnos por reclamos, costos o gastos legales causados por su mascota.","Podemos compartir fotos y videos de su mascota en nuestra web y redes, sin su apellido ni dirección. Marque la casilla abajo si no desea.","Este acuerdo cubre todas las estadías futuras hasta que firme uno nuevo. Si alguna parte no es válida, el resto sigue aplicando."]]]};
+const t=k=>T[L][k];
+const KEY=()=>"owp-signed-"+(B&&B.code);
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY()))}catch(e){}
+
+function steps(){
+ const signed=!!saved||B.status==="signed",paid=PAID||B.status==="paid";
+ const st=[1,paid?1:0,signed?1:0,0];
+ $("#steps").innerHTML=t("steps").map((s,i)=>`<div class="step${st[i]?" done":""}"><b>${st[i]?"✓":i+1}</b>${esc(s)}</div>`).join("");
+ $("#pill").textContent=signed?t("lockedIn"):(L==="es"?"Pendiente":"Pending");$("#pill").className="pill"+(signed?" ok":"");
+}
+
+function render(){
+ document.documentElement.lang=L;
+ $("#title").textContent=t("title");$("#lead").textContent=t("lead");$("#lang").textContent=t("lang");$("#toggleAll").textContent=t("collapse");
+ $("#who").textContent=B.client+" · "+B.pets;
+ steps();
+ const rows=B.items.map(i=>`<tr><td>${esc(i.name)}</td><td class="r">${esc(i.qty)}</td><td class="r">${money(i.unit)}</td><td class="r">${money(i.total)}</td></tr>`).join("");
+ const paw='<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="14" ry="12"/><circle cx="14" cy="26" r="7"/><circle cx="25" cy="15" r="7"/><circle cx="39" cy="15" r="7"/><circle cx="50" cy="26" r="7"/></svg>';
+ const spots=[0,0,0,{t:"15%",s:L==="es"?"4ª visita":"4th visit"},0,{t:L==="es"?"GRATIS":"FREE",s:L==="es"?"6ª visita":"6th visit"}];
+ const signedBlock=saved?`<div class="signed">${esc(t("signedOk"))}<br><span style="font-weight:500">${esc(t("signedOn"))} ${esc(new Date(saved.at).toLocaleString(L==="es"?"es-US":"en-US"))} · ${esc(saved.name)}</span>${saved.sig&&saved.sig.startsWith("data:image/png")?`<img src="${saved.sig}" alt="Signature">`:""}</div>`:"";
+ $("#app").innerHTML=`
+<details class="sec done" open><summary><span class="num">1</span><h2>${esc(t("inv"))}</h2><span class="chev">›</span></summary><div class="body">
+<div class="meta"><div><b>${esc(t("invn"))}</b>${esc(B.invoiceNumber)}</div><div><b>${esc(t("stay"))}</b>${fmt(B.stayStart)} – ${fmt(B.stayEnd)}</div><div><b>${esc(t("due"))}</b>${esc(B.dueText)}</div></div>
+<table><thead><tr><th>${esc(t("service"))}</th><th class="r">${esc(t("qty"))}</th><th class="r">${esc(t("price"))}</th><th class="r">${esc(t("amt"))}</th></tr></thead><tbody>${rows}
+<tr class="totrow"><td colspan="3">${esc(t("total"))}</td><td class="r">${money(B.total)}</td></tr></tbody></table>
+${B.note?`<div class="note">🚐 ${esc(B.note)}</div>`:""}</div></details>
+
+<details class="sec" open id="secPay"><summary><span class="num">2</span><h2>${esc(t("pay"))} ${money(B.total)}</h2><span class="chev">›</span></summary><div class="body">
+${PAID||B.status==="paid"?`<div class="signed" style="margin-bottom:12px">${esc(t("paidOk"))}</div>`:""}<p style="margin-top:0">${esc(t("payLead"))}</p>
+<div class="pays">
+<div class="pay card"><div class="badge">💳</div><div class="t"><h3>${esc(t("card"))}</h3><p>${esc(t("cardSub"))}</p></div><button class="btn" type="button" id="payCard">${esc(t("cardBtn"))}</button></div>
+<div class="pay zelle"><div class="badge">Z</div><div class="t"><h3>Zelle</h3><p>${esc(t("zelleSub"))}<br>OH WAU PATITAS LLC</p></div><button class="btn" type="button" id="cz">${esc(t("copy"))}</button></div>
+<div class="pay cash"><div class="badge">$</div><div class="t"><h3>Cash App</h3><p>$ilorita</p></div><a class="btn" href="https://cash.app/$ilorita">${esc(t("cashBtn"))}</a></div>
+<div class="pay pp"><div class="badge">P</div><div class="t"><h3>PayPal</h3><p>Oh Wau, Patitas!</p></div><a class="btn" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2">${esc(t("ppBtn"))}</a></div>
+</div><p class="payhint">${esc(t("q"))} (772) 775-5227</p></div></details>
+
+<details class="sec${saved?" done":""}" open id="secSign"><summary><span class="num">3</span><h2>${esc(t("sign"))}</h2>${saved?`<span class="tag">✓ ${esc(t("lockedIn"))}</span>`:""}<span class="chev">›</span></summary><div class="body">
+${saved?signedBlock:`<p style="margin-top:0">${esc(t("signLead"))}</p>
+<div class="terms">${TERMS[L].map((s,i)=>`<h3>${i+1}. ${esc(s[0])}</h3><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul><label class="agree"><input type="checkbox" class="ag" data-s="${esc(TERMS.en[i][0])}"> ${esc(t("agreeTick"))}</label>`).join("")}</div>
+<h3 style="font-size:18px;color:var(--brown);margin:20px 0 0">${esc(t("info"))}</h3>
+<div class="fields">
+<label class="f">${esc(t("phone"))} <span class="req">*</span><input id="fPhone" type="tel" autocomplete="tel" required></label>
+<label class="f">${esc(t("email"))}<input id="fEmail" type="email" autocomplete="email"></label>
+<label class="f full">${esc(t("addr"))} <span class="req">*</span><input id="fAddr" autocomplete="street-address" required></label>
+<label class="f">${esc(t("emerg"))} <span class="req">*</span><input id="fEmerg" required></label>
+<label class="f">${esc(t("vet"))} <span class="req">*</span><input id="fVet" required></label>
+<label class="f full">${esc(t("food"))}<textarea id="fFood"></textarea></label>
+<label class="f full">${esc(t("meds"))}<textarea id="fMeds"></textarea></label>
+<label class="f full">${esc(t("beh"))}<textarea id="fBeh"></textarea></label>
+<label class="f">${esc(t("vetlim"))} <span class="req">*</span><input id="fLim" inputmode="decimal" required></label>
+</div>
+<label class="agree" style="background:#fff;border:2px solid var(--line)"><input type="checkbox" id="fPhoto"> ${esc(t("photo"))}</label>
+<label class="f" style="margin-top:14px">${esc(t("signName"))} <span class="req">*</span><input id="fName" autocomplete="name" value="${esc(B.client)}"></label>
+<div class="sigbox"><canvas id="sig"></canvas><span class="ph" id="sigph">${esc(t("sigHere"))}</span></div>
+<div class="sigrow"><span>✍️</span><button type="button" id="sigClear">${esc(t("clear"))}</button></div>
+<div class="err" id="err" role="alert"></div>
+<button class="btn block" type="button" id="send">${esc(t("submit"))}</button>`}
+</div></details>
+
+<details class="sec done" open><summary><span class="num">🐾</span><h2>${esc(t("paw"))}</h2><span class="chev">›</span></summary><div class="body">
+<div class="paw" id="pawBox"><h3>${B.pawsEarned} ${esc(t("paws"))}</h3><p>${esc(t("pawLead"))}</p>
+<div class="dots" id="dots">${spots.map((d,i)=>`<div class="dot${d?" prize":""}">${d?`<span>${esc(d.t)}<small>${esc(d.s)}</small></span>`:paw}</div>`).join("")}</div>
+<canvas id="fx"></canvas></div>
+<ul class="visits">${B.paws.map((p,i)=>`<li><span>${L==="es"?"Patita":"Paw"} ${i+1} · ${esc(p.label)}</span><b>${esc(p.date)}</b></li>`).join("")}</ul>
+<button class="btn ghost block" type="button" id="magic">${esc(t("magic"))}</button></div></details>
+
+<details class="sec done" open><summary><span class="num">⭐</span><h2>${esc(t("rev"))}</h2><span class="chev">›</span></summary><div class="body review">
+<div class="stars">★★★★★</div><p>${esc(t("revLead"))}</p><a class="btn block" href="${REVIEW}">${esc(t("revBtn"))}</a></div></details>
+<p class="foot">${esc(t("q"))} <a href="sms:+17727755227">(772) 775-5227</a> · <a href="https://wa.me/17727755227">WhatsApp</a><br>© 2026 OH WAU PATITAS LLC · Hablamos español 💖</p>`;
+ wire();
+}
+
+let fx=null;
+function wire(){
+ const cz=$("#cz");if(cz)cz.onclick=async()=>{try{await navigator.clipboard.writeText(ZELLE);cz.textContent=t("copied")}catch(e){cz.textContent=ZELLE}};
+ $("#magic").onclick=()=>fx&&fx.play();
+ const pc=$("#payCard");if(pc)pc.onclick=async()=>{
+  pc.disabled=true;pc.textContent=t("opening");
+  try{const r=await fetch("/.netlify/functions/checkout?b="+encodeURIComponent(B.code),{method:"POST"});const d=await r.json();if(r.ok&&/^https:\/\/checkout\.stripe\.com\//.test(d.url)){location.href=d.url;return}throw 0}
+  catch(e){if(/^https:\/\//.test(B.cardLink||"")){location.href=B.cardLink;return}pc.disabled=false;pc.textContent=t("cardSoon");pc.onclick=()=>{location.href="sms:+17727755227"}}
+ };
+ fx=pawFx();setTimeout(()=>fx.play(),600);
+ if(!saved)sigPad();
+}
+
+function sigPad(){
+ const c=$("#sig"),x=c.getContext("2d");let draw=false,inked=false,last=null;
+ const size=()=>{const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);x.lineWidth=2.6;x.lineCap="round";x.lineJoin="round";x.strokeStyle="#3a2340";inked=false;$("#sigph").style.display=""};
+ size();const sro=new ResizeObserver(()=>{if(!inked)size()});sro.observe(c);
+ const pos=e=>{const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+ c.addEventListener("pointerdown",e=>{draw=true;last=pos(e);c.setPointerCapture(e.pointerId)});
+ c.addEventListener("pointermove",e=>{if(!draw)return;const p=pos(e);x.beginPath();x.moveTo(last.x,last.y);x.lineTo(p.x,p.y);x.stroke();last=p;if(!inked){inked=true;$("#sigph").style.display="none"}});
+ const up=()=>{draw=false};c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+ $("#sigClear").onclick=size;
+ $("#send").onclick=async()=>{
+  const ags=[...document.querySelectorAll(".ag")],v=id=>$(id).value.trim();
+  const need=["#fPhone","#fAddr","#fEmerg","#fVet","#fLim","#fName"];
+  if(!ags.every(a=>a.checked)||need.some(id=>!v(id))||!inked){$("#err").textContent=t("needAll");return}
+  $("#err").textContent="";const btn=$("#send");btn.disabled=true;btn.textContent=t("sending");
+  const sig=c.toDataURL("image/png"),at=new Date().toISOString();
+  const data={"form-name":"booking-agreement","bot-field":"",booking:B.code,invoice:B.invoiceNumber,client:B.client,pets:B.pets,total:money(B.total),
+   phone:v("#fPhone"),email:v("#fEmail"),address:v("#fAddr"),emergency_contact:v("#fEmerg"),vet:v("#fVet"),food:v("#fFood"),meds:v("#fMeds"),behavior:v("#fBeh"),
+   vet_limit:"$"+v("#fLim"),photo_optout:$("#fPhoto").checked?"YES, do not share photos":"no",agreed_sections:ags.map(a=>a.dataset.s).join(" | "),signed_name:v("#fName"),signed_at:at,signature:sig};
+  try{
+   const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()});
+   if(!r.ok)throw new Error(r.status);
+   saved={name:data.signed_name,at,sig};try{localStorage.setItem(KEY(),JSON.stringify(saved))}catch(e){}
+   render();$("#secSign").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(e){$("#err").textContent=t("fail");btn.disabled=false;btn.textContent=t("submit")}
+ };
+}
+
+function pawFx(){
+ const box=$("#pawBox"),cv=$("#fx"),ctx=cv.getContext("2d"),dots=[...document.querySelectorAll("#dots .dot")];
+ let W=0,H=0,parts=[],fairy=null,raf=0;
+ const size=()=>{const d=window.devicePixelRatio||1;W=box.clientWidth;H=box.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
+ const pro=new ResizeObserver(size);pro.observe(box);size();
+ const cols=["#ff4fa3","#ff9ccc","#ffd700","#ffffff","#ffc2e2","#fff3a8"];
+ const ctr=el=>{const a=el.getBoundingClientRect(),b=box.getBoundingClientRect();return{x:a.left-b.left+a.width/2,y:a.top-b.top+a.height/2}};
+ const burst=(x,y,n)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,s=1.5+Math.random()*4.5;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1.5,life:1,r:1.5+Math.random()*3,c:cols[i%6],star:Math.random()<.35})}};
+ const star=(x,y,r)=>{ctx.beginPath();for(let i=0;i<8;i++){const rr=i%2?r*.4:r,a=i*Math.PI/4;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath();ctx.fill()};
+ function loop(now){
+  ctx.clearRect(0,0,W,H);
+  if(fairy){const f=fairy,p=Math.max(0,Math.min(1,(now-f.t0)/f.dur)),seg=p*(f.path.length-1),i=Math.min(f.path.length-2,Math.floor(seg)),k=seg-i,A=f.path[i],Bp=f.path[i+1];
+   const x=A.x+(Bp.x-A.x)*k,y=A.y+(Bp.y-A.y)*k-Math.sin(k*Math.PI)*36;
+   for(let j=0;j<3;j++)parts.push({x:x+(Math.random()-.5)*6,y:y+(Math.random()-.5)*6,vx:(Math.random()-.5)*1.2,vy:Math.random()*1.2,life:1,r:1+Math.random()*2,c:cols[(Math.random()*6)|0],star:Math.random()<.3});
+   ctx.shadowColor="#ffe066";ctx.shadowBlur=22;ctx.fillStyle="#fffbe0";ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();ctx.shadowBlur=0;
+   f.hits.forEach(h=>{if(!h.done&&seg>=h.at){h.done=1;dots[h.i].classList.add("on");const c=ctr(dots[h.i]);burst(c.x,c.y,90)}});
+   if(p>=1)fairy=null}
+  parts=parts.filter(q=>q.life>0);
+  for(const q of parts){q.x+=q.vx;q.y+=q.vy;q.vy+=.06;q.vx*=.985;q.life-=.012;ctx.globalAlpha=Math.max(0,q.life);ctx.fillStyle=q.c;if(q.star)star(q.x,q.y,q.r*2);else{ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,7);ctx.fill()}}
+  ctx.globalAlpha=1;raf=(fairy||parts.length)?requestAnimationFrame(loop):0;
+ }
+ return{play(){const n=Math.min(B.pawsEarned,dots.length);dots.forEach(d=>d.classList.remove("on"));
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){for(let i=0;i<n;i++)dots[i].classList.add("on");return}
+  const path=[{x:-20,y:H*.25}],hits=[];for(let i=0;i<n;i++){path.push(ctr(dots[i]));hits.push({i,at:i+1})}path.push({x:W+30,y:H*.2});
+  fairy={path,hits,t0:performance.now()+250,dur:850*(path.length-1)};if(!raf)raf=requestAnimationFrame(loop)}};
+}
+
+$("#lang").onclick=()=>{L=L==="en"?"es":"en";render()};
+$("#toggleAll").onclick=()=>{const ds=[...document.querySelectorAll("details.sec")],open=ds.some(d=>d.open);ds.forEach(d=>d.open=!open);$("#toggleAll").textContent=open?t("expand"):t("collapse")};
+
+const code=(new URLSearchParams(location.search).get("b")||"").replace(/[^a-z0-9-]/gi,"");
+if(!code){$("#app").innerHTML='<p style="text-align:center">This booking link is missing a code. Please text us at (772) 775-5227.</p>'}
+else fetch("bookings/"+code+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{B=d;try{saved=JSON.parse(localStorage.getItem(KEY()))}catch(e){saved=null}render()})
+ .catch(()=>{$("#app").innerHTML='<p style="text-align:center">We couldn\'t find this booking. Please text us at (772) 775-5227.</p>'});
+}
+</script>
+</body></html>
