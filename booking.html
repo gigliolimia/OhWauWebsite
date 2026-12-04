@@ -157,9 +157,9 @@ const REVIEW="https://g.page/r/CYl4eq5EfVMzEAE/review";
 const ZELLE="ohwaupatitas@hotmail.com";
 let L="en",B=null;const PAID=new URLSearchParams(location.search).get("paid")==="1";
 const T={
- en:{title:"Your booking",lead:"Everything for your stay in one place. Look over your invoice, pay, and sign the boarding agreement.",steps:["Review","Pay","Sign","Enjoy!"],collapse:"Collapse all",expand:"Expand all",lang:"Español",
-  inv:"Your invoice",pay:"Pay",sign:"Boarding agreement",paw:"Your Paw Card",rev:"Leave us a review",
-  service:"Service",qty:"Qty",price:"Price",amt:"Amount",total:"Total due",stay:"Stay",due:"Due",invn:"Invoice #",
+ en:{title:"Your booking",lead:"Everything for your stay in one place: check your quote, sign our policy, pay, then enjoy your Paw Card!",steps:["Quote","Sign","Pay","Enjoy!"],collapse:"Collapse all",expand:"Expand all",lang:"Español",
+  inv:"Your quote",pay:"Pay",sign:"Our policy (sign)",paw:"Your Paw Card",rev:"Leave us a review",
+  service:"Service",qty:"Qty",price:"Price",amt:"Amount",total:"Total due",stay:"Stay",due:"Due",invn:"Quote #",
   payLead:"Pick the way that's easiest for you. Once your payment is confirmed, we'll text you all the boarding details!",
   card:"Credit or debit card",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pay by card",cardSoon:"Card link coming soon: text us",
   zelleSub:"Send to "+ZELLE,copy:"Copy Zelle email",copied:"Copied! ✓",cashBtn:"Pay with Cash App",ppBtn:"Pay with PayPal",
@@ -172,9 +172,9 @@ const T={
   pawLead:"Every visit earns a paw. Your 4th visit is 15% off, and your 6th is FREE!",magic:"✨ Sprinkle the magic again",paws:"paws stamped!",
   revLead:"Loved your experience? A quick Google review helps our small, women-owned business so much.",revBtn:"Write a Google review",
   q:"Questions? Text or call",lockedIn:"Signed",paidOk:"Payment received! Thank you 💖 We'll text you the boarding details soon.",opening:"Opening secure checkout…"},
- es:{title:"Su reservación",lead:"Todo para su estadía en un solo lugar. Revise su factura, pague y firme el acuerdo de hospedaje.",steps:["Revisar","Pagar","Firmar","¡Listo!"],collapse:"Cerrar todo",expand:"Abrir todo",lang:"English",
-  inv:"Su factura",pay:"Pagar",sign:"Acuerdo de hospedaje",paw:"Su tarjeta de patitas",rev:"Déjenos una reseña",
-  service:"Servicio",qty:"Cant.",price:"Precio",amt:"Monto",total:"Total a pagar",stay:"Estadía",due:"Vence",invn:"Factura #",
+ es:{title:"Su reservación",lead:"Todo para su estadía en un solo lugar: revise su cotización, firme la política, pague y disfrute su tarjeta de patitas.",steps:["Cotización","Firmar","Pagar","¡Listo!"],collapse:"Cerrar todo",expand:"Abrir todo",lang:"English",
+  inv:"Su cotización",pay:"Pagar",sign:"Nuestra política (firmar)",paw:"Su tarjeta de patitas",rev:"Déjenos una reseña",
+  service:"Servicio",qty:"Cant.",price:"Precio",amt:"Monto",total:"Total a pagar",stay:"Estadía",due:"Vence",invn:"Cotización #",
   payLead:"Elija la forma más fácil para usted. Cuando confirmemos su pago, le enviaremos todos los detalles del hospedaje.",
   card:"Tarjeta de crédito o débito",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pagar con tarjeta",cardSoon:"Enlace de tarjeta pronto: escríbanos",
   zelleSub:"Envíe a "+ZELLE,copy:"Copiar correo de Zelle",copied:"¡Copiado! ✓",cashBtn:"Pagar con Cash App",ppBtn:"Pagar con PayPal",
@@ -205,7 +205,7 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY()))}catch(e){}
 
 function steps(){
  const signed=!!saved||B.status==="signed",paid=PAID||B.status==="paid";
- const st=[1,paid?1:0,signed?1:0,0];
+ const st=[1,signed?1:0,paid?1:0,0];
  $("#steps").innerHTML=t("steps").map((s,i)=>`<div class="step${st[i]?" done":""}"><b>${st[i]?"✓":i+1}</b>${esc(s)}</div>`).join("");
  $("#pill").textContent=signed?t("lockedIn"):(L==="es"?"Pendiente":"Pending");$("#pill").className="pill"+(signed?" ok":"");
 }
@@ -226,16 +226,7 @@ function render(){
 <tr class="totrow"><td colspan="3">${esc(t("total"))}</td><td class="r">${money(B.total)}</td></tr></tbody></table>
 ${B.note?`<div class="note">🚐 ${esc(B.note)}</div>`:""}</div></details>
 
-<details class="sec" open id="secPay"><summary><span class="num">2</span><h2>${esc(t("pay"))} ${money(B.total)}</h2><span class="chev">›</span></summary><div class="body">
-${PAID||B.status==="paid"?`<div class="signed" style="margin-bottom:12px">${esc(t("paidOk"))}</div>`:""}<p style="margin-top:0">${esc(t("payLead"))}</p>
-<div class="pays">
-<div class="pay card"><div class="badge">💳</div><div class="t"><h3>${esc(t("card"))}</h3><p>${esc(t("cardSub"))}</p></div><button class="btn" type="button" id="payCard">${esc(t("cardBtn"))}</button></div>
-<div class="pay zelle"><div class="badge">Z</div><div class="t"><h3>Zelle</h3><p>${esc(t("zelleSub"))}<br>OH WAU PATITAS LLC</p></div><button class="btn" type="button" id="cz">${esc(t("copy"))}</button></div>
-<div class="pay cash"><div class="badge">$</div><div class="t"><h3>Cash App</h3><p>$ilorita</p></div><a class="btn" href="https://cash.app/$ilorita">${esc(t("cashBtn"))}</a></div>
-<div class="pay pp"><div class="badge">P</div><div class="t"><h3>PayPal</h3><p>Oh Wau, Patitas!</p></div><a class="btn" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2">${esc(t("ppBtn"))}</a></div>
-</div><p class="payhint">${esc(t("q"))} (772) 775-5227</p></div></details>
-
-<details class="sec${saved?" done":""}" open id="secSign"><summary><span class="num">3</span><h2>${esc(t("sign"))}</h2>${saved?`<span class="tag">✓ ${esc(t("lockedIn"))}</span>`:""}<span class="chev">›</span></summary><div class="body">
+<details class="sec${saved?" done":""}" open id="secSign"><summary><span class="num">2</span><h2>${esc(t("sign"))}</h2>${saved?`<span class="tag">✓ ${esc(t("lockedIn"))}</span>`:""}<span class="chev">›</span></summary><div class="body">
 ${saved?signedBlock:`<p style="margin-top:0">${esc(t("signLead"))}</p>
 <div class="wbar" aria-hidden="true"><div class="wfill" id="wfill"></div></div>
 <div class="wdots" id="wdots">${t("wsteps").map((n,i)=>`<span data-i="${i}">${i+1}. ${esc(n)}</span>`).join("")}</div>
@@ -267,6 +258,15 @@ ${saved?signedBlock:`<p style="margin-top:0">${esc(t("signLead"))}</p>
 <div class="err" id="err" role="alert"></div>
 <div class="wnav"><button class="btn ghost" type="button" id="wBack">${esc(t("back"))}</button><button class="btn" type="button" id="wNext">${esc(t("next"))}</button><button class="btn" type="button" id="send" hidden>${esc(t("submit"))}</button></div>`}
 </div></details>
+
+<details class="sec" open id="secPay"><summary><span class="num">3</span><h2>${esc(t("pay"))} ${money(B.total)}</h2><span class="chev">›</span></summary><div class="body">
+${PAID||B.status==="paid"?`<div class="signed" style="margin-bottom:12px">${esc(t("paidOk"))}</div>`:""}<p style="margin-top:0">${esc(t("payLead"))}</p>
+<div class="pays">
+<div class="pay card"><div class="badge">💳</div><div class="t"><h3>${esc(t("card"))}</h3><p>${esc(t("cardSub"))}</p></div><button class="btn" type="button" id="payCard">${esc(t("cardBtn"))}</button></div>
+<div class="pay zelle"><div class="badge">Z</div><div class="t"><h3>Zelle</h3><p>${esc(t("zelleSub"))}<br>OH WAU PATITAS LLC</p></div><button class="btn" type="button" id="cz">${esc(t("copy"))}</button></div>
+<div class="pay cash"><div class="badge">$</div><div class="t"><h3>Cash App</h3><p>$ilorita</p></div><a class="btn" href="https://cash.app/$ilorita">${esc(t("cashBtn"))}</a></div>
+<div class="pay pp"><div class="badge">P</div><div class="t"><h3>PayPal</h3><p>Oh Wau, Patitas!</p></div><a class="btn" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2">${esc(t("ppBtn"))}</a></div>
+</div><p class="payhint">${esc(t("q"))} (772) 775-5227</p></div></details>
 
 <details class="sec done" open><summary><span class="num">🐾</span><h2>${esc(t("paw"))}</h2><span class="chev">›</span></summary><div class="body">
 <div class="paw" id="pawBox"><h3>${B.pawsEarned} ${esc(t("paws"))}</h3><p>${esc(t("pawLead"))}</p>
@@ -325,7 +325,7 @@ function sigPad(){
    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()});
    if(!r.ok)throw new Error(r.status);
    saved={name:data.signed_name,at,sig};try{localStorage.setItem(KEY(),JSON.stringify(saved))}catch(e){}
-   render();$("#secSign").scrollIntoView({behavior:"smooth",block:"start"});
+   render();$("#secPay").scrollIntoView({behavior:"smooth",block:"start"});
   }catch(e){$("#err").textContent=t("fail");btn.disabled=false;btn.textContent=t("submit")}
  };
 }
