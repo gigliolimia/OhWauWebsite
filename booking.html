@@ -113,6 +113,7 @@ label.f span.req{color:var(--pink)}
 .term ul{margin:0 0 10px}
 .wnav{display:flex;gap:10px;margin-top:10px}.wnav .btn{flex:1}.wnav [hidden]{display:none!important}
 .f input.bad{border-color:#b3261e}
+.consent{font-size:13px;color:var(--mut);background:var(--pink-xs);border-radius:12px;padding:10px 12px;margin:12px 0 0}
 .err{color:#b3261e;font-weight:700;font-size:14px;margin-top:10px;min-height:20px}
 .signed{background:#e9fbf2;border:2px solid #9be3c0;border-radius:14px;padding:14px;color:#0f6b41;font-weight:700}
 .signed img{max-width:260px;background:#fff;border-radius:8px;margin-top:8px;display:block}
@@ -163,10 +164,10 @@ const T={
   payLead:"Pick the way that's easiest for you. Once your payment is confirmed, we'll text you all the boarding details!",
   card:"Credit or debit card",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pay by card",cardSoon:"Card link coming soon: text us",
   zelleSub:"Send to "+ZELLE,copy:"Copy Zelle email",copied:"Copied! ✓",cashBtn:"Pay with Cash App",ppBtn:"Pay with PayPal",
-  signLead:"4 quick steps, about 2 minutes. You read and agree to everything at the end.",agreeTick:"I have read and agree to this part",wsteps:["Your contact info","Your pet","Your choices","Read & sign"],next:"Next",back:"Back",needStep:"Please fill in the starred boxes.",reviewLead:"Tap each part to read it. Then tick the box below and sign.",agreeAll:"I have read and agree to all 5 parts of the Boarding Agreement",
+  signLead:"4 quick steps, about 2 minutes. You read and agree to everything at the end.",agreeTick:"I have read and agree to this part",wsteps:["Your contact info","Your pet","Your choices","Read & agree"],next:"Next",back:"Back",needStep:"Please fill in the starred boxes.",reviewLead:"Tap each part to read it. When you're ready, tap the button below.",consentNote:"By tapping \"I agree & sign\", you agree to all 5 parts of our Boarding Agreement. This tap is your electronic signature.",agreeAll:"I have read and agree to all 5 parts of the Boarding Agreement",
   info:"Your pet's info",phone:"Phone",email:"Email",addr:"Home address (for drop-off)",emerg:"Emergency contact (name and phone)",vet:"Your vet (name and phone)",food:"Food: brand, amount, times",meds:"Medicines: name, dose, times (or none)",beh:"Anything we should know? Fears, habits, ever bitten?",
   vetlim:"If we can't reach you, OK to spend on vet care up to $",photo:"Please don't share photos of my pets or my comments online",
-  signName:"Type your full name",sigHere:"Sign here with your finger or mouse",clear:"Clear",submit:"Sign agreement",sending:"Sending…",
+  signName:"Type your full name",sigHere:"Sign here with your finger or mouse",clear:"Clear",submit:"I agree & sign",sending:"Sending…",
   needAll:"Please tick the box, type your name and sign.",fail:"That didn't go through. Please try again, or text us at (772) 775-5227.",
   signedOk:"Signed! Thank you, we got it. 🐾",signedOn:"Signed on",
   pawLead:"Every visit earns a paw. Your 4th visit is 15% off, and your 6th is FREE!",magic:"✨ Sprinkle the magic again",paws:"paws stamped!",
@@ -178,10 +179,10 @@ const T={
   payLead:"Elija la forma más fácil para usted. Cuando confirmemos su pago, le enviaremos todos los detalles del hospedaje.",
   card:"Tarjeta de crédito o débito",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pagar con tarjeta",cardSoon:"Enlace de tarjeta pronto: escríbanos",
   zelleSub:"Envíe a "+ZELLE,copy:"Copiar correo de Zelle",copied:"¡Copiado! ✓",cashBtn:"Pagar con Cash App",ppBtn:"Pagar con PayPal",
-  signLead:"4 pasos rápidos, unos 2 minutos. Al final lee y acepta todo.",agreeTick:"Leí y acepto esta parte",wsteps:["Sus datos","Su mascota","Sus opciones","Leer y firmar"],next:"Siguiente",back:"Atrás",needStep:"Complete las casillas con estrella.",reviewLead:"Toque cada parte para leerla. Luego marque la casilla y firme.",agreeAll:"Leí y acepto las 5 partes del Acuerdo de hospedaje",
+  signLead:"4 pasos rápidos, unos 2 minutos. Al final lee y acepta todo.",agreeTick:"Leí y acepto esta parte",wsteps:["Sus datos","Su mascota","Sus opciones","Leer y aceptar"],next:"Siguiente",back:"Atrás",needStep:"Complete las casillas con estrella.",reviewLead:"Toque cada parte para leerla. Cuando esté listo, toque el botón abajo.",consentNote:"Al tocar \"Acepto y firmo\", acepta las 5 partes de nuestro Acuerdo de hospedaje. Este toque es su firma electrónica.",agreeAll:"Leí y acepto las 5 partes del Acuerdo de hospedaje",
   info:"Información de su mascota",phone:"Teléfono",email:"Correo",addr:"Dirección (para la entrega)",emerg:"Contacto de emergencia (nombre y teléfono)",vet:"Su veterinario (nombre y teléfono)",food:"Comida: marca, cantidad, horario",meds:"Medicinas: nombre, dosis, horario (o ninguna)",beh:"¿Algo que debamos saber? Miedos, hábitos, ¿ha mordido?",
   vetlim:"Si no le encontramos, puede gastar en veterinario hasta $",photo:"Por favor no compartan fotos de mis mascotas ni mis comentarios",
-  signName:"Escriba su nombre completo",sigHere:"Firme aquí con su dedo o el mouse",clear:"Borrar",submit:"Firmar acuerdo",sending:"Enviando…",
+  signName:"Escriba su nombre completo",sigHere:"Firme aquí con su dedo o el mouse",clear:"Borrar",submit:"Acepto y firmo",sending:"Enviando…",
   needAll:"Marque la casilla, escriba su nombre y firme.",fail:"No se pudo enviar. Intente de nuevo o escríbanos al (772) 775-5227.",
   signedOk:"¡Firmado! Gracias, lo recibimos. 🐾",signedOn:"Firmado el",
   pawLead:"Cada visita gana una patita. ¡Su 4ª visita tiene 15% de descuento y la 6ª es GRATIS!",magic:"✨ Ver la magia otra vez",paws:"¡patitas selladas!",
@@ -250,13 +251,10 @@ ${saved?signedBlock:`<p style="margin-top:0">${esc(t("signLead"))}</p>
 <section class="wstep" data-w="3" hidden><h3>${esc(t("wsteps")[3])}</h3>
 <p style="margin:4px 0 8px">${esc(t("reviewLead"))}</p>
 <div class="terms">${TERMS[L].map((s,i)=>`<details class="term"><summary>${i+1}. ${esc(s[0])}</summary><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`).join("")}</div>
-<label class="agree"><input type="checkbox" id="agAll"> ${esc(t("agreeAll"))}</label>
-<label class="f" style="margin-top:14px">${esc(t("signName"))} <span class="req">*</span><input id="fName" autocomplete="name" value="${esc(B.client)}" data-req></label>
-<div class="sigbox"><canvas id="sig"></canvas><span class="ph" id="sigph">${esc(t("sigHere"))}</span></div>
-<div class="sigrow"><span>✍️</span><button type="button" id="sigClear">${esc(t("clear"))}</button></div>
+<p class="consent">${esc(t("consentNote"))}</p>
 </section>
 <div class="err" id="err" role="alert"></div>
-<div class="wnav"><button class="btn ghost" type="button" id="wBack">${esc(t("back"))}</button><button class="btn" type="button" id="wNext">${esc(t("next"))}</button><button class="btn" type="button" id="send" hidden>${esc(t("submit"))}</button></div>`}
+<div class="wnav"><button class="btn ghost" type="button" id="wBack">${esc(t("back"))}</button><button class="btn" type="button" id="wNext">${esc(t("next"))}</button><button class="btn" type="button" id="send" hidden>✅ ${esc(t("submit"))}</button></div>`}
 </div></details>
 
 <details class="sec" open id="secPay"><summary><span class="num">3</span><h2>${esc(t("pay"))} ${money(B.total)}</h2><span class="chev">›</span></summary><div class="body">
@@ -295,19 +293,11 @@ function wire(){
 }
 
 function sigPad(){
- const c=$("#sig"),x=c.getContext("2d");let draw=false,inked=false,last=null;
- const size=()=>{const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);x.lineWidth=2.6;x.lineCap="round";x.lineJoin="round";x.strokeStyle="#3a2340";inked=false;$("#sigph").style.display=""};
- size();const sro=new ResizeObserver(()=>{if(!inked)size()});sro.observe(c);
- const pos=e=>{const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
- c.addEventListener("pointerdown",e=>{draw=true;last=pos(e);c.setPointerCapture(e.pointerId)});
- c.addEventListener("pointermove",e=>{if(!draw)return;const p=pos(e);x.beginPath();x.moveTo(last.x,last.y);x.lineTo(p.x,p.y);x.stroke();last=p;if(!inked){inked=true;$("#sigph").style.display="none"}});
- const up=()=>{draw=false};c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
- $("#sigClear").onclick=size;
  let W=0;const steps=[...document.querySelectorAll(".wstep")],dots=[...document.querySelectorAll("#wdots span")];
  const show=(n,sc)=>{W=n;steps.forEach((el,i)=>el.hidden=i!==n);dots.forEach((d,i)=>d.className=i===n?"on":i<n?"ok":"");
   $("#wfill").style.width=((n+1)/steps.length*100)+"%";$("#wBack").style.visibility=n?"visible":"hidden";
   $("#wNext").hidden=n===steps.length-1;$("#send").hidden=n!==steps.length-1;$("#err").textContent="";
-  if(n===steps.length-1&&!inked)size();if(sc)$("#secSign").scrollIntoView({behavior:"smooth",block:"start"})};
+  if(sc)$("#secSign").scrollIntoView({behavior:"smooth",block:"start"})};
  $("#wNext").onclick=()=>{const miss=[...steps[W].querySelectorAll("[data-req]")].filter(i=>!i.value.trim());
   steps[W].querySelectorAll("[data-req]").forEach(i=>i.classList.toggle("bad",!i.value.trim()));
   if(miss.length){$("#err").textContent=t("needStep");miss[0].focus();return}show(W+1,1)};
@@ -315,12 +305,11 @@ function sigPad(){
  show(window.__wStep||0);window.__wStep=0;
  $("#send").onclick=async()=>{
   const v=id=>$(id).value.trim();
-  if(!$("#agAll").checked||!v("#fName")||!inked){$("#err").textContent=t("needAll");return}
   $("#err").textContent="";const btn=$("#send");btn.disabled=true;btn.textContent=t("sending");
-  const sig=c.toDataURL("image/png"),at=new Date().toISOString();
+  const at=new Date().toISOString(),sig="Consent button tapped ("+L+") · "+navigator.userAgent;
   const data={"form-name":"booking-agreement","bot-field":"",booking:B.code,invoice:B.invoiceNumber,client:B.client,pets:B.pets,total:money(B.total),
    phone:v("#fPhone"),email:v("#fEmail"),address:v("#fAddr"),emergency_contact:v("#fEmerg"),vet:v("#fVet"),food:v("#fFood"),meds:v("#fMeds"),behavior:v("#fBeh"),
-   vet_limit:"$"+v("#fLim"),photo_optout:$("#fPhoto").checked?"YES, do not share photos or comments":"no",agreed_sections:"ALL: "+TERMS.en.map(x=>x[0]).join(" | "),signed_name:v("#fName"),signed_at:at,signature:sig};
+   vet_limit:"$"+v("#fLim"),photo_optout:$("#fPhoto").checked?"YES, do not share photos or comments":"no",agreed_sections:"ALL: "+TERMS.en.map(x=>x[0]).join(" | "),signed_name:B.client,signed_at:at,signature:sig};
   try{
    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()});
    if(!r.ok)throw new Error(r.status);
