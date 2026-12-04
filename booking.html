@@ -103,6 +103,16 @@ label.f span.req{color:var(--pink)}
 .sigbox .ph{position:absolute;left:14px;bottom:10px;font-size:13px;color:#c9a6b8;pointer-events:none}
 .sigrow{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--mut)}
 .sigrow button{background:none;border:0;color:var(--pink-d);font:800 13px Nunito;cursor:pointer;min-height:36px}
+.wbar{height:8px;background:var(--pink-xs);border-radius:99px;overflow:hidden;margin:6px 0 8px}
+.wfill{height:100%;width:25%;background:var(--pink);border-radius:99px;transition:width .3s}
+.wdots{display:flex;flex-wrap:wrap;gap:6px 12px;font:700 12px Nunito;color:var(--mut);margin-bottom:6px}
+.wdots span.on{color:var(--pink-d)}.wdots span.ok{color:var(--ok)}
+.wstep h3{font-size:19px;color:var(--brown);margin:10px 0 2px}
+.term{border:2px solid var(--line);border-radius:12px;margin:6px 0;padding:0 12px}
+.term summary{cursor:pointer;font:700 15px Nunito;color:var(--brown);min-height:44px;display:flex;align-items:center}
+.term ul{margin:0 0 10px}
+.wnav{display:flex;gap:10px;margin-top:10px}.wnav .btn{flex:1}.wnav [hidden]{display:none!important}
+.f input.bad{border-color:#b3261e}
 .err{color:#b3261e;font-weight:700;font-size:14px;margin-top:10px;min-height:20px}
 .signed{background:#e9fbf2;border:2px solid #9be3c0;border-radius:14px;padding:14px;color:#0f6b41;font-weight:700}
 .signed img{max-width:260px;background:#fff;border-radius:8px;margin-top:8px;display:block}
@@ -153,11 +163,11 @@ const T={
   payLead:"Pick the way that's easiest for you. Once your payment is confirmed, we'll text you all the boarding details!",
   card:"Credit or debit card",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pay by card",cardSoon:"Card link coming soon: text us",
   zelleSub:"Send to "+ZELLE,copy:"Copy Zelle email",copied:"Copied! ✓",cashBtn:"Pay with Cash App",ppBtn:"Pay with PayPal",
-  signLead:"Please read each part and tick the box. Then fill in your pet's info and sign at the bottom.",agreeTick:"I have read and agree to this part",
+  signLead:"4 quick steps, about 2 minutes. You read and agree to everything at the end.",agreeTick:"I have read and agree to this part",wsteps:["Your contact info","Your pet","Your choices","Read & sign"],next:"Next",back:"Back",needStep:"Please fill in the starred boxes.",reviewLead:"Tap each part to read it. Then tick the box below and sign.",agreeAll:"I have read and agree to all 5 parts of the Boarding Agreement",
   info:"Your pet's info",phone:"Phone",email:"Email",addr:"Home address (for drop-off)",emerg:"Emergency contact (name and phone)",vet:"Your vet (name and phone)",food:"Food: brand, amount, times",meds:"Medicines: name, dose, times (or none)",beh:"Anything we should know? Fears, habits, ever bitten?",
   vetlim:"If we can't reach you, OK to spend on vet care up to $",photo:"Please don't share photos of my pets or my comments online",
   signName:"Type your full name",sigHere:"Sign here with your finger or mouse",clear:"Clear",submit:"Sign agreement",sending:"Sending…",
-  needAll:"Please tick every part, fill in the starred boxes and sign.",fail:"That didn't go through. Please try again, or text us at (772) 775-5227.",
+  needAll:"Please tick the box, type your name and sign.",fail:"That didn't go through. Please try again, or text us at (772) 775-5227.",
   signedOk:"Signed! Thank you, we got it. 🐾",signedOn:"Signed on",
   pawLead:"Every visit earns a paw. Your 4th visit is 15% off, and your 6th is FREE!",magic:"✨ Sprinkle the magic again",paws:"paws stamped!",
   revLead:"Loved your experience? A quick Google review helps our small, women-owned business so much.",revBtn:"Write a Google review",
@@ -168,11 +178,11 @@ const T={
   payLead:"Elija la forma más fácil para usted. Cuando confirmemos su pago, le enviaremos todos los detalles del hospedaje.",
   card:"Tarjeta de crédito o débito",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pagar con tarjeta",cardSoon:"Enlace de tarjeta pronto: escríbanos",
   zelleSub:"Envíe a "+ZELLE,copy:"Copiar correo de Zelle",copied:"¡Copiado! ✓",cashBtn:"Pagar con Cash App",ppBtn:"Pagar con PayPal",
-  signLead:"Lea cada parte y marque la casilla. Luego complete la información de su mascota y firme abajo.",agreeTick:"Leí y acepto esta parte",
+  signLead:"4 pasos rápidos, unos 2 minutos. Al final lee y acepta todo.",agreeTick:"Leí y acepto esta parte",wsteps:["Sus datos","Su mascota","Sus opciones","Leer y firmar"],next:"Siguiente",back:"Atrás",needStep:"Complete las casillas con estrella.",reviewLead:"Toque cada parte para leerla. Luego marque la casilla y firme.",agreeAll:"Leí y acepto las 5 partes del Acuerdo de hospedaje",
   info:"Información de su mascota",phone:"Teléfono",email:"Correo",addr:"Dirección (para la entrega)",emerg:"Contacto de emergencia (nombre y teléfono)",vet:"Su veterinario (nombre y teléfono)",food:"Comida: marca, cantidad, horario",meds:"Medicinas: nombre, dosis, horario (o ninguna)",beh:"¿Algo que debamos saber? Miedos, hábitos, ¿ha mordido?",
   vetlim:"Si no le encontramos, puede gastar en veterinario hasta $",photo:"Por favor no compartan fotos de mis mascotas ni mis comentarios",
   signName:"Escriba su nombre completo",sigHere:"Firme aquí con su dedo o el mouse",clear:"Borrar",submit:"Firmar acuerdo",sending:"Enviando…",
-  needAll:"Marque cada parte, complete las casillas con estrella y firme.",fail:"No se pudo enviar. Intente de nuevo o escríbanos al (772) 775-5227.",
+  needAll:"Marque la casilla, escriba su nombre y firme.",fail:"No se pudo enviar. Intente de nuevo o escríbanos al (772) 775-5227.",
   signedOk:"¡Firmado! Gracias, lo recibimos. 🐾",signedOn:"Firmado el",
   pawLead:"Cada visita gana una patita. ¡Su 4ª visita tiene 15% de descuento y la 6ª es GRATIS!",magic:"✨ Ver la magia otra vez",paws:"¡patitas selladas!",
   revLead:"¿Le encantó? Una reseña rápida en Google ayuda muchísimo a nuestro pequeño negocio de mujeres.",revBtn:"Escribir reseña en Google",
@@ -227,25 +237,35 @@ ${PAID||B.status==="paid"?`<div class="signed" style="margin-bottom:12px">${esc(
 
 <details class="sec${saved?" done":""}" open id="secSign"><summary><span class="num">3</span><h2>${esc(t("sign"))}</h2>${saved?`<span class="tag">✓ ${esc(t("lockedIn"))}</span>`:""}<span class="chev">›</span></summary><div class="body">
 ${saved?signedBlock:`<p style="margin-top:0">${esc(t("signLead"))}</p>
-<div class="terms">${TERMS[L].map((s,i)=>`<h3>${i+1}. ${esc(s[0])}</h3><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul><label class="agree"><input type="checkbox" class="ag" data-s="${esc(TERMS.en[i][0])}"> ${esc(t("agreeTick"))}</label>`).join("")}</div>
-<h3 style="font-size:18px;color:var(--brown);margin:20px 0 0">${esc(t("info"))}</h3>
-<div class="fields">
-<label class="f">${esc(t("phone"))} <span class="req">*</span><input id="fPhone" type="tel" autocomplete="tel" required></label>
+<div class="wbar" aria-hidden="true"><div class="wfill" id="wfill"></div></div>
+<div class="wdots" id="wdots">${t("wsteps").map((n,i)=>`<span data-i="${i}">${i+1}. ${esc(n)}</span>`).join("")}</div>
+<section class="wstep" data-w="0"><h3>${esc(t("wsteps")[0])}</h3><div class="fields">
+<label class="f">${esc(t("phone"))} <span class="req">*</span><input id="fPhone" type="tel" autocomplete="tel" data-req></label>
 <label class="f">${esc(t("email"))}<input id="fEmail" type="email" autocomplete="email"></label>
-<label class="f full">${esc(t("addr"))} <span class="req">*</span><input id="fAddr" autocomplete="street-address" required></label>
-<label class="f">${esc(t("emerg"))} <span class="req">*</span><input id="fEmerg" required></label>
-<label class="f">${esc(t("vet"))} <span class="req">*</span><input id="fVet" required></label>
+<label class="f full">${esc(t("addr"))} <span class="req">*</span><input id="fAddr" autocomplete="street-address" data-req></label>
+<label class="f full">${esc(t("emerg"))} <span class="req">*</span><input id="fEmerg" data-req></label>
+</div></section>
+<section class="wstep" data-w="1" hidden><h3>${esc(t("wsteps")[1])}</h3><div class="fields">
+<label class="f full">${esc(t("vet"))} <span class="req">*</span><input id="fVet" data-req></label>
 <label class="f full">${esc(t("food"))}<textarea id="fFood"></textarea></label>
 <label class="f full">${esc(t("meds"))}<textarea id="fMeds"></textarea></label>
 <label class="f full">${esc(t("beh"))}<textarea id="fBeh"></textarea></label>
-<label class="f">${esc(t("vetlim"))} <span class="req">*</span><input id="fLim" inputmode="decimal" required></label>
+</div></section>
+<section class="wstep" data-w="2" hidden><h3>${esc(t("wsteps")[2])}</h3><div class="fields">
+<label class="f full">${esc(t("vetlim"))} <span class="req">*</span><input id="fLim" inputmode="decimal" data-req></label>
 </div>
 <label class="agree" style="background:#fff;border:2px solid var(--line)"><input type="checkbox" id="fPhoto"> ${esc(t("photo"))}</label>
-<label class="f" style="margin-top:14px">${esc(t("signName"))} <span class="req">*</span><input id="fName" autocomplete="name" value="${esc(B.client)}"></label>
+</section>
+<section class="wstep" data-w="3" hidden><h3>${esc(t("wsteps")[3])}</h3>
+<p style="margin:4px 0 8px">${esc(t("reviewLead"))}</p>
+<div class="terms">${TERMS[L].map((s,i)=>`<details class="term"><summary>${i+1}. ${esc(s[0])}</summary><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`).join("")}</div>
+<label class="agree"><input type="checkbox" id="agAll"> ${esc(t("agreeAll"))}</label>
+<label class="f" style="margin-top:14px">${esc(t("signName"))} <span class="req">*</span><input id="fName" autocomplete="name" value="${esc(B.client)}" data-req></label>
 <div class="sigbox"><canvas id="sig"></canvas><span class="ph" id="sigph">${esc(t("sigHere"))}</span></div>
 <div class="sigrow"><span>✍️</span><button type="button" id="sigClear">${esc(t("clear"))}</button></div>
+</section>
 <div class="err" id="err" role="alert"></div>
-<button class="btn block" type="button" id="send">${esc(t("submit"))}</button>`}
+<div class="wnav"><button class="btn ghost" type="button" id="wBack">${esc(t("back"))}</button><button class="btn" type="button" id="wNext">${esc(t("next"))}</button><button class="btn" type="button" id="send" hidden>${esc(t("submit"))}</button></div>`}
 </div></details>
 
 <details class="sec done" open><summary><span class="num">🐾</span><h2>${esc(t("paw"))}</h2><span class="chev">›</span></summary><div class="body">
@@ -283,15 +303,24 @@ function sigPad(){
  c.addEventListener("pointermove",e=>{if(!draw)return;const p=pos(e);x.beginPath();x.moveTo(last.x,last.y);x.lineTo(p.x,p.y);x.stroke();last=p;if(!inked){inked=true;$("#sigph").style.display="none"}});
  const up=()=>{draw=false};c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
  $("#sigClear").onclick=size;
+ let W=0;const steps=[...document.querySelectorAll(".wstep")],dots=[...document.querySelectorAll("#wdots span")];
+ const show=(n,sc)=>{W=n;steps.forEach((el,i)=>el.hidden=i!==n);dots.forEach((d,i)=>d.className=i===n?"on":i<n?"ok":"");
+  $("#wfill").style.width=((n+1)/steps.length*100)+"%";$("#wBack").style.visibility=n?"visible":"hidden";
+  $("#wNext").hidden=n===steps.length-1;$("#send").hidden=n!==steps.length-1;$("#err").textContent="";
+  if(n===steps.length-1&&!inked)size();if(sc)$("#secSign").scrollIntoView({behavior:"smooth",block:"start"})};
+ $("#wNext").onclick=()=>{const miss=[...steps[W].querySelectorAll("[data-req]")].filter(i=>!i.value.trim());
+  steps[W].querySelectorAll("[data-req]").forEach(i=>i.classList.toggle("bad",!i.value.trim()));
+  if(miss.length){$("#err").textContent=t("needStep");miss[0].focus();return}show(W+1,1)};
+ $("#wBack").onclick=()=>show(Math.max(0,W-1),1);
+ show(window.__wStep||0);window.__wStep=0;
  $("#send").onclick=async()=>{
-  const ags=[...document.querySelectorAll(".ag")],v=id=>$(id).value.trim();
-  const need=["#fPhone","#fAddr","#fEmerg","#fVet","#fLim","#fName"];
-  if(!ags.every(a=>a.checked)||need.some(id=>!v(id))||!inked){$("#err").textContent=t("needAll");return}
+  const v=id=>$(id).value.trim();
+  if(!$("#agAll").checked||!v("#fName")||!inked){$("#err").textContent=t("needAll");return}
   $("#err").textContent="";const btn=$("#send");btn.disabled=true;btn.textContent=t("sending");
   const sig=c.toDataURL("image/png"),at=new Date().toISOString();
   const data={"form-name":"booking-agreement","bot-field":"",booking:B.code,invoice:B.invoiceNumber,client:B.client,pets:B.pets,total:money(B.total),
    phone:v("#fPhone"),email:v("#fEmail"),address:v("#fAddr"),emergency_contact:v("#fEmerg"),vet:v("#fVet"),food:v("#fFood"),meds:v("#fMeds"),behavior:v("#fBeh"),
-   vet_limit:"$"+v("#fLim"),photo_optout:$("#fPhoto").checked?"YES, do not share photos or comments":"no",agreed_sections:ags.map(a=>a.dataset.s).join(" | "),signed_name:v("#fName"),signed_at:at,signature:sig};
+   vet_limit:"$"+v("#fLim"),photo_optout:$("#fPhoto").checked?"YES, do not share photos or comments":"no",agreed_sections:"ALL: "+TERMS.en.map(x=>x[0]).join(" | "),signed_name:v("#fName"),signed_at:at,signature:sig};
   try{
    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()});
    if(!r.ok)throw new Error(r.status);
@@ -328,7 +357,11 @@ function pawFx(){
   fairy={path,hits,t0:performance.now()+250,dur:850*(path.length-1)};if(!raf)raf=requestAnimationFrame(loop)}};
 }
 
-$("#lang").onclick=()=>{L=L==="en"?"es":"en";render()};
+$("#lang").onclick=()=>{const ids=["fPhone","fEmail","fAddr","fEmerg","fVet","fFood","fMeds","fBeh","fLim","fName"],keep={};
+ ids.forEach(i=>{const el=document.getElementById(i);if(el)keep[i]=el.value});const ph=$("#fPhoto"),ag=$("#agAll");
+ const cur=[...document.querySelectorAll(".wstep")].findIndex(el=>!el.hidden);window.__wStep=cur>0?cur:0;
+ const k2={photo:ph&&ph.checked,ag:ag&&ag.checked};L=L==="en"?"es":"en";render();
+ ids.forEach(i=>{const el=document.getElementById(i);if(el&&keep[i]!=null)el.value=keep[i]});if($("#fPhoto"))$("#fPhoto").checked=!!k2.photo;if($("#agAll"))$("#agAll").checked=!!k2.ag};
 $("#toggleAll").onclick=()=>{const ds=[...document.querySelectorAll("details.sec")],open=ds.some(d=>d.open);ds.forEach(d=>d.open=!open);$("#toggleAll").textContent=open?t("expand"):t("collapse")};
 
 const code=(new URLSearchParams(location.search).get("b")||"").replace(/[^a-z0-9-]/gi,"");
