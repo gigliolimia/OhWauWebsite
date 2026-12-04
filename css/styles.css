@@ -2705,3 +2705,67 @@ html { scroll-behavior: smooth; }
     background: transparent;
   }
 }
+
+/* Paw walk: a pup wanders behind the content leaving real paw prints */
+.paw-walk {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.paw-walk-print {
+  position: absolute;
+  width: 30px;
+  height: auto;
+  opacity: 0;
+  transform: rotate(var(--rot, 0deg)) scale(0.6);
+  transition: opacity 0.4s ease-out, transform 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.paw-walk-print.is-shown {
+  opacity: 0.22;
+  transform: rotate(var(--rot, 0deg)) scale(1);
+}
+
+.paw-walk-print.is-shown.is-fading {
+  opacity: 0;
+  transition: opacity 1.5s ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paw-walk-print {
+    transition: none;
+  }
+}
+
+/* Booking steps and policies on the estimator */
+.est-steps {
+  margin: 1.2rem 0 0.8rem;
+  padding: 1.1rem 1.3rem;
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  background: var(--mist);
+}
+
+.est-steps h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--display);
+  font-size: 1.15rem;
+}
+
+.est-steps h3 + ol,
+.est-steps h3 + ul {
+  margin: 0 0 1rem;
+  padding-left: 1.3rem;
+}
+
+.est-steps li {
+  margin: 0.3rem 0;
+  line-height: 1.45;
+}
+
+.est-steps ul:last-child {
+  margin-bottom: 0;
+}
