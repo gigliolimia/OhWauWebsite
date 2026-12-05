@@ -192,7 +192,7 @@ label.f{font-size:16px}
 .opt .op{font:700 22px Fredoka,sans-serif;color:var(--pink-d)}
 .opt:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
 </style>
-<script src="js/agreement.js?v=1"></script>
+<script src="js/agreement.js?v=2"></script>
 <!-- Netlify Forms: this hidden copy lets Netlify find the form at deploy time -->
 <form name="booking-agreement" data-netlify="true" netlify-honeypot="bot-field" hidden>
 <input name="bot-field"><input name="booking"><input name="invoice"><input name="client"><input name="pets"><input name="total"><input name="chosen_option">
@@ -291,7 +291,7 @@ ${B.transport||/groom|walk|visit/i.test(B.service||"")?((B.prefill||{}).address?
 <label class="f full">${esc(t("beh"))}<textarea id="fBeh"></textarea></label>
 </div></section>
 <section class="wstep" data-w="2" hidden><h3>${esc(t("wsteps")[2])}</h3><div class="fields">
-<label class="f full">${esc(t("vetlim"))} <span class="req">*</span><input id="fLim" inputmode="decimal" data-req></label>
+
 </div>
 <label class="f full" style="display:block;margin:10px 0">${esc(t("notes"))}<textarea id="fNotes" placeholder="${esc(t("notesPh"))}"></textarea></label>
 <label class="agree" style="background:#fff;border:2px solid var(--line)"><input type="checkbox" id="fPhoto"> ${esc(t("photo"))}</label>
@@ -387,7 +387,7 @@ function sigPad(){
   const at=new Date().toISOString(),sig="Consent button tapped ("+L+") · "+navigator.userAgent;
   const data={"form-name":"booking-agreement","bot-field":"",booking:B.code,invoice:B.invoiceNumber,client:B.client,pets:B.pets,total:money(B.total),chosen_option:B.options?(B.options[B.optIdx].label.en+" – "+money(B.total)):"",
    phone:v("#fPhone"),email:$("#fEmail")?v("#fEmail"):"",address:$("#fAddr")?v("#fAddr"):"",emergency_contact:v("#fEmergName")+" – "+v("#fEmergPhone"),vet:v("#fVet"),food:v("#fFood"),meds:v("#fMeds"),behavior:v("#fBeh"),
-   vet_limit:"$"+v("#fLim"),photo_optout:$("#fPhoto").checked?"YES, do not share photos or comments":"no",client_notes:v("#fNotes"),extra_care:$("#fExtra")&&$("#fExtra").checked?"YES, add Extra Care $10/night":"no",agreed_sections:"Checked box: read and agreed to full Service Agreement (version "+window.OWP_AGREEMENT_VERSION+", "+L+"). Sections: "+TERMS.en.map(x=>x[0]).join(" | "),signed_name:B.client,signed_at:at,signature:sig};
+   vet_limit:"not asked",photo_optout:$("#fPhoto").checked?"YES, do not share photos or comments":"no",client_notes:v("#fNotes"),extra_care:$("#fExtra")&&$("#fExtra").checked?"YES, add Extra Care $10/night":"no",agreed_sections:"Checked box: read and agreed to full Service Agreement (version "+window.OWP_AGREEMENT_VERSION+", "+L+"). Sections: "+TERMS.en.map(x=>x[0]).join(" | "),signed_name:B.client,signed_at:at,signature:sig};
   try{
    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()});
    if(!r.ok)throw new Error(r.status);

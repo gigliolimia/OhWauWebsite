@@ -19,7 +19,7 @@ window.OWP_TERMS={
    "Emergencies and vet care",
    [
     "If your pet seems sick or hurt, we'll call you, then your emergency contact.",
-    "If we can't reach either of you, you authorize us to take your pet to your vet or the nearest emergency vet and approve care up to the amount you set below.",
+    "If we can't reach either of you, you authorize us to take your pet to your vet or the nearest emergency vet and approve the care the vet says your pet needs. We'll keep trying to reach you the whole time.",
     "You pay all vet bills, medicine and transport costs.",
     "We'll choose care in good faith and are not liable for the outcome of that care."
    ]
@@ -113,7 +113,7 @@ window.OWP_TERMS={
    "Emergencias y veterinario",
    [
     "Si su mascota parece enferma o herida, le llamamos a usted y luego a su contacto de emergencia.",
-    "Si no logramos comunicarnos, nos autoriza a llevar a su mascota a su veterinario o a la emergencia más cercana y aprobar atención hasta el monto que indique abajo.",
+    "Si no logramos comunicarnos, nos autoriza a llevar a su mascota a su veterinario o a la emergencia más cercana y aprobar la atención que el veterinario indique. Seguiremos intentando comunicarnos con usted todo el tiempo.",
     "Usted paga todos los gastos de veterinario, medicinas y transporte.",
     "Elegimos la atención de buena fe y no somos responsables del resultado de esa atención."
    ]
