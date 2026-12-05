@@ -264,7 +264,7 @@ const T={
  en:{title:"Your booking",lead:"All your pet care support, wrapped up in one cozy place 🐾",steps:["Quote","Promise","Pay","Enjoy!"],tap:"Tap",tapRead:"Tap to read",collapse:"Collapse all",expand:"Expand all",lang:"Español",
   inv:"Your quote",choose:"Pick the option that works for you 👇",chosen:"Your choice",pay:"Pay",sign:"Paw Promise 🐾",paw:"Your Paw Card",rev:"Leave us a review",
   service:"Service",qty:"Qty",price:"Price",amt:"Amount",total:"Total due",stay:"Stay",due:"Due",invn:"Quote #",
-  payLead:"Once your payment is confirmed, we'll text you all the details!",howPay:"How would you like to pay? 👇",tipQ:"Add a tip for your pup's care team? 💕 (optional)",noTip:"No tip",otherTip:"Other",totalWithTip:"Your total:",cardTipNote:"Your card link covers the service. Please add your tip in cash, Zelle, Cash App or PayPal, or ask us for a tip link 💕",cashName:"Cash",save5:"Save 5%",cashTotal:"Your cash total:",cashSub:"We'll send you a deposit invoice. Pay the rest in cash when we see you.",cashPick:"I'll pay cash",cashOk:"Got it! 💖 We'll text you your deposit invoice soon.",
+  payLead:"Once your payment is confirmed, we'll text you all the details!",howPay:"How would you like to pay? 👇",tipQ:"Add a tip for your pup's care team? 💕 (optional)",noTip:"No tip",otherTip:"Other",totalWithTip:"Your total:",cardTipNote:"Card tips aren't turned on yet, so this card link is for the service only. You can add your tip in cash, Zelle, Cash App or PayPal 💕",cashName:"Cash",save5:"Save 5%",cashTotal:"Your cash total:",cashSub:"We'll send you a deposit invoice. Pay the rest in cash when we see you.",cashPick:"I'll pay cash",cashOk:"Got it! 💖 We'll text you your deposit invoice soon.",
   card:"Credit or debit card",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pay by card",cardSoon:"Card link coming soon: text us",
   zelleSub:"Send to "+ZELLE,copy:"Copy Zelle email",copied:"Copied! ✓",cashBtn:"Pay with Cash App",ppBtn:"Pay with PayPal",
   signLead:"4 quick steps, about 2 minutes.",agreeTick:"I have read and agree to this part",wsteps:["Emergency contact","Your pet","Your choices","Read & sign"],next:"Next",back:"Back",needStep:"Please fill in the starred boxes.",docLead:"Please scroll through and read our Service Agreement.",docTitle:"Oh Wau, Patitas! Service Agreement",docOpen:"Open the full agreement on our website",consentNote:"By tapping \"I agree & sign\", you agree to all 7 parts of our Service Agreement. This tap is your electronic signature.",agreeAll:"By checking this box and tapping \"I agree & sign\", I confirm that I have read, understand and agree to the Oh Wau, Patitas! Service Agreement, and that this is my electronic signature.",
@@ -402,16 +402,18 @@ function wire(){
  let TIP=0;const cashBase=Math.round(B.total*95)/100;
  const upTip=()=>{const tt=$("#tipTotal");if(!tt)return;tt.textContent=money(B.total+TIP);$("#tipLine").textContent=TIP?"("+money(B.total)+" + "+money(TIP)+" "+(L==="es"?"propina":"tip")+")":"";
   if($("#cashAmt")){$("#cashAmt").textContent=money(cashBase+TIP);$("#cashWas").textContent=money(B.total+TIP)}
-  if($("#cardTip"))$("#cardTip").hidden=!TIP;$("#pmBox")&&$("#pmBox").style.setProperty("--x","1")};
+  if($("#payCard"))$("#payCard").querySelector(".amt")&&($("#payCard").querySelector(".amt").textContent=money(B.total+TIP));$("#pmBox")&&$("#pmBox").style.setProperty("--x","1")};
  document.querySelectorAll("[data-tip]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tip]").forEach(x=>x.classList.toggle("on",x===b));
   const c=$("#tipCustom");if(b.dataset.tip==="custom"){c.hidden=false;$("#tipAmt").focus();TIP=Math.max(0,Number($("#tipAmt").value)||0)}else{c.hidden=true;TIP=Math.round(B.total*Number(b.dataset.tip))/100}upTip()});
  const ta=$("#tipAmt");if(ta)ta.oninput=()=>{TIP=Math.max(0,Math.round((Number(ta.value)||0)*100)/100);upTip()};
  const pcash=$("#payCash");if(pcash)pcash.onclick=()=>{logPay("cash",{step:"confirmed",cash_total:money(cashBase+TIP)});pcash.hidden=true;$("#cashOk").hidden=false};
  const pc=$("#payCard");if(pc)pc.onclick=async()=>{
-  if(/^https:\/\/buy\.stripe\.com\//.test(B.cardLink||"")){location.href=B.cardLink;return}
-  pc.disabled=true;pc.textContent=t("opening");
-  try{const r=await fetch("/.netlify/functions/checkout?b="+encodeURIComponent(B.code),{method:"POST"});const d=await r.json();if(r.ok&&/^https:\/\/checkout\.stripe\.com\//.test(d.url)){location.href=d.url;return}throw 0}
-  catch(e){if(/^https:\/\//.test(B.cardLink||"")){location.href=B.cardLink;return}pc.disabled=false;pc.textContent=t("cardSoon");pc.onclick=()=>{location.href="sms:+17727755227"}}
+  const old=pc.innerHTML;pc.disabled=true;pc.textContent=t("opening");
+  try{const r=await fetch("/.netlify/functions/checkout?b="+encodeURIComponent(B.code)+"&tip="+encodeURIComponent(TIP.toFixed(2)),{method:"POST"});const d=await r.json();
+   if(r.ok&&/^https:\/\/checkout\.stripe\.com\//.test(d.url)){logPay("card",{step:"checkout"});location.href=d.url;return}throw 0}
+  catch(e){pc.disabled=false;pc.innerHTML=old;
+   if(/^https:\/\/buy\.stripe\.com\//.test(B.cardLink||"")){if(TIP>0){$("#cardTip").hidden=false;pc.onclick=()=>{location.href=B.cardLink};pc.innerHTML=esc(t("cardBtn"))+" "+money(B.total)}else location.href=B.cardLink;return}
+   pc.textContent=t("cardSoon");pc.onclick=()=>{location.href="sms:+17727755227"}}
  };
  const P=B.prefill||{},map={fPhone:"phone",fEmail:"email",fAddr:"address",fEmerg:"emergency",fVet:"vet",fFood:"food",fMeds:"meds",fBeh:"behavior",fLim:"vetLimit"};
  Object.entries(map).forEach(([id,k])=>{const el=document.getElementById(id);if(el&&P[k]&&!el.value)el.value=P[k]});
