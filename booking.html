@@ -146,6 +146,14 @@ label.f span.req{color:var(--pink)}
 @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.dot.gold,.dot.gold::before,.dot.gold::after{animation:none}}
 .noVet{margin-top:-4px}
+.tipbox{background:var(--pink-xs);border-radius:16px;padding:12px 14px;margin:0 0 16px}
+.tips{display:flex;flex-wrap:wrap;gap:8px}
+.tipb{font:800 17px Nunito,sans-serif;min-height:48px;padding:0 16px;border-radius:999px;border:3px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tipb.on{border-color:var(--pink);background:var(--pink);color:#fff}
+.tipc[hidden]{display:none}.tipc{display:block;margin-top:10px;font-weight:800;font-size:18px}.tipc input{width:120px;font-size:18px;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 10px}
+.tiptot{margin:10px 0 0;font-size:18px}.tiptot b{font-size:22px;color:var(--pink-d)}.tiptot span{color:var(--mut);font-size:15px}
+.cardtip{font-size:15px!important;color:var(--mut);margin-top:10px!important}
+
 .qx{white-space:nowrap}
 th.c,td.c{text-align:center}
 .sched{list-style:none;margin:0 0 14px;padding:2px 12px;background:var(--pink-xs);border-radius:16px}
@@ -234,7 +242,7 @@ label.f{font-size:16px}
 </style>
 <script src="js/agreement.js?v=3"></script>
 <!-- Netlify Forms: this hidden copy lets Netlify find the form at deploy time -->
-<form name="payment-choice" data-netlify="true" hidden><input name="booking"><input name="client"><input name="invoice"><input name="method"><input name="total"><input name="at"><input name="step"><input name="cash_total"></form>
+<form name="payment-choice" data-netlify="true" hidden><input name="booking"><input name="client"><input name="invoice"><input name="method"><input name="total"><input name="at"><input name="step"><input name="cash_total"><input name="tip"></form>
 <form name="booking-agreement" data-netlify="true" netlify-honeypot="bot-field" hidden>
 <input name="bot-field"><input name="booking"><input name="invoice"><input name="client"><input name="pets"><input name="total"><input name="chosen_option">
 <input name="phone"><input name="email"><input name="address"><input name="emergency_contact"><input name="vet">
@@ -256,7 +264,7 @@ const T={
  en:{title:"Your booking",lead:"All your pet care support, wrapped up in one cozy place 🐾",steps:["Quote","Promise","Pay","Enjoy!"],tap:"Tap",tapRead:"Tap to read",collapse:"Collapse all",expand:"Expand all",lang:"Español",
   inv:"Your quote",choose:"Pick the option that works for you 👇",chosen:"Your choice",pay:"Pay",sign:"Paw Promise 🐾",paw:"Your Paw Card",rev:"Leave us a review",
   service:"Service",qty:"Qty",price:"Price",amt:"Amount",total:"Total due",stay:"Stay",due:"Due",invn:"Quote #",
-  payLead:"Once your payment is confirmed, we'll text you all the details!",howPay:"How would you like to pay? 👇",cashName:"Cash",save5:"Save 5%",cashTotal:"Your cash total:",cashSub:"We'll send you a deposit invoice. Pay the rest in cash when we see you.",cashPick:"I'll pay cash",cashOk:"Got it! 💖 We'll text you your deposit invoice soon.",
+  payLead:"Once your payment is confirmed, we'll text you all the details!",howPay:"How would you like to pay? 👇",tipQ:"Add a tip for your pup's care team? 💕 (optional)",noTip:"No tip",otherTip:"Other",totalWithTip:"Your total:",cardTipNote:"Your card link covers the service. Please add your tip in cash, Zelle, Cash App or PayPal, or ask us for a tip link 💕",cashName:"Cash",save5:"Save 5%",cashTotal:"Your cash total:",cashSub:"We'll send you a deposit invoice. Pay the rest in cash when we see you.",cashPick:"I'll pay cash",cashOk:"Got it! 💖 We'll text you your deposit invoice soon.",
   card:"Credit or debit card",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pay by card",cardSoon:"Card link coming soon: text us",
   zelleSub:"Send to "+ZELLE,copy:"Copy Zelle email",copied:"Copied! ✓",cashBtn:"Pay with Cash App",ppBtn:"Pay with PayPal",
   signLead:"4 quick steps, about 2 minutes.",agreeTick:"I have read and agree to this part",wsteps:["Emergency contact","Your pet","Your choices","Read & sign"],next:"Next",back:"Back",needStep:"Please fill in the starred boxes.",docLead:"Please scroll through and read our Service Agreement.",docTitle:"Oh Wau, Patitas! Service Agreement",docOpen:"Open the full agreement on our website",consentNote:"By tapping \"I agree & sign\", you agree to all 7 parts of our Service Agreement. This tap is your electronic signature.",agreeAll:"By checking this box and tapping \"I agree & sign\", I confirm that I have read, understand and agree to the Oh Wau, Patitas! Service Agreement, and that this is my electronic signature.",
@@ -267,11 +275,11 @@ const T={
   signedOk:"Signed! Thank you, we got it. 🐾",signedOn:"Signed on",
   pawLead:"Every visit earns a paw. Your 4th visit is 15% off, and your 6th is FREE!",magic:"✨ Sprinkle the magic again",paws:"paws stamped!",paw1:"paw stamped!",
   revLead:"Loved your experience? A quick Google review helps our small, women-owned business so much.",revBtn:"Write a Google review",
-  q:"Questions? Text or call",lockedIn:"Signed",bring:"What to bring",bringLocked:"🔒 Your packing list unlocks as soon as your payment is confirmed!",bringLead:"Pack these for {pets} and tick them off as you go! Please label everything with their name. 💕",bringItems:["🧸 Something that smells like home: a blanket, their bed, or a T-shirt you've worn","🍖 Their food for every day of the stay, plus 1 extra day, in daily bags labeled with their name","💊 Medicines in the original bottle, with written instructions (if they take any)","🦮 Collar or harness with ID tags, and a regular leash (no retractable leashes)","🥣 Their food and water bowls. Forgot them? We can provide bowls for $5 per stay.","🛏️ Their bed. Forgot it? We can provide one for $10 per stay.","📄 Vaccine records for rabies, DHPP and Bordetella, if you haven't sent them yet","🦴 Their favorite treats. Forgot them? We can provide treats for $3 per day.","🧸 A favorite chew toy","😌 Anything that helps them relax, like calming treats or a favorite toy"],bringDone:"All packed! See you soon! 🎉",paidOk:"Payment received! Thank you 💖 We'll text you the boarding details soon.",opening:"Opening secure checkout…"},
+  q:"Questions? Text or call",lockedIn:"Signed",bring:"What to bring",bringLocked:"🔒 Your packing list unlocks as soon as you sign the Paw Promise!",bringLead:"Pack these for {pets} and tick them off as you go! Please label everything with their name. 💕",bringItems:["🧸 Something that smells like home: a blanket, their bed, or a T-shirt you've worn","🍖 Their food for every day of the stay, plus 1 extra day, in daily bags labeled with their name","💊 Medicines in the original bottle, with written instructions (if they take any)","🦮 Collar or harness with ID tags, and a regular leash (no retractable leashes)","🥣 Their food and water bowls. Forgot them? We can provide bowls for $5 per stay.","🛏️ Their bed. Forgot it? We can provide one for $10 per stay.","🦴 Their favorite treats. Forgot them? We can provide treats for $3 per day.","🧸 A favorite chew toy","😌 Anything that helps them relax, like calming treats or a favorite toy"],bringDone:"All packed! See you soon! 🎉",paidOk:"Payment received! Thank you 💖 We'll text you the boarding details soon.",opening:"Opening secure checkout…"},
  es:{title:"Su reservación",lead:"Todo el cuidado de su peludito, en un solo lugar acogedor 🐾",steps:["Cotización","Promesa","Pagar","¡Listo!"],tap:"Toque",tapRead:"Toque para leer",collapse:"Cerrar todo",expand:"Abrir todo",lang:"English",
   inv:"Su cotización",choose:"Elija la opción que le funcione 👇",chosen:"Su elección",pay:"Pagar",sign:"Promesa de patitas 🐾",paw:"Su tarjeta de patitas",rev:"Déjenos una reseña",
   service:"Servicio",qty:"Cant.",price:"Precio",amt:"Monto",total:"Total a pagar",stay:"Estadía",due:"Vence",invn:"Cotización #",
-  payLead:"Cuando confirmemos su pago, le enviaremos todos los detalles.",howPay:"¿Cómo le gustaría pagar? 👇",cashName:"Efectivo",save5:"Ahorre 5%",cashTotal:"Su total en efectivo:",cashSub:"Le enviaremos una factura de depósito. Pague el resto en efectivo cuando nos veamos.",cashPick:"Pagaré en efectivo",cashOk:"¡Listo! 💖 Pronto le enviaremos su factura de depósito.",
+  payLead:"Cuando confirmemos su pago, le enviaremos todos los detalles.",howPay:"¿Cómo le gustaría pagar? 👇",tipQ:"¿Desea dejar una propina para el equipo? 💕 (opcional)",noTip:"Sin propina",otherTip:"Otra",totalWithTip:"Su total:",cardTipNote:"Su enlace de tarjeta cubre el servicio. Agregue la propina en efectivo, Zelle, Cash App o PayPal, o pídanos un enlace para la propina 💕",cashName:"Efectivo",save5:"Ahorre 5%",cashTotal:"Su total en efectivo:",cashSub:"Le enviaremos una factura de depósito. Pague el resto en efectivo cuando nos veamos.",cashPick:"Pagaré en efectivo",cashOk:"¡Listo! 💖 Pronto le enviaremos su factura de depósito.",
   card:"Tarjeta de crédito o débito",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pagar con tarjeta",cardSoon:"Enlace de tarjeta pronto: escríbanos",
   zelleSub:"Envíe a "+ZELLE,copy:"Copiar correo de Zelle",copied:"¡Copiado! ✓",cashBtn:"Pagar con Cash App",ppBtn:"Pagar con PayPal",
   signLead:"4 pasos rápidos, unos 2 minutos.",agreeTick:"Leí y acepto esta parte",wsteps:["Contacto de emergencia","Su mascota","Sus opciones","Leer y firmar"],next:"Siguiente",back:"Atrás",needStep:"Complete las casillas con estrella.",docLead:"Por favor deslice y lea nuestro Acuerdo de servicio.",docTitle:"Acuerdo de servicio de Oh Wau, Patitas!",docOpen:"Abrir el acuerdo completo en nuestra página web",consentNote:"Al tocar \"Acepto y firmo\", acepta las 7 partes de nuestro Acuerdo de servicio. Este toque es su firma electrónica.",agreeAll:"Al marcar esta casilla y tocar \"Acepto y firmo\", confirmo que leí, entiendo y acepto el Acuerdo de servicio de Oh Wau, Patitas!, y que esta es mi firma electrónica.",
@@ -282,7 +290,7 @@ const T={
   signedOk:"¡Firmado! Gracias, lo recibimos. 🐾",signedOn:"Firmado el",
   pawLead:"Cada visita gana una patita. ¡Su 4ª visita tiene 15% de descuento y la 6ª es GRATIS!",magic:"✨ Ver la magia otra vez",paws:"¡patitas selladas!",paw1:"¡patita sellada!",
   revLead:"¿Le encantó? Una reseña rápida en Google ayuda muchísimo a nuestro pequeño negocio de mujeres.",revBtn:"Escribir reseña en Google",
-  q:"¿Preguntas? Escriba o llame al",lockedIn:"Firmado",bring:"Qué traer",bringLocked:"🔒 Su lista para empacar se abre en cuanto confirmemos su pago.",bringLead:"Empaque esto para {pets} y márquelo al ir terminando. Por favor ponga su nombre en todo. 💕",bringItems:["🧸 Algo que huela a casa: una cobija, su camita o una camiseta usada por usted","🍖 Su comida para cada día de la estadía, más 1 día extra, en bolsitas diarias con su nombre","💊 Medicinas en su frasco original, con instrucciones por escrito (si toma alguna)","🦮 Collar o arnés con placa de identificación y una correa normal (no retráctil)","🥣 Sus platos de comida y agua. ¿Se le olvidaron? Se los damos por $5 por estadía.","🛏️ Su camita. ¿Se le olvidó? Le damos una por $10 por estadía.","📄 Registros de vacunas de rabia, DHPP y Bordetella, si aún no nos los envió","🦴 Sus premios favoritos. ¿Se le olvidaron? Se los damos por $3 al día.","🧸 Su juguete favorito para morder","😌 Algo que le ayude a relajarse, como premios calmantes o su juguete favorito"],bringDone:"¡Todo listo! ¡Nos vemos pronto! 🎉",paidOk:"¡Pago recibido! Gracias 💖 Pronto le enviaremos los detalles del hospedaje.",opening:"Abriendo pago seguro…"}};
+  q:"¿Preguntas? Escriba o llame al",lockedIn:"Firmado",bring:"Qué traer",bringLocked:"🔒 Su lista para empacar se abre en cuanto firme la Promesa de patitas.",bringLead:"Empaque esto para {pets} y márquelo al ir terminando. Por favor ponga su nombre en todo. 💕",bringItems:["🧸 Algo que huela a casa: una cobija, su camita o una camiseta usada por usted","🍖 Su comida para cada día de la estadía, más 1 día extra, en bolsitas diarias con su nombre","💊 Medicinas en su frasco original, con instrucciones por escrito (si toma alguna)","🦮 Collar o arnés con placa de identificación y una correa normal (no retráctil)","🥣 Sus platos de comida y agua. ¿Se le olvidaron? Se los damos por $5 por estadía.","🛏️ Su camita. ¿Se le olvidó? Le damos una por $10 por estadía.","🦴 Sus premios favoritos. ¿Se le olvidaron? Se los damos por $3 al día.","🧸 Su juguete favorito para morder","😌 Algo que le ayude a relajarse, como premios calmantes o su juguete favorito"],bringDone:"¡Todo listo! ¡Nos vemos pronto! 🎉",paidOk:"¡Pago recibido! Gracias 💖 Pronto le enviaremos los detalles del hospedaje.",opening:"Abriendo pago seguro…"}};
 const TERMS=window.OWP_TERMS;
 const t=k=>T[L][k];
 const KEY=()=>"owp-signed-"+(B&&B.code)+(B&&B.signVer?"-v"+B.signVer:"");
@@ -350,20 +358,21 @@ ${B.transport||/groom|walk|visit/i.test(B.service||"")?((B.prefill||{}).address?
 
 <details class="sec" open id="secPay"><summary><span class="num">3</span><h2>${esc(t("pay"))} ${money(B.total)}</h2><span class="chev">›</span></summary><div class="body">
 ${PAID||B.status==="paid"?`<div class="signed" style="margin-bottom:12px">${esc(t("paidOk"))}</div>`:""}<p style="margin-top:0">${esc(t("payLead"))}</p>
+<div class="tipbox"><p class="optlead">${esc(t("tipQ"))}</p><div class="tips">${[0,10,15,20].map(p=>`<button type="button" class="tipb${p===0?" on":""}" data-tip="${p}">${p?p+"%":esc(t("noTip"))}</button>`).join("")}<button type="button" class="tipb" data-tip="custom">${esc(t("otherTip"))}</button></div><label class="tipc" id="tipCustom" hidden>$ <input id="tipAmt" type="number" inputmode="decimal" min="0" step="1" placeholder="0"></label><p class="tiptot">${esc(t("totalWithTip"))} <b id="tipTotal">${money(B.total)}</b> <span id="tipLine"></span></p></div>
 <p class="optlead">${esc(t("howPay"))}</p>
 <div class="pms" role="radiogroup">
 ${[["card","💳",t("card"),""],["zelle","Z","Zelle",""],["cashapp","$","Cash App",""],["paypal","P","PayPal",""],["cash","💵",t("cashName"),t("save5")]].map(([k,ic,n,tag])=>`<button type="button" class="pm pm-${k}" role="radio" aria-checked="false" data-pm="${k}"><span class="dot"></span><span class="ic">${ic}</span><b>${esc(n)}</b>${tag?`<span class="tag5">${esc(tag)}</span>`:""}</button>`).join("")}
 </div>
 <div class="pmbox" id="pmBox" hidden>
-<div data-box="card" hidden><p>${esc(t("cardSub"))}</p><button class="btn" type="button" id="payCard">${esc(t("cardBtn"))} ${money(B.total)}</button></div>
+<div data-box="card" hidden><p>${esc(t("cardSub"))}</p><button class="btn" type="button" id="payCard">${esc(t("cardBtn"))} <span class="amt">${money(B.total)}</span></button><p class="cardtip" id="cardTip" hidden>${esc(t("cardTipNote"))}</p></div>
 <div data-box="zelle" hidden><p>${esc(t("zelleSub"))}<br><b>OH WAU PATITAS LLC</b></p><button class="btn" type="button" id="cz">${esc(t("copy"))}</button></div>
 <div data-box="cashapp" hidden><p>$ilorita</p><a class="btn" href="https://cash.app/$ilorita" target="_blank" rel="noopener">${esc(t("cashBtn"))}</a></div>
 <div data-box="paypal" hidden><p>Oh Wau, Patitas!</p><a class="btn" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2" target="_blank" rel="noopener">${esc(t("ppBtn"))}</a></div>
-<div data-box="cash" hidden><p class="cashtot">${esc(t("cashTotal"))} <b>${money(Math.round(B.total*95)/100)}</b> <s>${money(B.total)}</s></p><p>${esc(t("cashSub"))}</p><button class="btn" type="button" id="payCash">${esc(t("cashPick"))}</button><p class="cashok" id="cashOk" hidden>${esc(t("cashOk"))}</p></div>
+<div data-box="cash" hidden><p class="cashtot">${esc(t("cashTotal"))} <b id="cashAmt">${money(Math.round(B.total*95)/100)}</b> <s id="cashWas">${money(B.total)}</s></p><p>${esc(t("cashSub"))}</p><button class="btn" type="button" id="payCash">${esc(t("cashPick"))}</button><p class="cashok" id="cashOk" hidden>${esc(t("cashOk"))}</p></div>
 </div><p class="payhint">${esc(t("q"))} (772) 775-5227</p></div></details>
 
-<details class="sec${PAID||B.status==="paid"?"":" locked"}" open id="secBring"><summary><span class="num">🎒</span><h2>${esc(t("bring"))}</h2><span class="chev">›</span></summary><div class="body">
-${PAID||B.status==="paid"?`<p style="margin-top:0">${esc(t("bringLead").replace("{pets}",B.pets))}</p><ul class="bring">${t("bringItems").map((x,i)=>`<li><label><input type="checkbox" class="bi" data-i="${i}"> <span>${esc(x)}</span></label></li>`).join("")}</ul><div class="bringdone" id="bringDone" hidden>${esc(t("bringDone"))}</div>`:`<div class="lockbox">${esc(t("bringLocked"))}</div>`}
+<details class="sec${PAID||B.status==="paid"||saved||B.status==="signed"?"":" locked"}" open id="secBring"><summary><span class="num">🎒</span><h2>${esc(t("bring"))}</h2><span class="chev">›</span></summary><div class="body">
+${PAID||B.status==="paid"||saved||B.status==="signed"?`<p style="margin-top:0">${esc(t("bringLead").replace("{pets}",B.pets))}</p><ul class="bring">${t("bringItems").map((x,i)=>`<li><label><input type="checkbox" class="bi" data-i="${i}"> <span>${esc(x)}</span></label></li>`).join("")}</ul><div class="bringdone" id="bringDone" hidden>${esc(t("bringDone"))}</div>`:`<div class="lockbox">${esc(t("bringLocked"))}</div>`}
 </div></details>
 
 <details class="sec done" open id="secPaw"><summary><span class="num">🐾</span><h2>${esc(t("paw"))}</h2><span class="chev">›</span></summary><div class="body">
@@ -384,13 +393,20 @@ let fx=null;
 function wire(){
  const cz=$("#cz");if(cz)cz.onclick=async()=>{try{await navigator.clipboard.writeText(ZELLE);cz.textContent=t("copied")}catch(e){cz.textContent=ZELLE}};
  $("#magic").onclick=()=>fx&&fx.play();
- const logPay=(m,extra)=>{try{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:B.code,client:B.client,invoice:B.invoiceNumber,method:m,total:money(B.total),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
+ const logPay=(m,extra)=>{try{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:B.code,client:B.client,invoice:B.invoiceNumber,method:m,total:money(B.total),tip:money(TIP),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
  document.querySelectorAll("[data-pm]").forEach(btn=>btn.onclick=()=>{const k=btn.dataset.pm;
   document.querySelectorAll("[data-pm]").forEach(x=>{const on=x===btn;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});
   $("#pmBox").hidden=false;document.querySelectorAll("[data-box]").forEach(x=>x.hidden=x.dataset.box!==k);
   $("#pmBox").scrollIntoView({behavior:"smooth",block:"nearest"});logPay(k,{step:"picked"})});
  const nv=$("#fNoVet"),fv=$("#fVet");if(nv&&fv)nv.onchange=()=>{if(nv.checked){fv.dataset.keep=fv.value;fv.value="No vet – use nearest emergency vet";fv.disabled=true;fv.classList.remove("bad")}else{fv.disabled=false;fv.value=fv.dataset.keep||""}};
- const pcash=$("#payCash");if(pcash)pcash.onclick=()=>{logPay("cash",{step:"confirmed",cash_total:money(Math.round(B.total*95)/100)});pcash.hidden=true;$("#cashOk").hidden=false};
+ let TIP=0;const cashBase=Math.round(B.total*95)/100;
+ const upTip=()=>{const tt=$("#tipTotal");if(!tt)return;tt.textContent=money(B.total+TIP);$("#tipLine").textContent=TIP?"("+money(B.total)+" + "+money(TIP)+" "+(L==="es"?"propina":"tip")+")":"";
+  if($("#cashAmt")){$("#cashAmt").textContent=money(cashBase+TIP);$("#cashWas").textContent=money(B.total+TIP)}
+  if($("#cardTip"))$("#cardTip").hidden=!TIP;$("#pmBox")&&$("#pmBox").style.setProperty("--x","1")};
+ document.querySelectorAll("[data-tip]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tip]").forEach(x=>x.classList.toggle("on",x===b));
+  const c=$("#tipCustom");if(b.dataset.tip==="custom"){c.hidden=false;$("#tipAmt").focus();TIP=Math.max(0,Number($("#tipAmt").value)||0)}else{c.hidden=true;TIP=Math.round(B.total*Number(b.dataset.tip))/100}upTip()});
+ const ta=$("#tipAmt");if(ta)ta.oninput=()=>{TIP=Math.max(0,Math.round((Number(ta.value)||0)*100)/100);upTip()};
+ const pcash=$("#payCash");if(pcash)pcash.onclick=()=>{logPay("cash",{step:"confirmed",cash_total:money(cashBase+TIP)});pcash.hidden=true;$("#cashOk").hidden=false};
  const pc=$("#payCard");if(pc)pc.onclick=async()=>{
   if(/^https:\/\/buy\.stripe\.com\//.test(B.cardLink||"")){location.href=B.cardLink;return}
   pc.disabled=true;pc.textContent=t("opening");
