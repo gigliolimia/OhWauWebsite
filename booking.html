@@ -370,7 +370,7 @@ ${[["card","💳",t("card"),""],["zelle","Z","Zelle",""],["cashapp","$","Cash Ap
 <div class="pmbox" id="pmBox" hidden>
 <div data-box="card" hidden><p>${esc(t("cardSub"))}</p><button class="btn" type="button" id="payCard">${esc(t("cardBtn"))} <span class="paytot">${money(DUE())}</span></button></div>
 <div data-box="zelle" hidden><p>${esc(t("zelleSub"))}<br><b>OH WAU PATITAS LLC</b></p><button class="btn" type="button" id="cz">${esc(t("copy"))}</button></div>
-<div data-box="cashapp" hidden><p>$ilorita</p><a class="btn" href="https://cash.app/$ilorita" target="_blank" rel="noopener">${esc(t("cashBtn"))}</a></div>
+<div data-box="cashapp" hidden><p>$ilorita</p><a class="btn" id="cashAppBtn" href="https://cash.app/$ilorita/${DUE().toFixed(2)}" rel="noopener">${esc(t("cashBtn"))} <span class="paytot">${money(DUE())}</span></a></div>
 <div data-box="paypal" hidden><p>Oh Wau, Patitas!</p><a class="btn" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2" target="_blank" rel="noopener">${esc(t("ppBtn"))}</a></div>
 <div data-box="cash" hidden><p class="cashtot">${esc(t("cashTotal"))} <b id="cashDue">${money(CASHDUE())}</b> <s class="paytot">${money(DUE())}</s></p><p>${esc(t(G&&B.depositPaid?"cashSubG":"cashSub"))}</p><button class="btn" type="button" id="payCash">${esc(t("cashPick"))}</button><p class="cashok" id="cashOk" hidden>${esc(t(G&&B.depositPaid?"cashOkG":"cashOk"))}</p></div>
 </div><p class="payhint">${esc(t("q"))} (772) 775-5227</p></div></details>
@@ -405,7 +405,7 @@ function wire(){
   $("#pmBox").scrollIntoView({behavior:"smooth",block:"nearest"});logPay(k,{step:"picked"})});
  const nv=$("#fNoVet"),fv=$("#fVet");if(nv&&fv)nv.onchange=()=>{if(nv.checked){fv.dataset.keep=fv.value;fv.value="No vet – use nearest emergency vet";fv.disabled=true;fv.classList.remove("bad")}else{fv.disabled=false;fv.value=fv.dataset.keep||""}};
  const pcash=$("#payCash");if(pcash)pcash.onclick=()=>{logPay("cash",{step:"confirmed",cash_total:money(CASHDUE())});pcash.hidden=true;$("#cashOk").hidden=false};
- const upd=()=>{document.querySelectorAll(".paytot").forEach(e=>e.textContent=money(DUE()));const cd=$("#cashDue");if(cd)cd.textContent=money(CASHDUE())};
+ const upd=()=>{document.querySelectorAll(".paytot").forEach(e=>e.textContent=money(DUE()));const ca=$("#cashAppBtn");if(ca)ca.href="https://cash.app/$ilorita/"+DUE().toFixed(2);const cd=$("#cashDue");if(cd)cd.textContent=money(CASHDUE())};
  document.querySelectorAll("[data-tip]").forEach(b=>b.onclick=()=>{TIPSEL=b.dataset.tip;document.querySelectorAll("[data-tip]").forEach(x=>x.classList.toggle("on",x===b));
   const c=$("#tipC");if(TIPSEL==="custom"){c.hidden=false;const i=$("#tipIn");TIP=Math.max(0,r2(+i.value||0));i.focus()}else{c.hidden=true;TIP=+b.dataset.amt}upd()});
  const ti=$("#tipIn");if(ti)ti.oninput=()=>{TIP=Math.min(500,Math.max(0,r2(+ti.value||0)));upd()};
