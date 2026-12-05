@@ -5,7 +5,6 @@ window.OWP_TERMS={
   [
    "Health, vaccines, food and medicine",
    [
-    "Your pet is current on rabies, DHPP (distemper/parvo) and Bordetella, and you'll send vet records before the service. Without them we may refuse the service, and the deposit is not refunded.",
     "Your pet is healthy and has had nothing contagious (kennel cough, parasites, skin infections) in the last 30 days.",
     "Your pet is on flea and tick prevention. If we find fleas or ticks, we treat them at your cost ($15). Fleas found during a boarding stay add a $50 cleaning fee. If there are too many fleas to groom safely, the groom stops, your pet goes home, and 20% of the groom price is charged.",
     "Female dogs in heat can't board.",
@@ -99,7 +98,6 @@ window.OWP_TERMS={
   [
    "Salud, vacunas, comida y medicinas",
    [
-    "Su mascota tiene al día las vacunas de rabia, DHPP (moquillo/parvo) y Bordetella, y nos enviará los registros antes del servicio. Sin ellos podemos rechazar el servicio y no se devuelve el depósito.",
     "Su mascota está sana y no ha tenido nada contagioso (tos de perrera, parásitos, infecciones de piel) en los últimos 30 días.",
     "Su mascota usa preventivo de pulgas y garrapatas. Si las encontramos, las tratamos a su costo ($15). Si aparecen pulgas durante un hospedaje, se agregan $50 de limpieza. Si hay demasiadas pulgas para hacer el grooming con seguridad, paramos, la mascota regresa a casa y se cobra el 20% del grooming.",
     "Las perritas en celo no pueden hospedarse.",
