@@ -5,7 +5,7 @@
   "firstName": "Tonyia",
   "pets": "Pepper",
   "petType": "dog",
-  "service": "Daycare",
+  "service": "Daycare or Boarding",
   "invoiceNumber": "OWP-2026-1204B",
   "sentOn": "2026-12-04",
   "stayStart": "2026-12-07",
@@ -44,12 +44,12 @@
   "options": [
     {
       "label": {
-        "en": "Option 1: Mon, Tue, Wed (3 days)",
-        "es": "Opción 1: lun, mar, mié (3 días)"
+        "en": "Option 1: Daycare (goes home each night)",
+        "es": "Opción 1: Guardería (se va a casa cada noche)"
       },
       "sub": {
-        "en": "Dec 7, 8, 9",
-        "es": "7, 8 y 9 de dic"
+        "en": "Mon, Tue, Wed · Dec 7, 8, 9 · $15 a day",
+        "es": "lun, mar, mié · 7, 8 y 9 de dic · $15 por día"
       },
       "items": [
         {
@@ -61,7 +61,7 @@
       ],
       "total": 45,
       "stayEnd": "2026-12-09",
-      "note": "You drop Pepper off at our place 8:15–9:15 AM and pick him up 4:30–6:00 PM each day, Mon Dec 7 – Wed Dec 9. Need Thursday too? Just tell us by Tuesday.",
+      "note": "You drop Pepper off at our place 8:15–9:15 AM and pick him up 4:30–6:00 PM each day, Mon Dec 7 – Wed Dec 9. Need Thursday Dec 10 too? Tell us by Tuesday and we'll add it ($15).",
       "paws": [
         {
           "label": "Daycare for Pepper",
@@ -71,28 +71,28 @@
     },
     {
       "label": {
-        "en": "Option 2: Mon–Thu (4 days)",
-        "es": "Opción 2: lun a jue (4 días)"
+        "en": "Option 2: Boarding (sleeps over with us)",
+        "es": "Opción 2: Hospedaje (se queda a dormir)"
       },
       "sub": {
-        "en": "Dec 7, 8, 9, 10",
-        "es": "7, 8, 9 y 10 de dic"
+        "en": "Mon Dec 7 → Wed Dec 9 · 2 nights · $50 a night",
+        "es": "lun 7 → mié 9 de dic · 2 noches · $50 por noche"
       },
       "items": [
         {
-          "name": "Daycare – Pepper",
-          "qty": "4 days",
-          "unit": 15,
-          "total": 60
+          "name": "Boarding – Pepper",
+          "qty": "2 nights",
+          "unit": 50,
+          "total": 100
         }
       ],
-      "total": 60,
-      "stayEnd": "2026-12-10",
-      "note": "You drop Pepper off at our place 8:15–9:15 AM and pick him up 4:30–6:00 PM each day, Mon Dec 7 – Thu Dec 10.",
+      "total": 100,
+      "stayEnd": "2026-12-09",
+      "note": "You drop Pepper off Mon Dec 7, 8:15–9:15 AM, and pick him up Wed Dec 9, 4:30–6:00 PM. Need Thursday Dec 10 too? Tell us by Tuesday and we'll add a night ($50).",
       "paws": [
         {
-          "label": "Daycare for Pepper",
-          "date": "Dec 7–10, 2026"
+          "label": "Boarding for Pepper",
+          "date": "Dec 7–9, 2026"
         }
       ]
     }
