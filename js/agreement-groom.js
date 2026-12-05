@@ -22,7 +22,6 @@ window.OWP_TERMS_GROOM={
    "Mobile grooming at your home",
    [
     "Please don't knock on the van, open the door or talk to your pet during the groom: it makes pets jump. Text us instead. If someone keeps interrupting, we may end the groom and charge the full price.",
-    "A travel fee may apply depending on your area. If it does, it's always shown in your quote.",
     "Drop-off grooming: pick up within 15 minutes of our \"ready\" text. Late pickup is $50 after 15 minutes."
    ]
   ],
@@ -79,7 +78,6 @@ window.OWP_TERMS_GROOM={
    "Baño a domicilio",
    [
     "Por favor no toque la van, no abra la puerta ni le hable a su mascota durante el servicio: se asusta y se mueve. Escríbanos un mensaje. Si nos interrumpen varias veces, podemos terminar el servicio y cobrar el precio completo.",
-    "Puede aplicar un cargo de viaje según su zona. Si aplica, siempre aparece en su cotización.",
     "Baño en nuestro lugar: recoja a su mascota dentro de 15 minutos de nuestro mensaje de \"listo\". Recoger tarde cuesta $50 después de 15 minutos."
    ]
   ],
