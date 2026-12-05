@@ -6,7 +6,7 @@
   "pets": "Pepper",
   "petType": "dog",
   "service": "Boarding",
-  "invoiceNumber": "OWP-2026-1204B",
+  "invoiceNumber": "001-B2",
   "sentOn": "2026-12-04",
   "stayStart": "2026-12-07",
   "stayEnd": "2026-12-09",
@@ -53,5 +53,6 @@
     "email": ""
   },
   "stayText": "Dec 7 – 9, 2026",
-  "signVer": 3
+  "signVer": 3,
+  "internalNumber": "OWP-2026-1204B"
 }

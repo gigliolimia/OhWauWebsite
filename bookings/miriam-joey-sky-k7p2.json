@@ -6,7 +6,7 @@
   "pets": "Joey & Sky",
   "petType": "dogs",
   "service": "Boarding",
-  "invoiceNumber": "OWP-2026-1204",
+  "invoiceNumber": "013-B1",
   "sentOn": "2026-12-04T21:20-05:00",
   "stayStart": "2026-12-13",
   "stayEnd": "2026-12-15",
@@ -108,5 +108,6 @@
       }
     }
   ],
-  "locked": true
+  "locked": true,
+  "internalNumber": "OWP-2026-1204"
 }
