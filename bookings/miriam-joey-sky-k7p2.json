@@ -10,7 +10,7 @@
   "sentOn": "2026-12-04",
   "stayStart": "2026-12-13",
   "stayEnd": "2026-12-15",
-  "dueText": "Tue, Dec 15, 2026 at 12 PM (when we bring Joey & Sky home)",
+  "dueText": "Sun, Dec 13, 2026 at 12 PM (at drop-off)",
   "items": [
     {
       "name": "Joey – boarding",
@@ -75,6 +75,21 @@
       }
     },
     {
+      "icon": "💳",
+      "label": {
+        "en": "Payment due",
+        "es": "Pago"
+      },
+      "when": {
+        "en": "Sun, Dec 13",
+        "es": "dom 13 de dic"
+      },
+      "detail": {
+        "en": "At drop-off, when Joey & Sky's stay begins",
+        "es": "En la entrega, cuando empieza la estadía"
+      }
+    },
+    {
       "icon": "🚐",
       "label": {
         "en": "Ride home",
@@ -87,21 +102,6 @@
       "detail": {
         "en": "We bring them to your house in Palm City",
         "es": "Los llevamos a su casa en Palm City"
-      }
-    },
-    {
-      "icon": "💳",
-      "label": {
-        "en": "Payment due",
-        "es": "Pago"
-      },
-      "when": {
-        "en": "Tue, Dec 15",
-        "es": "mar 15 de dic"
-      },
-      "detail": {
-        "en": "When we bring them home",
-        "es": "Cuando los llevemos a casa"
       }
     }
   ]
