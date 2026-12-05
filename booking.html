@@ -136,6 +136,15 @@ label.f span.req{color:var(--pink)}
 .dot.on .pawi{opacity:1}
 .dot.prize span{font:700 26px/1.05 Fredoka,sans-serif;color:var(--brown)}
 .dot.prize small{font:800 15px/1.2 Nunito,sans-serif;color:var(--brown);margin-top:4px}
+.dot.gold{position:relative;overflow:hidden;border:3px solid #d4a017;background:radial-gradient(circle at 35% 30%,#fff6c2,#f7d25c 45%,#d9a520 80%);box-shadow:0 0 0 4px #ffe9a3,0 0 18px 4px rgba(247,196,52,.55);animation:goldPulse 2.4s ease-in-out infinite}
+.dot.gold span{font-size:22px;color:#7a4b00;text-shadow:0 1px 0 #fff7d6}
+.dot.gold small{color:#7a4b00}
+.dot.gold::before,.dot.gold::after{content:"✦";position:absolute;color:#fff;font-size:14px;text-shadow:0 0 6px #fff;animation:twinkle 1.8s ease-in-out infinite}
+.dot.gold::before{top:16%;left:22%}
+.dot.gold::after{bottom:18%;right:20%;font-size:11px;animation-delay:.9s}
+@keyframes goldPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.dot.gold,.dot.gold::before,.dot.gold::after{animation:none}}
 .noVet{margin-top:-4px}
 .qx{white-space:nowrap}
 th.c,td.c{text-align:center}
@@ -359,7 +368,7 @@ ${PAID||B.status==="paid"?`<p style="margin-top:0">${esc(t("bringLead").replace(
 
 <details class="sec done" open id="secPaw"><summary><span class="num">🐾</span><h2>${esc(t("paw"))}</h2><span class="chev">›</span></summary><div class="body">
 <div class="paw" id="pawBox"><h3>${B.pawsEarned} ${esc(t(B.pawsEarned===1?"paw1":"paws"))}</h3><p>${esc(t("pawLead"))}</p>
-<div class="dots" id="dots">${spots.map((d,i)=>`<div class="dot${d?" prize":""}">${d?`<span>${esc(d.t)}<small>${esc(d.s)}</small></span>`:paw}</div>`).join("")}</div>
+<div class="dots" id="dots">${spots.map((d,i)=>`<div class="dot${d?" prize":""}${i===5?" gold":""}">${d?`<span>${esc(d.t)}<small>${esc(d.s)}</small></span>`:paw}</div>`).join("")}</div>
 <canvas id="fx"></canvas></div>
 <ul class="visits">${B.paws.map((p,i)=>`<li><span>${L==="es"?"Patita":"Paw"} ${i+1} · ${esc(p.label)}</span><b>${esc(p.date)}</b></li>`).join("")}</ul>
 <button class="btn ghost block" type="button" id="magic">${esc(t("magic"))}</button></div></details>
