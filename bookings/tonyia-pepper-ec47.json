@@ -13,7 +13,7 @@
   "dueText": "Mon, Dec 7, 2026 (at drop-off)",
   "items": [
     {
-      "name": "Boarding – Pepper (Mon Dec 7 – Wed Dec 9)",
+      "name": "Pepper – boarding",
       "qty": "2 nights",
       "unit": 45,
       "total": 90
@@ -27,7 +27,7 @@
   ],
   "discount": 9,
   "total": 81,
-  "note": "You drop Pepper off Mon Dec 7, 8:15–9:15 AM, and pick him up Wed Dec 9, 4:30–6:00 PM. We'll hold off on Thursday Dec 10 until you confirm on Tuesday.",
+  "note": "",
   "cardLink": "https://buy.stripe.com/4gMaEW0Jh2YkcXMdUKfMA04",
   "pawsEarned": 1,
   "paws": [
@@ -46,5 +46,67 @@
     "behavior": "",
     "vetLimit": "",
     "email": ""
-  }
+  },
+  "schedule": [
+    {
+      "icon": "🐾",
+      "label": {
+        "en": "Drop-off",
+        "es": "Entrega"
+      },
+      "when": {
+        "en": "Mon, Dec 7 · 8:15–9:15 AM",
+        "es": "lun 7 de dic · 8:15–9:15 AM"
+      },
+      "detail": {
+        "en": "You bring Pepper to us",
+        "es": "Usted nos trae a Pepper"
+      }
+    },
+    {
+      "icon": "💳",
+      "label": {
+        "en": "Payment due",
+        "es": "Pago"
+      },
+      "when": {
+        "en": "Mon, Dec 7",
+        "es": "lun 7 de dic"
+      },
+      "detail": {
+        "en": "At drop-off",
+        "es": "En la entrega"
+      }
+    },
+    {
+      "icon": "🏠",
+      "label": {
+        "en": "Pickup",
+        "es": "Recogida"
+      },
+      "when": {
+        "en": "Wed, Dec 9 · 4:30–6 PM",
+        "es": "mié 9 de dic · 4:30–6 PM"
+      },
+      "detail": {
+        "en": "You pick Pepper up from us",
+        "es": "Usted recoge a Pepper"
+      }
+    },
+    {
+      "icon": "⏳",
+      "label": {
+        "en": "Thursday, Dec 10?",
+        "es": "¿Jueves 10 de dic?"
+      },
+      "when": {
+        "en": "On hold",
+        "es": "En espera"
+      },
+      "detail": {
+        "en": "Just let us know by Tuesday and we'll add it",
+        "es": "Avísenos el martes y lo agregamos"
+      }
+    }
+  ]
 }
