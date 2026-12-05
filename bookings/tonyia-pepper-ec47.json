@@ -8,26 +8,26 @@
   "service": "Daycare",
   "invoiceNumber": "OWP-2026-1204B",
   "sentOn": "2026-12-04",
-  "stayStart": "2026-12-14",
-  "stayEnd": "2026-12-17",
-  "dueText": "Mon, Dec 14, 2026 (at drop-off)",
+  "stayStart": "2026-12-07",
+  "stayEnd": "2026-12-09",
+  "dueText": "Mon, Dec 7, 2026 (at drop-off)",
   "items": [
     {
-      "name": "Doggy daycare – Pepper (Mon Dec 14 – Thu Dec 17)",
-      "qty": "4 days",
+      "name": "Doggy daycare – Pepper (Mon Dec 7, Tue Dec 8, Wed Dec 9)",
+      "qty": "3 days",
       "unit": 15,
-      "total": 60
+      "total": 45
     }
   ],
   "discount": 0,
-  "total": 60,
-  "note": "You drop Pepper off at our place 8–9 AM and pick him up 4–6 PM each day, Mon Dec 14 – Thu Dec 17.",
+  "total": 45,
+  "note": "You drop Pepper off at our place 8:15–9:15 AM and pick him up 4:30–6:00 PM each day, Mon Dec 7 – Wed Dec 9. Need Thursday Dec 10 too? Just tell us by Tuesday and we'll add it ($15).",
   "cardLink": "",
   "pawsEarned": 1,
   "paws": [
     {
       "label": "Daycare for Pepper",
-      "date": "Dec 14–17, 2026"
+      "date": "Dec 7–9, 2026"
     }
   ],
   "prefill": {
