@@ -241,7 +241,7 @@ label.f{font-size:16px}
 .cashtot b{font-size:22px;color:var(--pink-d)}.cashtot s{color:var(--mut);margin-left:6px}
 .cashok{font-weight:800;color:#137a35;margin-top:10px!important}
 </style>
-<script src="js/agreement.js?v=3"></script>
+<script src="js/agreement.js?v=4"></script>
 <script src="js/agreement-groom.js?v=1"></script>
 <!-- Netlify Forms: this hidden copy lets Netlify find the form at deploy time -->
 <form name="payment-choice" data-netlify="true" hidden><input name="booking"><input name="client"><input name="invoice"><input name="method"><input name="total"><input name="at"><input name="step"><input name="cash_total"><input name="tip"></form>
@@ -269,7 +269,7 @@ const T={
   payLead:"Once your payment is confirmed, we'll text you all the details!",howPay:"How would you like to pay? 👇",cashName:"Cash",save5:"Save 5%",cashTotal:"Your cash total:",cashSub:"We'll send you a deposit invoice. Pay the rest in cash when we see you.",cashPick:"I'll pay cash",cashOk:"Got it! 💖 We'll text you your deposit invoice soon.",
   card:"Credit or debit card",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pay by card",cardSoon:"Card link coming soon: text us",
   zelleSub:"Send to "+ZELLE,copy:"Copy Zelle email",copied:"Copied! ✓",cashSend:"Send",cashTo:"to",cashCopied:"We copy the amount for you. If Cash App doesn't fill it in, tap the amount and paste it.",cashBtn:"Pay with Cash App",ppBtn:"Pay with PayPal",
-  signLead:"4 quick steps, about 2 minutes.",signLeadG:"2 quick steps, about 1 minute.",agreeTick:"I have read and agree to this part",wsteps:["Emergency contact","Your pet","Your choices","Read & sign"],next:"Next",back:"Back",needStep:"Please fill in the starred boxes.",docLead:"Please scroll through and read our Service Agreement.",docTitle:"Oh Wau, Patitas! Service Agreement",docOpen:"Open the full agreement on our website",consentNote:"By tapping \"I agree & sign\", you agree to all 7 parts of our Service Agreement. This tap is your electronic signature.",agreeAll:"By checking this box and tapping \"I agree & sign\", I confirm that I have read, understand and agree to the Oh Wau, Patitas! Service Agreement, and that this is my electronic signature.",
+  signLead:"4 quick steps, about 2 minutes.",signLeadG:"2 quick steps, about 1 minute.",agreeTick:"I have read and agree to this part",wsteps:["Emergency contact","Your pet","Your choices","Read & sign"],next:"Next",back:"Back",needStep:"Please fill in the starred boxes.",phoneBad:"Please enter a 10-digit phone number, like (772) 775-5227.",docLead:"Please scroll through and read our Service Agreement.",docTitle:"Oh Wau, Patitas! Service Agreement",docOpen:"Open the full agreement on our website",consentNote:"By tapping \"I agree & sign\", you agree to all 7 parts of our Service Agreement. This tap is your electronic signature.",agreeAll:"By checking this box and tapping \"I agree & sign\", I confirm that I have read, understand and agree to the Oh Wau, Patitas! Service Agreement, and that this is my electronic signature.",
   info:"Your pet's info",phone:"Phone",email:"Email",addr:"Home address (for drop-off)",emerg:"Emergency contact (name and phone)",emName:"Name",emPhone:"Phone",vet:"Your vet (name and phone)",noVet:"I don't have a vet",food:"Food: brand, amount, times",meds:"Medicines: name, dose, times (or none)",beh:"Anything we should know? Fears, habits, ever bitten?",
   vetlim:"If we can't reach you, OK to spend on vet care up to $",photo:"Please don't share photos of my pets or my comments online",notes:"📝 Notes for us (optional)",notesPh:"Anything else we should know? Routines, nicknames, favorite spots for belly rubs...",extra:"💖 Add Extra Care: +$10/night for more one-on-one time, extra potty breaks and cuddles (we'll add it to your invoice)",
   signName:"Type your full name",sigHere:"Sign here with your finger or mouse",clear:"Clear",submit:"I agree & sign",submitG:"I agree",sending:"Sending…",
@@ -284,7 +284,7 @@ const T={
   payLead:"Cuando confirmemos su pago, le enviaremos todos los detalles.",howPay:"¿Cómo le gustaría pagar? 👇",cashName:"Efectivo",save5:"Ahorre 5%",cashTotal:"Su total en efectivo:",cashSub:"Le enviaremos una factura de depósito. Pague el resto en efectivo cuando nos veamos.",cashPick:"Pagaré en efectivo",cashOk:"¡Listo! 💖 Pronto le enviaremos su factura de depósito.",
   card:"Tarjeta de crédito o débito",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pagar con tarjeta",cardSoon:"Enlace de tarjeta pronto: escríbanos",
   zelleSub:"Envíe a "+ZELLE,copy:"Copiar correo de Zelle",copied:"¡Copiado! ✓",cashSend:"Envíe",cashTo:"a",cashCopied:"Copiamos el monto por usted. Si Cash App no lo llena, toque el monto y péguelo.",cashBtn:"Pagar con Cash App",ppBtn:"Pagar con PayPal",
-  signLead:"4 pasos rápidos, unos 2 minutos.",signLeadG:"2 pasos rápidos, como 1 minuto.",agreeTick:"Leí y acepto esta parte",wsteps:["Contacto de emergencia","Su mascota","Sus opciones","Leer y firmar"],next:"Siguiente",back:"Atrás",needStep:"Complete las casillas con estrella.",docLead:"Por favor deslice y lea nuestro Acuerdo de servicio.",docTitle:"Acuerdo de servicio de Oh Wau, Patitas!",docOpen:"Abrir el acuerdo completo en nuestra página web",consentNote:"Al tocar \"Acepto y firmo\", acepta las 7 partes de nuestro Acuerdo de servicio. Este toque es su firma electrónica.",agreeAll:"Al marcar esta casilla y tocar \"Acepto y firmo\", confirmo que leí, entiendo y acepto el Acuerdo de servicio de Oh Wau, Patitas!, y que esta es mi firma electrónica.",
+  signLead:"4 pasos rápidos, unos 2 minutos.",signLeadG:"2 pasos rápidos, como 1 minuto.",agreeTick:"Leí y acepto esta parte",wsteps:["Contacto de emergencia","Su mascota","Sus opciones","Leer y firmar"],next:"Siguiente",back:"Atrás",needStep:"Complete las casillas con estrella.",phoneBad:"Escriba un número de teléfono de 10 dígitos, como (772) 775-5227.",docLead:"Por favor deslice y lea nuestro Acuerdo de servicio.",docTitle:"Acuerdo de servicio de Oh Wau, Patitas!",docOpen:"Abrir el acuerdo completo en nuestra página web",consentNote:"Al tocar \"Acepto y firmo\", acepta las 7 partes de nuestro Acuerdo de servicio. Este toque es su firma electrónica.",agreeAll:"Al marcar esta casilla y tocar \"Acepto y firmo\", confirmo que leí, entiendo y acepto el Acuerdo de servicio de Oh Wau, Patitas!, y que esta es mi firma electrónica.",
   info:"Información de su mascota",phone:"Teléfono",email:"Correo",addr:"Dirección (para la entrega)",emerg:"Contacto de emergencia (nombre y teléfono)",emName:"Nombre",emPhone:"Teléfono",vet:"Su veterinario (nombre y teléfono)",noVet:"No tengo veterinario",food:"Comida: marca, cantidad, horario",meds:"Medicinas: nombre, dosis, horario (o ninguna)",beh:"¿Algo que debamos saber? Miedos, hábitos, ¿ha mordido?",
   vetlim:"Si no le encontramos, puede gastar en veterinario hasta $",photo:"Por favor no compartan fotos de mis mascotas ni mis comentarios",notes:"📝 Notas para nosotros (opcional)",notesPh:"¿Algo más que debamos saber? Rutinas, apodos, dónde le gustan los cariños...",extra:"💖 Agregar Cuidado Extra: +$10/noche por más tiempo uno a uno, más salidas al baño y mimos (lo agregamos a su factura)",
   signName:"Escriba su nombre completo",sigHere:"Firme aquí con su dedo o el mouse",clear:"Borrar",submit:"Acepto y firmo",submitG:"Acepto",sending:"Enviando…",
@@ -331,11 +331,11 @@ ${saved?signedBlock:`<p style="margin-top:0">${esc(t(G?"signLeadG":"signLead"))}
 <div class="wbar" aria-hidden="true"><div class="wfill" id="wfill"></div></div>
 <div class="wdots" id="wdots">${(G?t("wsteps").slice(2):t("wsteps")).map((n,i)=>`<span data-i="${i}">${i+1}. ${esc(n)}</span>`).join("")}</div>
 <section class="wstep" data-w="0"${G?" data-skip hidden":""}><h3>${esc(t("wsteps")[0])}</h3><div class="fields">
-${(B.prefill||{}).phone?`<input id="fPhone" type="hidden">`:`<label class="f">${esc(t("phone"))} <span class="req">*</span><input id="fPhone" type="tel" autocomplete="tel" data-req></label>`}
+${(B.prefill||{}).phone?`<input id="fPhone" type="hidden">`:`<label class="f">${esc(t("phone"))} <span class="req">*</span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" data-req data-phone></label>`}
 ${(B.prefill||{}).email?`<input id="fEmail" type="hidden">`:""}
 ${B.transport||/groom|walk|visit/i.test(B.service||"")?((B.prefill||{}).address?`<input id="fAddr" type="hidden">`:`<label class="f full">${esc(t("addr"))} <span class="req">*</span><input id="fAddr" autocomplete="street-address" data-req></label>`):""}
 <label class="f">${esc(t("emName"))} <span class="req">*</span><input id="fEmergName" autocomplete="off" data-req></label>
-<label class="f">${esc(t("emPhone"))} <span class="req">*</span><input id="fEmergPhone" type="tel" autocomplete="off" data-req></label>
+<label class="f">${esc(t("emPhone"))} <span class="req">*</span><input id="fEmergPhone" type="tel" inputmode="tel" autocomplete="off" data-req data-phone></label>
 </div></section>
 <section class="wstep" data-w="1"${G?" data-skip":""} hidden><h3>${esc(t("wsteps")[1])}</h3><div class="fields">
 <label class="f full">${esc(t("vet"))} <span class="req">*</span><input id="fVet" data-req></label>
@@ -455,9 +455,10 @@ function sigPad(){
   $("#wfill").style.width=((n+1)/steps.length*100)+"%";
   $("#wNext").hidden=n===steps.length-1;$("#send").hidden=n!==steps.length-1;$("#err").textContent="";
   if(sc)$("#secSign").scrollIntoView({behavior:"smooth",block:"start"})};
- $("#wNext").onclick=()=>{const miss=[...steps[W].querySelectorAll("[data-req]")].filter(i=>!i.value.trim());
-  steps[W].querySelectorAll("[data-req]").forEach(i=>i.classList.toggle("bad",!i.value.trim()));
-  if(miss.length){$("#err").textContent=t("needStep");miss[0].focus();return}show(W+1,1)};
+ $("#wNext").onclick=()=>{const badPh=i=>"phone" in i.dataset&&!/^1?\d{10}$/.test(i.value.replace(/\D/g,"")),bad=i=>!i.value.trim()||badPh(i);
+  const miss=[...steps[W].querySelectorAll("[data-req]")].filter(bad);
+  steps[W].querySelectorAll("[data-req]").forEach(i=>i.classList.toggle("bad",bad(i)));
+  if(miss.length){$("#err").textContent=miss.some(i=>i.value.trim()&&badPh(i))?t("phoneBad"):t("needStep");miss[0].focus();return}show(W+1,1)};
  $("#wBack").onclick=()=>{if(W===0){const pb=$("#pBack");pb.hidden=false;pb.click();return}show(W-1,1)};
  show(window.__wStep||0);window.__wStep=0;
  $("#send").onclick=async()=>{

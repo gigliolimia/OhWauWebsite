@@ -1,5 +1,5 @@
 // Oh Wau, Patitas! Service Agreement text (EN/ES). Used by booking.html and policy.html.
-window.OWP_AGREEMENT_VERSION="2026-12-04";
+window.OWP_AGREEMENT_VERSION="2026-12-05";
 window.OWP_TERMS={
  "en": [
   [
@@ -7,7 +7,6 @@ window.OWP_TERMS={
    [
     "Your pet is healthy and has had nothing contagious (kennel cough, parasites, skin infections) in the last 30 days.",
     "Your pet is on flea and tick prevention. If we find fleas or ticks, we treat them at your cost ($15). Fleas found during a boarding stay add a $50 cleaning fee. If there are too many fleas to groom safely, the groom stops, your pet goes home, and 20% of the groom price is charged.",
-    "Female dogs in heat can't board.",
     "New places can cause loose stool, less eating or small weight changes. These are normal and not our fault.",
     "Senior pets and pets with health conditions carry more risk, and you accept that risk when you book. Seniors may need shorter or split grooming visits.",
     "Send enough food and medicine for the whole stay, with written instructions. If either runs out, we buy more at your cost plus a $10 pickup fee. We follow your instructions, but you accept the risks of giving medicine.",
@@ -100,7 +99,6 @@ window.OWP_TERMS={
    [
     "Su mascota está sana y no ha tenido nada contagioso (tos de perrera, parásitos, infecciones de piel) en los últimos 30 días.",
     "Su mascota usa preventivo de pulgas y garrapatas. Si las encontramos, las tratamos a su costo ($15). Si aparecen pulgas durante un hospedaje, se agregan $50 de limpieza. Si hay demasiadas pulgas para hacer el grooming con seguridad, paramos, la mascota regresa a casa y se cobra el 20% del grooming.",
-    "Las perritas en celo no pueden hospedarse.",
     "Un lugar nuevo puede causar heces sueltas, comer menos o pequeños cambios de peso. Es normal y no es nuestra culpa.",
     "Las mascotas mayores o con condiciones de salud tienen más riesgo, y usted acepta ese riesgo al reservar. Las mayores pueden necesitar groomings más cortos o en dos visitas.",
     "Envíe suficiente comida y medicina para toda la estadía, con instrucciones por escrito. Si se acaban, compramos más a su costo más $10 por recogerlas. Seguimos sus instrucciones, pero usted acepta los riesgos de dar medicinas.",
