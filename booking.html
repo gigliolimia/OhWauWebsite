@@ -136,6 +136,7 @@ label.f span.req{color:var(--pink)}
 .dot.on .pawi{opacity:1}
 .noVet{margin-top:-4px}
 .qx{white-space:nowrap}
+th.c,td.c{text-align:center}
 .sched{list-style:none;margin:0 0 14px;padding:2px 12px;background:var(--pink-xs);border-radius:16px}
 .sched li{display:flex;align-items:center;gap:8px;padding:11px 0;border-bottom:1px dashed #f3c2dc;white-space:nowrap}
 .sched li:last-child{border-bottom:0}
@@ -273,7 +274,7 @@ const T={
   q:"¿Preguntas? Escriba o llame al",lockedIn:"Firmado",bring:"Qué traer",bringLocked:"🔒 Su lista para empacar se abre en cuanto confirmemos su pago.",bringLead:"Empaque esto para {pets} y márquelo al ir terminando. Por favor ponga su nombre en todo. 💕",bringItems:["🧸 Algo que huela a casa: una cobija, su camita o una camiseta usada por usted","🍖 Su comida para cada día de la estadía, más 1 día extra, en bolsitas diarias con su nombre","💊 Medicinas en su frasco original, con instrucciones por escrito (si toma alguna)","🦮 Collar o arnés con placa de identificación y una correa normal (no retráctil)","🥣 Sus platos de comida y agua. ¿Se le olvidaron? Se los damos por $5 por estadía.","🛏️ Su camita. ¿Se le olvidó? Le damos una por $10 por estadía.","📄 Registros de vacunas de rabia, DHPP y Bordetella, si aún no nos los envió","🦴 Sus premios favoritos. ¿Se le olvidaron? Se los damos por $3 al día.","🧸 Su juguete favorito para morder","😌 Algo que le ayude a relajarse, como premios calmantes o su juguete favorito"],bringDone:"¡Todo listo! ¡Nos vemos pronto! 🎉",paidOk:"¡Pago recibido! Gracias 💖 Pronto le enviaremos los detalles del hospedaje.",opening:"Abriendo pago seguro…"}};
 const TERMS=window.OWP_TERMS;
 const t=k=>T[L][k];
-const KEY=()=>"owp-signed-"+(B&&B.code);
+const KEY=()=>"owp-signed-"+(B&&B.code)+(B&&B.signVer?"-v"+B.signVer:"");
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY()))}catch(e){}
 
 function steps(){
@@ -290,7 +291,7 @@ function render(){
  $("#title").textContent=t("title");$("#lead").textContent=t("lead");$("#lang").textContent=t("lang");
  $("#who").textContent=B.client+" · "+B.pets;
  steps();
- const rows=B.items.map(i=>!i.n&&!i.qty?`<tr><td colspan="2">${esc(i.name)}</td><td class="r">${money(i.total)}</td></tr>`:`<tr><td>${esc(i.name)}</td><td class="r qx">${i.n&&i.unit>0?`${i.n} × $${Number(i.unit)%1?Number(i.unit).toFixed(2):i.unit}`:esc(i.qty||"")}</td><td class="r">${money(i.total)}</td></tr>`).join("");
+ const rows=B.items.map(i=>!i.n&&!i.qty?`<tr><td colspan="2">${esc(i.name)}</td><td class="r">${money(i.total)}</td></tr>`:`<tr><td>${esc(i.name)}</td><td class="c qx">${i.n&&i.unit>0?`${i.n} × $${Number(i.unit)%1?Number(i.unit).toFixed(2):i.unit}`:esc(i.qty||"")}</td><td class="r">${money(i.total)}</td></tr>`).join("");
  const paw='<img class="pawi" src="images/paw-logo.png?v=1" alt="" aria-hidden="true">';
  const spots=[0,0,0,{t:"15%",s:L==="es"?"4ª visita":"4th visit"},0,{t:L==="es"?"GRATIS":"FREE",s:L==="es"?"6ª visita":"6th visit"}];
  const signedBlock=saved?`<div class="signed">${esc(t("signedOk"))}<br><span style="font-weight:500">${esc(t("signedOn"))} ${esc(new Date(saved.at).toLocaleString(L==="es"?"es-US":"en-US"))} · ${esc(saved.name)}</span>${saved.sig&&saved.sig.startsWith("data:image/png")?`<img src="${saved.sig}" alt="Signature">`:""}</div>`:"";
@@ -298,7 +299,7 @@ function render(){
 <details class="sec done" open id="secQuote"><summary><span class="num">1</span><h2>${esc(t("inv"))}</h2><span class="chev">›</span></summary><div class="body">
 ${B.schedule?`<ul class="sched">${B.schedule.map(x=>`<li><span class="si">${esc(x.icon)}</span><div><b>${esc((x.label||{})[L]||x.label.en)}</b><span class="sw">${esc((x.when||{})[L]||x.when.en)}</span>${x.detail?`<small>${esc(x.detail[L]||x.detail.en)}</small>`:""}</div></li>`).join("")}</ul>`:`<ul class="sched meta2"><li><div><b>${esc(t("invn"))}</b><span class="sw">${esc(B.invoiceNumber)}</span></div></li><li><div><b>${esc(t("stay"))}</b><span class="sw">${esc(B.stayText||(fmt(B.stayStart)+" – "+fmt(B.stayEnd)))}</span></div></li><li><div><b>${esc(t("due"))}</b><span class="sw">${esc(B.dueText)}</span></div></li></ul>`}
 ${B.options?(saved?`<div class="opt on" style="cursor:default"><span class="dot"></span><span class="ot"><b>${esc(t("chosen"))}: ${esc(B.options[B.optIdx].label[L]||B.options[B.optIdx].label.en)}</b></span><b class="op">${money(B.total)}</b></div>`:`<p class="optlead">${esc(t("choose"))}</p><div class="opts" role="radiogroup">${B.options.map((o,i)=>`<button type="button" class="opt${i===B.optIdx?" on":""}" role="radio" aria-checked="${i===B.optIdx}" data-opt="${i}"><span class="dot"></span><span class="ot"><b>${esc(o.label[L]||o.label.en)}</b><small>${esc((o.sub||{})[L]||(o.sub||{}).en||"")}</small></span><b class="op">${money(o.total)}</b></button>`).join("")}</div>`):""}
-<table><thead><tr><th>${esc(t("service"))}</th><th class="r">${esc(t("qty"))}</th><th class="r">${esc(t("amt"))}</th></tr></thead><tbody>${rows}
+<table><thead><tr><th>${esc(t("service"))}</th><th class="c">${esc(t("qty"))}</th><th class="r">${esc(t("amt"))}</th></tr></thead><tbody>${rows}
 <tr class="totrow"><td style="white-space:nowrap">${esc(t("total"))}</td><td></td><td class="r">${money(B.total)}</td></tr></tbody></table>
 ${B.schedule?`<p class="qno">${esc(t("invn"))} ${esc(B.invoiceNumber)}</p>`:""}${B.note?`<div class="note">${B.transport?"🚐":"📝"} ${esc(B.note).replace(/\n/g,"<br>")}</div>`:""}</div></details>
 
