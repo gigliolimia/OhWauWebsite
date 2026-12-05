@@ -300,9 +300,10 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY()))}catch(e){}
 
 function steps(){
  const signed=!!saved||B.status==="signed",paid=PAID||B.status==="paid";
- const st=[1,signed?1:0,paid?1:0,0];
- $("#steps").innerHTML=t("steps").map((s,i)=>`<div class="step${st[i]?" done":""}"><b>${st[i]?"✓":i+1}</b>${esc(s)}</div>`).join("");
- $("#pill").textContent=signed?t("lockedIn"):(L==="es"?"Pendiente":"Pending");$("#pill").className="pill"+(signed?" ok":"");
+ const G=/groom/i.test(B.service||""),labels=G?t("steps").filter((x,i)=>i!==1):t("steps");
+ const st=G?[1,paid?1:0,0]:[1,signed?1:0,paid?1:0,0];
+ $("#steps").innerHTML=labels.map((s,i)=>`<div class="step${st[i]?" done":""}"><b>${st[i]?"✓":i+1}</b>${esc(s)}</div>`).join("");
+ const ok=G?paid:signed;$("#pill").textContent=ok?(G?(L==="es"?"Pagado":"Paid"):t("lockedIn")):(L==="es"?"Pendiente":"Pending");$("#pill").className="pill"+(ok?" ok":"");
 }
 
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-opt]");if(!b||!B||!B.options)return;try{localStorage.setItem("owp-opt-"+B.code,b.dataset.opt)}catch(x){}window.__pg="secQuote";applyOpt();render()});
@@ -320,13 +321,13 @@ function render(){
  const signedBlock=saved?`<div class="signed">${esc(t("signedOk"))}<br><span style="font-weight:500">${esc(t("signedOn"))} ${esc(new Date(saved.at).toLocaleString(L==="es"?"es-US":"en-US"))} · ${esc(saved.name)}</span>${saved.sig&&saved.sig.startsWith("data:image/png")?`<img src="${saved.sig}" alt="Signature">`:""}</div>`:"";
  $("#app").innerHTML=`
 <details class="sec done" open id="secQuote"><summary><span class="num">1</span><h2>${esc(t("inv"))}</h2><span class="chev">›</span></summary><div class="body">
-${B.schedule?`<ul class="sched">${B.schedule.map(x=>`<li>${G?"":`<span class="si">${esc(x.icon)}</span>`}<div><b>${esc((x.label||{})[L]||x.label.en)}</b><span class="sw">${esc((x.when||{})[L]||x.when.en)}</span>${x.detail?`<small>${esc(x.detail[L]||x.detail.en)}</small>`:""}</div></li>`).join("")}</ul>`:`<ul class="sched meta2"><li><div><b>${esc(t("invn"))}</b><span class="sw">${esc(B.invoiceNumber)}</span></div></li><li><div><b>${esc(t("stay"))}</b><span class="sw">${esc(B.stayText||(fmt(B.stayStart)+" – "+fmt(B.stayEnd)))}</span></div></li><li><div><b>${esc(t("due"))}</b><span class="sw">${esc(B.dueText)}</span></div></li></ul>`}
+${G?"":B.schedule?`<ul class="sched">${B.schedule.map(x=>`<li>${G?"":`<span class="si">${esc(x.icon)}</span>`}<div><b>${esc((x.label||{})[L]||x.label.en)}</b><span class="sw">${esc((x.when||{})[L]||x.when.en)}</span>${x.detail?`<small>${esc(x.detail[L]||x.detail.en)}</small>`:""}</div></li>`).join("")}</ul>`:`<ul class="sched meta2"><li><div><b>${esc(t("invn"))}</b><span class="sw">${esc(B.invoiceNumber)}</span></div></li><li><div><b>${esc(t("stay"))}</b><span class="sw">${esc(B.stayText||(fmt(B.stayStart)+" – "+fmt(B.stayEnd)))}</span></div></li><li><div><b>${esc(t("due"))}</b><span class="sw">${esc(B.dueText)}</span></div></li></ul>`}
 ${B.options?(saved?`<div class="opt on" style="cursor:default"><span class="dot"></span><span class="ot"><b>${esc(t("chosen"))}: ${esc(B.options[B.optIdx].label[L]||B.options[B.optIdx].label.en)}</b></span><b class="op">${money(B.total)}</b></div>`:`<p class="optlead">${esc(t("choose"))}</p><div class="opts" role="radiogroup">${B.options.map((o,i)=>`<button type="button" class="opt${i===B.optIdx?" on":""}" role="radio" aria-checked="${i===B.optIdx}" data-opt="${i}"><span class="dot"></span><span class="ot"><b>${esc(o.label[L]||o.label.en)}</b><small>${esc((o.sub||{})[L]||(o.sub||{}).en||"")}</small></span><b class="op">${money(o.total)}</b></button>`).join("")}</div>`):""}
 <table><thead><tr><th>${esc(t("service"))}</th><th class="c">${esc(t("qty"))}</th><th class="r">${esc(t("amt"))}</th></tr></thead><tbody>${rows}
 <tr class="totrow"><td style="white-space:nowrap">${esc(t("total"))}</td><td></td><td class="r">${money(B.total)}</td></tr></tbody></table>
 ${B.schedule?`<p class="qno">${esc(t("invn"))} ${esc(B.invoiceNumber)}</p>`:""}${B.note?`<div class="note">${B.transport?"🚐":"📝"} ${esc(B.note).replace(/\n/g,"<br>")}</div>`:""}</div></details>
 
-<details class="sec${saved?" done":""}" open id="secSign"><summary><span class="num">2</span><h2>${esc(t("sign"))}</h2>${saved?`<span class="tag">✓ ${esc(t("lockedIn"))}</span>`:""}<span class="chev">›</span></summary><div class="body">
+${G?"":`<details class="sec${saved?" done":""}" open id="secSign"><summary><span class="num">2</span><h2>${esc(t("sign"))}</h2>${saved?`<span class="tag">✓ ${esc(t("lockedIn"))}</span>`:""}<span class="chev">›</span></summary><div class="body">
 ${saved?signedBlock:`<p style="margin-top:0">${esc(t(G?"signLeadG":"signLead"))}</p>
 <div class="wbar" aria-hidden="true"><div class="wfill" id="wfill"></div></div>
 <div class="wdots" id="wdots">${(G?t("wsteps").slice(2):t("wsteps")).map((n,i)=>`<span data-i="${i}">${i+1}. ${esc(n)}</span>`).join("")}</div>
@@ -358,9 +359,9 @@ ${G?"":`<p style="margin:10px 0"><a href="policy.html${L==="es"?"?lang=es":""}" 
 </section>
 <div class="err" id="err" role="alert"></div>
 <div class="wnav"><button class="btn ghost" type="button" id="wBack">${esc(t("back"))}</button><button class="btn" type="button" id="wNext">${esc(t("next"))}</button><button class="btn" type="button" id="send" hidden>${G?esc(t("submitG")):"✅ "+esc(t("submit"))}</button></div>`}
-</div></details>
+</div></details>`}
 
-<details class="sec" open id="secPay"><summary><span class="num">3</span><h2>${esc(t("pay"))} <span class="paytot">${money(DUE())}</span></h2><span class="chev">›</span></summary><div class="body">
+<details class="sec" open id="secPay"><summary><span class="num">${G?2:3}</span><h2>${esc(t("pay"))} <span class="paytot">${money(DUE())}</span></h2><span class="chev">›</span></summary><div class="body">
 ${PAID||B.status==="paid"?`<div class="signed" style="margin-bottom:12px">${esc(G?t("paidOkG").replace("{pets}",B.pets):t("paidOk"))}</div>`:""}${G?"":`<p style="margin-top:0">${esc(t("payLead"))}</p>`}
 ${G&&!(PAID||B.status==="paid")?(()=>{const base=r2(B.total+(B.depositPaid||0));const pc=[15,20,25].map(p=>[String(p),p+"%",r2(base*p/100)]);return `<div class="tipbox"><h3>${esc(t("tipQ").replace("{pets}",B.pets))}</h3><div class="tips">${pc.map(([k,l,a])=>`<button type="button" class="tipb${TIPSEL===k?" on":""}" data-tip="${k}" data-amt="${a}">${l}<small>${money(a)}</small></button>`).join("")}<button type="button" class="tipb${TIPSEL==="custom"?" on":""}" data-tip="custom" style="font-size:22px">${esc(t("otherTip"))}</button><button type="button" class="tipb no${TIPSEL==="0"?" on":""}" data-tip="0" data-amt="0">${esc(t("noTip"))}</button></div><label class="tipc" id="tipC"${TIPSEL==="custom"?"":" hidden"}>$<input id="tipIn" type="number" min="0" step="1" inputmode="decimal" value="${TIPSEL==="custom"&&TIP?TIP:""}"></label><p class="tiptot">${esc(t("yourTotal"))} <b class="paytot">${money(DUE())}</b></p></div>`})():""}
 <p class="optlead">${esc(t("howPay"))}</p>
@@ -426,15 +427,16 @@ function wire(){
  const bis=[...document.querySelectorAll(".bi")],chk=()=>{const d=$("#bringDone");if(d)d.hidden=!(bis.length&&bis.every(b=>b.checked))};
  bis.forEach(b=>{b.checked=!!bs[b.dataset.i];b.onchange=()=>{bs[b.dataset.i]=b.checked;try{localStorage.setItem(BK,JSON.stringify(bs))}catch(e){}chk()}});chk();
  fx=pawFx();
- if(!saved)sigPad();
+ if(!saved&&!G)sigPad();
  pages();
 }
 function pages(){
  const ids=["secQuote","secSign","secPay","secBring","secPaw","secRev"],secs=ids.map(id=>document.getElementById(id)).filter(Boolean);
  secs.forEach(d=>{d.classList.add("pg");d.open=true;d.querySelector("summary").addEventListener("click",e=>e.preventDefault())});
- const stepOf=id=>({secQuote:0,secSign:1,secPay:2}[id]??3);
- const signed=()=>!!saved||B.status==="signed";
- let start=window.__pg||(PAID||B.status==="paid"?"secBring":signed()?"secPay":"secQuote");
+ const GP=/groom/i.test(B.service||"");
+ const stepOf=id=>(GP?{secQuote:0,secPay:1}[id]??2:{secQuote:0,secSign:1,secPay:2}[id]??3);
+ const signed=()=>GP||!!saved||B.status==="signed";
+ let start=window.__pg||(PAID||B.status==="paid"?"secBring":(signed()&&!GP)?"secPay":"secQuote");
  let i=Math.max(0,secs.findIndex(d=>d.id===start));
  const go=n=>{i=n;window.__pg=secs[i].id;secs.forEach((d,j)=>d.hidden=j!==i);
   $("#pBack").hidden=i===0||(secs[i].id==="secSign"&&!signed());
