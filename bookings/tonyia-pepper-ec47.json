@@ -7,7 +7,7 @@
   "petType": "dog",
   "service": "Boarding",
   "invoiceNumber": "001-B2",
-  "sentOn": "2026-12-04",
+  "sentOn": "2026-12-05",
   "stayStart": "2026-12-07",
   "stayEnd": "2026-12-09",
   "dueText": "Mon 12/7 at drop-off",
@@ -16,20 +16,13 @@
       "name": "Pepper 12/7–9",
       "n": 2,
       "qty": "2 nights",
-      "unit": 45,
-      "total": 90
-    },
-    {
-      "name": "10% off (1st client)",
-      "qty": "",
-      "unit": -9,
-      "total": -9
+      "unit": 27,
+      "total": 54
     }
   ],
-  "discount": 9,
-  "total": 81,
-  "note": "Drop-off: 8:15–9:15 AM\nPickup: 4:30–6 PM\nThu 12/10: on hold till Tue",
-  "cardLink": "https://buy.stripe.com/4gMaEW0Jh2YkcXMdUKfMA04",
+  "discount": 0,
+  "total": 54,
+  "note": "Drop-off: Mon 12/7, 8:15–9:15 AM\nPickup: Wed 12/9, 4:30–5:30 PM\nExtra night if the flooring runs long: $27",
   "pawsEarned": 2,
   "paws": [
     {
