@@ -1,0 +1,110 @@
+{
+  "code": "test-myriam-9x2q",
+  "status": "pending",
+  "client": "TEST – Myriam Harter",
+  "firstName": "Myriam",
+  "pets": "Joey & Sky",
+  "petType": "dogs",
+  "service": "Boarding",
+  "invoiceNumber": "TEST-OWP-2026-1204",
+  "sentOn": "2026-12-04T21:20-05:00",
+  "stayStart": "2026-12-13",
+  "stayEnd": "2026-12-15",
+  "dueText": "Sun, Dec 13, 2026 at 12 PM (at drop-off)",
+  "items": [
+    {
+      "name": "Joey 12/13–15",
+      "n": 2,
+      "qty": "2 nights",
+      "unit": 20,
+      "total": 40
+    },
+    {
+      "name": "Sky 12/13–15",
+      "n": 2,
+      "qty": "2 nights",
+      "unit": 20,
+      "total": 40
+    },
+    {
+      "name": "🚐 Ride 12/15",
+      "n": 1,
+      "qty": "1",
+      "unit": 30,
+      "total": 30
+    }
+  ],
+  "discount": 0,
+  "total": 110,
+  "note": "",
+  "pawsEarned": 2,
+  "paws": [
+    {
+      "label": "Full groom for Joey & Sky",
+      "date": "Nov 19, 2026"
+    },
+    {
+      "label": "Boarding for Joey & Sky",
+      "date": "Dec 13–15, 2026"
+    }
+  ],
+  "prefill": {
+    "phone": "(561) 866-3944",
+    "address": "556 SW Sea Green St, Palm City, FL 34990 (Copperleaf)",
+    "emergency": "",
+    "vet": "",
+    "food": "",
+    "meds": "",
+    "behavior": "",
+    "vetLimit": "",
+    "email": ""
+  },
+  "transport": true,
+  "schedule": [
+    {
+      "icon": "🐾",
+      "label": {
+        "en": "Drop-off",
+        "es": "Entrega"
+      },
+      "when": {
+        "en": "Sun 12/13 · 12 PM",
+        "es": "dom 13/12 · 12 PM"
+      },
+      "detail": {
+        "en": "You bring Joey & Sky to us",
+        "es": "Usted nos trae a Joey y Sky"
+      }
+    },
+    {
+      "icon": "💳",
+      "label": {
+        "en": "Payment due",
+        "es": "Pago"
+      },
+      "when": {
+        "en": "Sun 12/13 at drop-off",
+        "es": "dom 13/12 en la entrega"
+      },
+      "detail": {
+        "en": "At drop-off, when Joey & Sky's stay begins",
+        "es": "En la entrega, cuando empieza la estadía"
+      }
+    },
+    {
+      "icon": "🚐",
+      "label": {
+        "en": "Ride home",
+        "es": "Regreso a casa"
+      },
+      "when": {
+        "en": "Tue 12/15 · 12 PM",
+        "es": "mar 15/12 · 12 PM"
+      },
+      "detail": {
+        "en": "We bring them to your house in Palm City",
+        "es": "Los llevamos a su casa en Palm City"
+      }
+    }
+  ]
+}
