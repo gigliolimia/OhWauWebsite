@@ -58,7 +58,10 @@ details.sec>summary::-webkit-details-marker{display:none}
 .sec.done .num{background:var(--ok)}
 summary h2{font-size:20px;flex:1}
 summary .tag{font:800 12px Nunito;color:var(--ok)}
-summary .chev{transition:transform .2s;color:var(--pink-d);font-weight:800}
+summary .chev{display:inline-flex;align-items:center;gap:6px;color:var(--pink-d);font-weight:800;font-size:20px}
+.tap{font:800 12px Nunito;background:var(--pink);color:#fff;border-radius:999px;padding:4px 10px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+details[open]>summary .tap{display:none}
 details[open]>summary .chev{transform:rotate(90deg)}
 .body{padding:0 18px 18px}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -109,7 +112,9 @@ label.f span.req{color:var(--pink)}
 .wdots span.on{color:var(--pink-d)}.wdots span.ok{color:var(--ok)}
 .wstep h3{font-size:19px;color:var(--brown);margin:10px 0 2px}
 .term{border:2px solid var(--line);border-radius:12px;margin:6px 0;padding:0 12px}
-.term summary{cursor:pointer;font:700 15px Nunito;color:var(--brown);min-height:44px;display:flex;align-items:center}
+.term summary{cursor:pointer;font:700 15px Nunito;color:var(--brown);min-height:48px;display:flex;align-items:center;gap:8px;list-style:none}
+.term summary::-webkit-details-marker{display:none}
+.term[open] summary .chev{transform:rotate(90deg)}
 .term ul{margin:0 0 10px}
 .wnav{display:flex;gap:10px;margin-top:10px}.wnav .btn{flex:1}.wnav [hidden]{display:none!important}
 .f input.bad{border-color:#b3261e}
@@ -167,7 +172,7 @@ const REVIEW="https://g.page/r/CYl4eq5EfVMzEAE/review";
 const ZELLE="ohwaupatitas@hotmail.com";
 let L="en",B=null;const PAID=new URLSearchParams(location.search).get("paid")==="1";
 const T={
- en:{title:"Your booking",lead:"All your pet care support, wrapped up in one cozy place 🐾 Check your quote, sign our policy, pay, then enjoy your Paw Card!",steps:["Quote","Sign","Pay","Enjoy!"],collapse:"Collapse all",expand:"Expand all",lang:"Español",
+ en:{title:"Your booking",lead:"All your pet care support, wrapped up in one cozy place 🐾 Check your quote, sign our policy, pay, then enjoy your Paw Card!",steps:["Quote","Sign","Pay","Enjoy!"],tap:"Tap",tapRead:"Tap to read",collapse:"Collapse all",expand:"Expand all",lang:"Español",
   inv:"Your quote",pay:"Pay",sign:"Our policy (sign)",paw:"Your Paw Card",rev:"Leave us a review",
   service:"Service",qty:"Qty",price:"Price",amt:"Amount",total:"Total due",stay:"Stay",due:"Due",invn:"Quote #",
   payLead:"Pick the way that's easiest for you. Once your payment is confirmed, we'll text you all the boarding details!",
@@ -182,7 +187,7 @@ const T={
   pawLead:"Every visit earns a paw. Your 4th visit is 15% off, and your 6th is FREE!",magic:"✨ Sprinkle the magic again",paws:"paws stamped!",
   revLead:"Loved your experience? A quick Google review helps our small, women-owned business so much.",revBtn:"Write a Google review",
   q:"Questions? Text or call",lockedIn:"Signed",bring:"What to bring",bringLocked:"🔒 Your packing list unlocks as soon as your payment is confirmed!",bringLead:"Pack these for {pets} and tick them off as you go! Please label everything with their name. 💕",bringItems:["🧸 Something that smells like home: a blanket, their bed, or a T-shirt you've worn","🍖 Their food for every day of the stay, plus 1 extra day, in daily bags labeled with their name","💊 Medicines in the original bottle, with written instructions (if they take any)","🦮 Collar or harness with ID tags, and a regular leash (no retractable leashes)","🥣 Their food and water bowls. Forgot them? We can provide bowls for $5 per stay.","🛏️ Their bed. Forgot it? We can provide one for $10 per stay.","📄 Vaccine records for rabies, DHPP and Bordetella, if you haven't sent them yet","🦴 Their favorite treats. Forgot them? We can provide treats for $3 per day.","🧸 A favorite chew toy","😌 Anything that helps them relax, like calming treats or a favorite toy"],bringDone:"All packed! See you soon! 🎉",paidOk:"Payment received! Thank you 💖 We'll text you the boarding details soon.",opening:"Opening secure checkout…"},
- es:{title:"Su reservación",lead:"Todo el cuidado de su peludito, en un solo lugar acogedor 🐾 Revise su cotización, firme la política, pague y disfrute su tarjeta de patitas.",steps:["Cotización","Firmar","Pagar","¡Listo!"],collapse:"Cerrar todo",expand:"Abrir todo",lang:"English",
+ es:{title:"Su reservación",lead:"Todo el cuidado de su peludito, en un solo lugar acogedor 🐾 Revise su cotización, firme la política, pague y disfrute su tarjeta de patitas.",steps:["Cotización","Firmar","Pagar","¡Listo!"],tap:"Toque",tapRead:"Toque para leer",collapse:"Cerrar todo",expand:"Abrir todo",lang:"English",
   inv:"Su cotización",pay:"Pagar",sign:"Nuestra política (firmar)",paw:"Su tarjeta de patitas",rev:"Déjenos una reseña",
   service:"Servicio",qty:"Cant.",price:"Precio",amt:"Monto",total:"Total a pagar",stay:"Estadía",due:"Vence",invn:"Cotización #",
   payLead:"Elija la forma más fácil para usted. Cuando confirmemos su pago, le enviaremos todos los detalles del hospedaje.",
@@ -219,20 +224,20 @@ function render(){
  const spots=[0,0,0,{t:"15%",s:L==="es"?"4ª visita":"4th visit"},0,{t:L==="es"?"GRATIS":"FREE",s:L==="es"?"6ª visita":"6th visit"}];
  const signedBlock=saved?`<div class="signed">${esc(t("signedOk"))}<br><span style="font-weight:500">${esc(t("signedOn"))} ${esc(new Date(saved.at).toLocaleString(L==="es"?"es-US":"en-US"))} · ${esc(saved.name)}</span>${saved.sig&&saved.sig.startsWith("data:image/png")?`<img src="${saved.sig}" alt="Signature">`:""}</div>`:"";
  $("#app").innerHTML=`
-<details class="sec done" open><summary><span class="num">1</span><h2>${esc(t("inv"))}</h2><span class="chev">›</span></summary><div class="body">
+<details class="sec done" open><summary><span class="num">1</span><h2>${esc(t("inv"))}</h2><span class="chev"><span class="tap">${esc(t("tap"))}</span>›</span></summary><div class="body">
 <div class="meta"><div><b>${esc(t("invn"))}</b>${esc(B.invoiceNumber)}</div><div><b>${esc(t("stay"))}</b>${fmt(B.stayStart)} – ${fmt(B.stayEnd)}</div><div><b>${esc(t("due"))}</b>${esc(B.dueText)}</div></div>
 <table><thead><tr><th>${esc(t("service"))}</th><th class="r">${esc(t("qty"))}</th><th class="r">${esc(t("price"))}</th><th class="r">${esc(t("amt"))}</th></tr></thead><tbody>${rows}
 <tr class="totrow"><td colspan="3">${esc(t("total"))}</td><td class="r">${money(B.total)}</td></tr></tbody></table>
 ${B.note?`<div class="note">🚐 ${esc(B.note)}</div>`:""}</div></details>
 
-<details class="sec${saved?" done":""}" open id="secSign"><summary><span class="num">2</span><h2>${esc(t("sign"))}</h2>${saved?`<span class="tag">✓ ${esc(t("lockedIn"))}</span>`:""}<span class="chev">›</span></summary><div class="body">
+<details class="sec${saved?" done":""}" open id="secSign"><summary><span class="num">2</span><h2>${esc(t("sign"))}</h2>${saved?`<span class="tag">✓ ${esc(t("lockedIn"))}</span>`:""}<span class="chev"><span class="tap">${esc(t("tap"))}</span>›</span></summary><div class="body">
 ${saved?signedBlock:`<p style="margin-top:0">${esc(t("signLead"))}</p>
 <div class="wbar" aria-hidden="true"><div class="wfill" id="wfill"></div></div>
 <div class="wdots" id="wdots">${t("wsteps").map((n,i)=>`<span data-i="${i}">${i+1}. ${esc(n)}</span>`).join("")}</div>
 <section class="wstep" data-w="0"><h3>${esc(t("wsteps")[0])}</h3><div class="fields">
 <label class="f">${esc(t("phone"))} <span class="req">*</span><input id="fPhone" type="tel" autocomplete="tel" data-req></label>
 ${(B.prefill||{}).email?`<label class="f">${esc(t("email"))}<input id="fEmail" type="email" autocomplete="email"></label>`:""}
-<label class="f full">${esc(t("addr"))} <span class="req">*</span><input id="fAddr" autocomplete="street-address" data-req></label>
+${B.transport||/groom|walk|visit/i.test(B.service||"")?`<label class="f full">${esc(t("addr"))} <span class="req">*</span><input id="fAddr" autocomplete="street-address" data-req></label>`:""}
 <label class="f full">${esc(t("emerg"))} <span class="req">*</span><input id="fEmerg" data-req></label>
 </div></section>
 <section class="wstep" data-w="1" hidden><h3>${esc(t("wsteps")[1])}</h3><div class="fields">
@@ -250,14 +255,14 @@ ${(B.prefill||{}).email?`<label class="f">${esc(t("email"))}<input id="fEmail" t
 </section>
 <section class="wstep" data-w="3" hidden><h3>${esc(t("wsteps")[3])}</h3>
 <p style="margin:4px 0 8px">${esc(t("reviewLead"))}</p>
-<div class="terms">${TERMS[L].map((s,i)=>`<details class="term"><summary>${i+1}. ${esc(s[0])}</summary><ul>${s[1].filter(x=>B.transport||!/^(Pet transportation|El transporte)/.test(x)).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`).join("")}</div>
+<div class="terms">${TERMS[L].map((s,i)=>`<details class="term"><summary><span style="flex:1">${i+1}. ${esc(s[0])}</span><span class="chev"><span class="tap">${esc(t("tapRead"))}</span>›</span></summary><ul>${s[1].filter(x=>B.transport||!/^(Pet transportation|El transporte)/.test(x)).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`).join("")}</div>
 <p class="consent">${esc(t("consentNote"))}</p>
 </section>
 <div class="err" id="err" role="alert"></div>
 <div class="wnav"><button class="btn ghost" type="button" id="wBack">${esc(t("back"))}</button><button class="btn" type="button" id="wNext">${esc(t("next"))}</button><button class="btn" type="button" id="send" hidden>✅ ${esc(t("submit"))}</button></div>`}
 </div></details>
 
-<details class="sec" open id="secPay"><summary><span class="num">3</span><h2>${esc(t("pay"))} ${money(B.total)}</h2><span class="chev">›</span></summary><div class="body">
+<details class="sec" open id="secPay"><summary><span class="num">3</span><h2>${esc(t("pay"))} ${money(B.total)}</h2><span class="chev"><span class="tap">${esc(t("tap"))}</span>›</span></summary><div class="body">
 ${PAID||B.status==="paid"?`<div class="signed" style="margin-bottom:12px">${esc(t("paidOk"))}</div>`:""}<p style="margin-top:0">${esc(t("payLead"))}</p>
 <div class="pays">
 <div class="pay card"><div class="badge">💳</div><div class="t"><h3>${esc(t("card"))}</h3><p>${esc(t("cardSub"))}</p></div><button class="btn" type="button" id="payCard">${esc(t("cardBtn"))}</button></div>
@@ -266,18 +271,18 @@ ${PAID||B.status==="paid"?`<div class="signed" style="margin-bottom:12px">${esc(
 <div class="pay pp"><div class="badge">P</div><div class="t"><h3>PayPal</h3><p>Oh Wau, Patitas!</p></div><a class="btn" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2">${esc(t("ppBtn"))}</a></div>
 </div><p class="payhint">${esc(t("q"))} (772) 775-5227</p></div></details>
 
-<details class="sec${PAID||B.status==="paid"?"":" locked"}" open id="secBring"><summary><span class="num">🎒</span><h2>${esc(t("bring"))}</h2><span class="chev">›</span></summary><div class="body">
+<details class="sec${PAID||B.status==="paid"?"":" locked"}" open id="secBring"><summary><span class="num">🎒</span><h2>${esc(t("bring"))}</h2><span class="chev"><span class="tap">${esc(t("tap"))}</span>›</span></summary><div class="body">
 ${PAID||B.status==="paid"?`<p style="margin-top:0">${esc(t("bringLead").replace("{pets}",B.pets))}</p><ul class="bring">${t("bringItems").map((x,i)=>`<li><label><input type="checkbox" class="bi" data-i="${i}"> <span>${esc(x)}</span></label></li>`).join("")}</ul><div class="bringdone" id="bringDone" hidden>${esc(t("bringDone"))}</div>`:`<div class="lockbox">${esc(t("bringLocked"))}</div>`}
 </div></details>
 
-<details class="sec done" open><summary><span class="num">🐾</span><h2>${esc(t("paw"))}</h2><span class="chev">›</span></summary><div class="body">
+<details class="sec done" open><summary><span class="num">🐾</span><h2>${esc(t("paw"))}</h2><span class="chev"><span class="tap">${esc(t("tap"))}</span>›</span></summary><div class="body">
 <div class="paw" id="pawBox"><h3>${B.pawsEarned} ${esc(t("paws"))}</h3><p>${esc(t("pawLead"))}</p>
 <div class="dots" id="dots">${spots.map((d,i)=>`<div class="dot${d?" prize":""}">${d?`<span>${esc(d.t)}<small>${esc(d.s)}</small></span>`:paw}</div>`).join("")}</div>
 <canvas id="fx"></canvas></div>
 <ul class="visits">${B.paws.map((p,i)=>`<li><span>${L==="es"?"Patita":"Paw"} ${i+1} · ${esc(p.label)}</span><b>${esc(p.date)}</b></li>`).join("")}</ul>
 <button class="btn ghost block" type="button" id="magic">${esc(t("magic"))}</button></div></details>
 
-<details class="sec done" open><summary><span class="num">⭐</span><h2>${esc(t("rev"))}</h2><span class="chev">›</span></summary><div class="body review">
+<details class="sec done" open><summary><span class="num">⭐</span><h2>${esc(t("rev"))}</h2><span class="chev"><span class="tap">${esc(t("tap"))}</span>›</span></summary><div class="body review">
 <div class="stars">★★★★★</div><p>${esc(t("revLead"))}</p><a class="btn block" href="${REVIEW}">${esc(t("revBtn"))}</a></div></details>
 <p class="foot">${esc(t("q"))} <a href="sms:+17727755227">(772) 775-5227</a> · <a href="https://wa.me/17727755227">WhatsApp</a><br>© 2026 OH WAU PATITAS LLC · Hablamos español 💖</p>`;
  wire();
@@ -317,7 +322,7 @@ function sigPad(){
   $("#err").textContent="";const btn=$("#send");btn.disabled=true;btn.textContent=t("sending");
   const at=new Date().toISOString(),sig="Consent button tapped ("+L+") · "+navigator.userAgent;
   const data={"form-name":"booking-agreement","bot-field":"",booking:B.code,invoice:B.invoiceNumber,client:B.client,pets:B.pets,total:money(B.total),
-   phone:v("#fPhone"),email:$("#fEmail")?v("#fEmail"):"",address:v("#fAddr"),emergency_contact:v("#fEmerg"),vet:v("#fVet"),food:v("#fFood"),meds:v("#fMeds"),behavior:v("#fBeh"),
+   phone:v("#fPhone"),email:$("#fEmail")?v("#fEmail"):"",address:$("#fAddr")?v("#fAddr"):"",emergency_contact:v("#fEmerg"),vet:v("#fVet"),food:v("#fFood"),meds:v("#fMeds"),behavior:v("#fBeh"),
    vet_limit:"$"+v("#fLim"),photo_optout:$("#fPhoto").checked?"YES, do not share photos or comments":"no",client_notes:v("#fNotes"),extra_care:$("#fExtra")&&$("#fExtra").checked?"YES, add Extra Care $10/night":"no",agreed_sections:"ALL: "+TERMS.en.map(x=>x[0]).join(" | "),signed_name:B.client,signed_at:at,signature:sig};
   try{
    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()});
