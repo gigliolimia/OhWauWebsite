@@ -222,9 +222,10 @@ label.f{font-size:16px}
 .pms{display:grid;gap:10px;margin:0 0 12px}
 .tipbox{background:var(--pink-xs);border-radius:16px;padding:12px 14px;margin:0 0 16px}
 .tipbox h3{margin:0 0 10px;font-size:19px;color:var(--brown)}
-.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.tipb{font:800 18px Nunito,sans-serif;min-height:64px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;line-height:1.1}
-.tipb small{display:block;font-weight:600;font-size:14px;color:var(--mut)}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tipb{font:800 28px Nunito,sans-serif;min-height:104px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;line-height:1.1}
+.tipb small{display:block;font-weight:700;font-size:17px;color:var(--mut);margin-top:4px}
+.tipb.no{grid-column:1/-1;justify-self:center;width:55%;min-height:44px;font-size:16px;border-width:2px}
 .tipb.on{border-color:var(--pink);background:var(--pink);color:#fff}.tipb.on small{color:#fff}
 .tipc[hidden]{display:none}.tipc{display:block;margin-top:10px;font-weight:800;font-size:18px}.tipc input{width:120px;font-size:18px;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 10px;margin-left:6px}
 .tiptot{margin:12px 0 0;font-size:18px}.tiptot b{font-size:22px;color:var(--pink-d)}
@@ -361,7 +362,7 @@ ${G?"":`<p style="margin:10px 0"><a href="policy.html${L==="es"?"?lang=es":""}" 
 
 <details class="sec" open id="secPay"><summary><span class="num">3</span><h2>${esc(t("pay"))} <span class="paytot">${money(DUE())}</span></h2><span class="chev">›</span></summary><div class="body">
 ${PAID||B.status==="paid"?`<div class="signed" style="margin-bottom:12px">${esc(G?t("paidOkG").replace("{pets}",B.pets):t("paidOk"))}</div>`:""}<p style="margin-top:0">${esc(t("payLead"))}</p>
-${G&&!(PAID||B.status==="paid")?(()=>{const base=r2(B.total+(B.depositPaid||0));const pc=[15,20,25].map(p=>[String(p),p+"%",r2(base*p/100)]);return `<div class="tipbox"><h3>${esc(t("tipQ").replace("{pets}",B.pets))}</h3><div class="tips">${pc.map(([k,l,a])=>`<button type="button" class="tipb${TIPSEL===k?" on":""}" data-tip="${k}" data-amt="${a}">${l}<small>${money(a)}</small></button>`).join("")}<button type="button" class="tipb${TIPSEL==="custom"?" on":""}" data-tip="custom">${esc(t("otherTip"))}</button><button type="button" class="tipb${TIPSEL==="0"?" on":""}" data-tip="0" data-amt="0" style="grid-column:span 2">${esc(t("noTip"))}</button></div><label class="tipc" id="tipC"${TIPSEL==="custom"?"":" hidden"}>$<input id="tipIn" type="number" min="0" step="1" inputmode="decimal" value="${TIPSEL==="custom"&&TIP?TIP:""}"></label><p class="tiptot">${esc(t("yourTotal"))} <b class="paytot">${money(DUE())}</b></p></div>`})():""}
+${G&&!(PAID||B.status==="paid")?(()=>{const base=r2(B.total+(B.depositPaid||0));const pc=[15,20,25].map(p=>[String(p),p+"%",r2(base*p/100)]);return `<div class="tipbox"><h3>${esc(t("tipQ").replace("{pets}",B.pets))}</h3><div class="tips">${pc.map(([k,l,a])=>`<button type="button" class="tipb${TIPSEL===k?" on":""}" data-tip="${k}" data-amt="${a}">${l}<small>${money(a)}</small></button>`).join("")}<button type="button" class="tipb${TIPSEL==="custom"?" on":""}" data-tip="custom" style="font-size:22px">${esc(t("otherTip"))}</button><button type="button" class="tipb no${TIPSEL==="0"?" on":""}" data-tip="0" data-amt="0">${esc(t("noTip"))}</button></div><label class="tipc" id="tipC"${TIPSEL==="custom"?"":" hidden"}>$<input id="tipIn" type="number" min="0" step="1" inputmode="decimal" value="${TIPSEL==="custom"&&TIP?TIP:""}"></label><p class="tiptot">${esc(t("yourTotal"))} <b class="paytot">${money(DUE())}</b></p></div>`})():""}
 <p class="optlead">${esc(t("howPay"))}</p>
 <div class="pms" role="radiogroup">
 ${[["card","💳",t("card"),""],["zelle","Z","Zelle",""],["cashapp","$","Cash App",""],["paypal","P","PayPal",""],["cash","💵",t("cashName"),t("save5")]].map(([k,ic,n,tag])=>`<button type="button" class="pm pm-${k}" role="radio" aria-checked="false" data-pm="${k}"><span class="dot"></span><span class="ic">${ic}</span><b>${esc(n)}</b>${tag?`<span class="tag5">${esc(tag)}</span>`:""}</button>`).join("")}
