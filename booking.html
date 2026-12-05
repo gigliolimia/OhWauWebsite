@@ -192,8 +192,23 @@ label.f{font-size:16px}
 .opt .op{font:700 22px Fredoka,sans-serif;color:var(--pink-d)}
 .opt:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
 </style>
+<style>
+.pms{display:grid;gap:10px;margin:0 0 12px}
+.pm{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px 14px;min-height:62px;cursor:pointer}
+.pm .dot{flex:0 0 24px;height:24px;border-radius:50%;border:3px solid var(--pink);background:#fff}
+.pm.on{border-color:var(--pink);background:var(--pink-xs)}.pm.on .dot{background:radial-gradient(var(--pink) 45%,#fff 50%)}
+.pm .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font:700 18px Fredoka;flex:none;background:#635bff}
+.pm-zelle .ic{background:#6d1ed4}.pm-cashapp .ic{background:#00b843}.pm-paypal .ic{background:#0070e0}.pm-cash .ic{background:#e8a317}
+.pm b{flex:1;font-size:19px}
+.tag5{background:#e7f8ec;color:#137a35;font-weight:800;font-size:15px;border-radius:999px;padding:4px 10px}
+.pmbox{border:3px solid var(--pink);border-radius:16px;padding:14px;background:#fff}
+.pmbox p{margin:0 0 10px;font-size:17px}.pmbox .btn{width:100%}
+.cashtot b{font-size:22px;color:var(--pink-d)}.cashtot s{color:var(--mut);margin-left:6px}
+.cashok{font-weight:800;color:#137a35;margin-top:10px!important}
+</style>
 <script src="js/agreement.js?v=2"></script>
 <!-- Netlify Forms: this hidden copy lets Netlify find the form at deploy time -->
+<form name="payment-choice" data-netlify="true" hidden><input name="booking"><input name="client"><input name="invoice"><input name="method"><input name="total"><input name="at"><input name="step"><input name="cash_total"></form>
 <form name="booking-agreement" data-netlify="true" netlify-honeypot="bot-field" hidden>
 <input name="bot-field"><input name="booking"><input name="invoice"><input name="client"><input name="pets"><input name="total"><input name="chosen_option">
 <input name="phone"><input name="email"><input name="address"><input name="emergency_contact"><input name="vet">
@@ -215,7 +230,7 @@ const T={
  en:{title:"Your booking",lead:"All your pet care support, wrapped up in one cozy place 🐾",steps:["Quote","Sign","Pay","Enjoy!"],tap:"Tap",tapRead:"Tap to read",collapse:"Collapse all",expand:"Expand all",lang:"Español",
   inv:"Your quote",choose:"Pick the option that works for you 👇",chosen:"Your choice",pay:"Pay",sign:"Our policy (sign)",paw:"Your Paw Card",rev:"Leave us a review",
   service:"Service",qty:"Qty",price:"Price",amt:"Amount",total:"Total due",stay:"Stay",due:"Due",invn:"Quote #",
-  payLead:"Pick the way that's easiest for you. Once your payment is confirmed, we'll text you all the boarding details!",
+  payLead:"Once your payment is confirmed, we'll text you all the details!",howPay:"How would you like to pay? 👇",cashName:"Cash",save5:"Save 5%",cashTotal:"Your cash total:",cashSub:"We'll send you a deposit invoice. Pay the rest in cash when we see you.",cashPick:"I'll pay cash",cashOk:"Got it! 💖 We'll text you your deposit invoice soon.",
   card:"Credit or debit card",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pay by card",cardSoon:"Card link coming soon: text us",
   zelleSub:"Send to "+ZELLE,copy:"Copy Zelle email",copied:"Copied! ✓",cashBtn:"Pay with Cash App",ppBtn:"Pay with PayPal",
   signLead:"4 quick steps, about 2 minutes.",agreeTick:"I have read and agree to this part",wsteps:["Emergency contact","Your pet","Your choices","Read & sign"],next:"Next",back:"Back",needStep:"Please fill in the starred boxes.",docLead:"Please scroll through and read our Service Agreement.",docTitle:"Oh Wau, Patitas! Service Agreement",docOpen:"Open the full agreement on our website",consentNote:"By tapping \"I agree & sign\", you agree to all 7 parts of our Service Agreement. This tap is your electronic signature.",agreeAll:"By checking this box and tapping \"I agree & sign\", I confirm that I have read, understand and agree to the Oh Wau, Patitas! Service Agreement, and that this is my electronic signature.",
@@ -230,7 +245,7 @@ const T={
  es:{title:"Su reservación",lead:"Todo el cuidado de su peludito, en un solo lugar acogedor 🐾",steps:["Cotización","Firmar","Pagar","¡Listo!"],tap:"Toque",tapRead:"Toque para leer",collapse:"Cerrar todo",expand:"Abrir todo",lang:"English",
   inv:"Su cotización",choose:"Elija la opción que le funcione 👇",chosen:"Su elección",pay:"Pagar",sign:"Nuestra política (firmar)",paw:"Su tarjeta de patitas",rev:"Déjenos una reseña",
   service:"Servicio",qty:"Cant.",price:"Precio",amt:"Monto",total:"Total a pagar",stay:"Estadía",due:"Vence",invn:"Cotización #",
-  payLead:"Elija la forma más fácil para usted. Cuando confirmemos su pago, le enviaremos todos los detalles del hospedaje.",
+  payLead:"Cuando confirmemos su pago, le enviaremos todos los detalles.",howPay:"¿Cómo le gustaría pagar? 👇",cashName:"Efectivo",save5:"Ahorre 5%",cashTotal:"Su total en efectivo:",cashSub:"Le enviaremos una factura de depósito. Pague el resto en efectivo cuando nos veamos.",cashPick:"Pagaré en efectivo",cashOk:"¡Listo! 💖 Pronto le enviaremos su factura de depósito.",
   card:"Tarjeta de crédito o débito",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pagar con tarjeta",cardSoon:"Enlace de tarjeta pronto: escríbanos",
   zelleSub:"Envíe a "+ZELLE,copy:"Copiar correo de Zelle",copied:"¡Copiado! ✓",cashBtn:"Pagar con Cash App",ppBtn:"Pagar con PayPal",
   signLead:"4 pasos rápidos, unos 2 minutos.",agreeTick:"Leí y acepto esta parte",wsteps:["Contacto de emergencia","Su mascota","Sus opciones","Leer y firmar"],next:"Siguiente",back:"Atrás",needStep:"Complete las casillas con estrella.",docLead:"Por favor deslice y lea nuestro Acuerdo de servicio.",docTitle:"Acuerdo de servicio de Oh Wau, Patitas!",docOpen:"Abrir el acuerdo completo en nuestra página web",consentNote:"Al tocar \"Acepto y firmo\", acepta las 7 partes de nuestro Acuerdo de servicio. Este toque es su firma electrónica.",agreeAll:"Al marcar esta casilla y tocar \"Acepto y firmo\", confirmo que leí, entiendo y acepto el Acuerdo de servicio de Oh Wau, Patitas!, y que esta es mi firma electrónica.",
@@ -308,11 +323,16 @@ ${B.transport||/groom|walk|visit/i.test(B.service||"")?((B.prefill||{}).address?
 
 <details class="sec" open id="secPay"><summary><span class="num">3</span><h2>${esc(t("pay"))} ${money(B.total)}</h2><span class="chev">›</span></summary><div class="body">
 ${PAID||B.status==="paid"?`<div class="signed" style="margin-bottom:12px">${esc(t("paidOk"))}</div>`:""}<p style="margin-top:0">${esc(t("payLead"))}</p>
-<div class="pays">
-<div class="pay card"><div class="badge">💳</div><div class="t"><h3>${esc(t("card"))}</h3><p>${esc(t("cardSub"))}</p></div><button class="btn" type="button" id="payCard">${esc(t("cardBtn"))}</button></div>
-<div class="pay zelle"><div class="badge">Z</div><div class="t"><h3>Zelle</h3><p>${esc(t("zelleSub"))}<br>OH WAU PATITAS LLC</p></div><button class="btn" type="button" id="cz">${esc(t("copy"))}</button></div>
-<div class="pay cash"><div class="badge">$</div><div class="t"><h3>Cash App</h3><p>$ilorita</p></div><a class="btn" href="https://cash.app/$ilorita">${esc(t("cashBtn"))}</a></div>
-<div class="pay pp"><div class="badge">P</div><div class="t"><h3>PayPal</h3><p>Oh Wau, Patitas!</p></div><a class="btn" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2">${esc(t("ppBtn"))}</a></div>
+<p class="optlead">${esc(t("howPay"))}</p>
+<div class="pms" role="radiogroup">
+${[["card","💳",t("card"),""],["zelle","Z","Zelle",""],["cashapp","$","Cash App",""],["paypal","P","PayPal",""],["cash","💵",t("cashName"),t("save5")]].map(([k,ic,n,tag])=>`<button type="button" class="pm pm-${k}" role="radio" aria-checked="false" data-pm="${k}"><span class="dot"></span><span class="ic">${ic}</span><b>${esc(n)}</b>${tag?`<span class="tag5">${esc(tag)}</span>`:""}</button>`).join("")}
+</div>
+<div class="pmbox" id="pmBox" hidden>
+<div data-box="card" hidden><p>${esc(t("cardSub"))}</p><button class="btn" type="button" id="payCard">${esc(t("cardBtn"))} ${money(B.total)}</button></div>
+<div data-box="zelle" hidden><p>${esc(t("zelleSub"))}<br><b>OH WAU PATITAS LLC</b></p><button class="btn" type="button" id="cz">${esc(t("copy"))}</button></div>
+<div data-box="cashapp" hidden><p>$ilorita</p><a class="btn" href="https://cash.app/$ilorita" target="_blank" rel="noopener">${esc(t("cashBtn"))}</a></div>
+<div data-box="paypal" hidden><p>Oh Wau, Patitas!</p><a class="btn" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2" target="_blank" rel="noopener">${esc(t("ppBtn"))}</a></div>
+<div data-box="cash" hidden><p class="cashtot">${esc(t("cashTotal"))} <b>${money(Math.round(B.total*95)/100)}</b> <s>${money(B.total)}</s></p><p>${esc(t("cashSub"))}</p><button class="btn" type="button" id="payCash">${esc(t("cashPick"))}</button><p class="cashok" id="cashOk" hidden>${esc(t("cashOk"))}</p></div>
 </div><p class="payhint">${esc(t("q"))} (772) 775-5227</p></div></details>
 
 <details class="sec${PAID||B.status==="paid"?"":" locked"}" open id="secBring"><summary><span class="num">🎒</span><h2>${esc(t("bring"))}</h2><span class="chev">›</span></summary><div class="body">
@@ -337,7 +357,14 @@ let fx=null;
 function wire(){
  const cz=$("#cz");if(cz)cz.onclick=async()=>{try{await navigator.clipboard.writeText(ZELLE);cz.textContent=t("copied")}catch(e){cz.textContent=ZELLE}};
  $("#magic").onclick=()=>fx&&fx.play();
+ const logPay=(m,extra)=>{try{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:B.code,client:B.client,invoice:B.invoiceNumber,method:m,total:money(B.total),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
+ document.querySelectorAll("[data-pm]").forEach(btn=>btn.onclick=()=>{const k=btn.dataset.pm;
+  document.querySelectorAll("[data-pm]").forEach(x=>{const on=x===btn;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});
+  $("#pmBox").hidden=false;document.querySelectorAll("[data-box]").forEach(x=>x.hidden=x.dataset.box!==k);
+  $("#pmBox").scrollIntoView({behavior:"smooth",block:"nearest"});logPay(k,{step:"picked"})});
+ const pcash=$("#payCash");if(pcash)pcash.onclick=()=>{logPay("cash",{step:"confirmed",cash_total:money(Math.round(B.total*95)/100)});pcash.hidden=true;$("#cashOk").hidden=false};
  const pc=$("#payCard");if(pc)pc.onclick=async()=>{
+  if(/^https:\/\/buy\.stripe\.com\//.test(B.cardLink||"")){location.href=B.cardLink;return}
   pc.disabled=true;pc.textContent=t("opening");
   try{const r=await fetch("/.netlify/functions/checkout?b="+encodeURIComponent(B.code),{method:"POST"});const d=await r.json();if(r.ok&&/^https:\/\/checkout\.stripe\.com\//.test(d.url)){location.href=d.url;return}throw 0}
   catch(e){if(/^https:\/\//.test(B.cardLink||"")){location.href=B.cardLink;return}pc.disabled=false;pc.textContent=t("cardSoon");pc.onclick=()=>{location.href="sms:+17727755227"}}
