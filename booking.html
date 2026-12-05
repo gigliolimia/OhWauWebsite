@@ -180,10 +180,22 @@ label.f{font-size:16px}
 .docbox h5{font:700 18px Nunito;color:var(--brown);margin:16px 0 4px}
 .docbox ul{padding-left:20px;margin:0}.docbox li{margin:6px 0}
 </style>
+<style>
+.optlead{font-weight:800;color:var(--brown);margin:4px 0 8px;font-size:19px}
+.opts{display:grid;gap:10px;margin:0 0 14px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:3px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;min-height:64px;margin:0 0 12px}
+.opts .opt{margin:0}
+.opt .dot{flex:0 0 26px;height:26px;border-radius:50%;border:3px solid var(--pink);background:#fff}
+.opt.on{border-color:var(--pink);background:var(--pink-xs)}
+.opt.on .dot{background:radial-gradient(var(--pink) 45%,#fff 50%)}
+.opt .ot{flex:1;display:flex;flex-direction:column}.opt .ot b{font-size:18px}.opt .ot small{font-size:16px;color:var(--mut)}
+.opt .op{font:700 22px Fredoka,sans-serif;color:var(--pink-d)}
+.opt:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+</style>
 <script src="js/agreement.js?v=1"></script>
 <!-- Netlify Forms: this hidden copy lets Netlify find the form at deploy time -->
 <form name="booking-agreement" data-netlify="true" netlify-honeypot="bot-field" hidden>
-<input name="bot-field"><input name="booking"><input name="invoice"><input name="client"><input name="pets"><input name="total">
+<input name="bot-field"><input name="booking"><input name="invoice"><input name="client"><input name="pets"><input name="total"><input name="chosen_option">
 <input name="phone"><input name="email"><input name="address"><input name="emergency_contact"><input name="vet">
 <textarea name="food"></textarea><textarea name="meds"></textarea><textarea name="behavior"></textarea>
 <input name="vet_limit"><input name="photo_optout"><input name="extra_care"><textarea name="client_notes"></textarea><input name="agreed_sections"><input name="signed_name"><input name="signed_at"><textarea name="signature"></textarea>
@@ -201,7 +213,7 @@ const ZELLE="ohwaupatitas@hotmail.com";
 let L="en",B=null;const PAID=new URLSearchParams(location.search).get("paid")==="1";
 const T={
  en:{title:"Your booking",lead:"All your pet care support, wrapped up in one cozy place 🐾",steps:["Quote","Sign","Pay","Enjoy!"],tap:"Tap",tapRead:"Tap to read",collapse:"Collapse all",expand:"Expand all",lang:"Español",
-  inv:"Your quote",pay:"Pay",sign:"Our policy (sign)",paw:"Your Paw Card",rev:"Leave us a review",
+  inv:"Your quote",choose:"Pick the option that works for you 👇",chosen:"Your choice",pay:"Pay",sign:"Our policy (sign)",paw:"Your Paw Card",rev:"Leave us a review",
   service:"Service",qty:"Qty",price:"Price",amt:"Amount",total:"Total due",stay:"Stay",due:"Due",invn:"Quote #",
   payLead:"Pick the way that's easiest for you. Once your payment is confirmed, we'll text you all the boarding details!",
   card:"Credit or debit card",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pay by card",cardSoon:"Card link coming soon: text us",
@@ -216,7 +228,7 @@ const T={
   revLead:"Loved your experience? A quick Google review helps our small, women-owned business so much.",revBtn:"Write a Google review",
   q:"Questions? Text or call",lockedIn:"Signed",bring:"What to bring",bringLocked:"🔒 Your packing list unlocks as soon as your payment is confirmed!",bringLead:"Pack these for {pets} and tick them off as you go! Please label everything with their name. 💕",bringItems:["🧸 Something that smells like home: a blanket, their bed, or a T-shirt you've worn","🍖 Their food for every day of the stay, plus 1 extra day, in daily bags labeled with their name","💊 Medicines in the original bottle, with written instructions (if they take any)","🦮 Collar or harness with ID tags, and a regular leash (no retractable leashes)","🥣 Their food and water bowls. Forgot them? We can provide bowls for $5 per stay.","🛏️ Their bed. Forgot it? We can provide one for $10 per stay.","📄 Vaccine records for rabies, DHPP and Bordetella, if you haven't sent them yet","🦴 Their favorite treats. Forgot them? We can provide treats for $3 per day.","🧸 A favorite chew toy","😌 Anything that helps them relax, like calming treats or a favorite toy"],bringDone:"All packed! See you soon! 🎉",paidOk:"Payment received! Thank you 💖 We'll text you the boarding details soon.",opening:"Opening secure checkout…"},
  es:{title:"Su reservación",lead:"Todo el cuidado de su peludito, en un solo lugar acogedor 🐾",steps:["Cotización","Firmar","Pagar","¡Listo!"],tap:"Toque",tapRead:"Toque para leer",collapse:"Cerrar todo",expand:"Abrir todo",lang:"English",
-  inv:"Su cotización",pay:"Pagar",sign:"Nuestra política (firmar)",paw:"Su tarjeta de patitas",rev:"Déjenos una reseña",
+  inv:"Su cotización",choose:"Elija la opción que le funcione 👇",chosen:"Su elección",pay:"Pagar",sign:"Nuestra política (firmar)",paw:"Su tarjeta de patitas",rev:"Déjenos una reseña",
   service:"Servicio",qty:"Cant.",price:"Precio",amt:"Monto",total:"Total a pagar",stay:"Estadía",due:"Vence",invn:"Cotización #",
   payLead:"Elija la forma más fácil para usted. Cuando confirmemos su pago, le enviaremos todos los detalles del hospedaje.",
   card:"Tarjeta de crédito o débito",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pagar con tarjeta",cardSoon:"Enlace de tarjeta pronto: escríbanos",
@@ -242,6 +254,8 @@ function steps(){
  $("#pill").textContent=signed?t("lockedIn"):(L==="es"?"Pendiente":"Pending");$("#pill").className="pill"+(signed?" ok":"");
 }
 
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-opt]");if(!b||!B||!B.options)return;try{localStorage.setItem("owp-opt-"+B.code,b.dataset.opt)}catch(x){}window.__pg="secQuote";applyOpt();render()});
+function applyOpt(){if(!B.options)return;let i=0;try{i=+localStorage.getItem("owp-opt-"+B.code)||0}catch(e){}if(!B.options[i])i=0;B.optIdx=i;const o=B.options[i];["items","total","stayEnd","note","paws","dueText"].forEach(k=>{if(o[k]!==undefined)B[k]=o[k]})}
 function render(){
  document.documentElement.lang=L;
  $("#title").textContent=t("title");$("#lead").textContent=t("lead");$("#lang").textContent=t("lang");
@@ -254,6 +268,7 @@ function render(){
  $("#app").innerHTML=`
 <details class="sec done" open id="secQuote"><summary><span class="num">1</span><h2>${esc(t("inv"))}</h2><span class="chev">›</span></summary><div class="body">
 <div class="meta"><div><b>${esc(t("invn"))}</b>${esc(B.invoiceNumber)}</div><div><b>${esc(t("stay"))}</b>${fmt(B.stayStart)} – ${fmt(B.stayEnd)}</div><div><b>${esc(t("due"))}</b>${esc(B.dueText)}</div></div>
+${B.options?(saved?`<div class="opt on" style="cursor:default"><span class="dot"></span><span class="ot"><b>${esc(t("chosen"))}: ${esc(B.options[B.optIdx].label[L]||B.options[B.optIdx].label.en)}</b></span><b class="op">${money(B.total)}</b></div>`:`<p class="optlead">${esc(t("choose"))}</p><div class="opts" role="radiogroup">${B.options.map((o,i)=>`<button type="button" class="opt${i===B.optIdx?" on":""}" role="radio" aria-checked="${i===B.optIdx}" data-opt="${i}"><span class="dot"></span><span class="ot"><b>${esc(o.label[L]||o.label.en)}</b><small>${esc((o.sub||{})[L]||(o.sub||{}).en||"")}</small></span><b class="op">${money(o.total)}</b></button>`).join("")}</div>`):""}
 <table><thead><tr><th>${esc(t("service"))}</th><th class="r">${esc(t("qty"))}</th><th class="r">${esc(t("price"))}</th><th class="r">${esc(t("amt"))}</th></tr></thead><tbody>${rows}
 <tr class="totrow"><td colspan="3">${esc(t("total"))}</td><td class="r">${money(B.total)}</td></tr></tbody></table>
 ${B.note?`<div class="note">${B.transport?"🚐":"📝"} ${esc(B.note)}</div>`:""}</div></details>
@@ -371,7 +386,7 @@ function sigPad(){
   if(!$("#agAll").checked){$("#err").textContent=t("needAll");return}
   $("#err").textContent="";const btn=$("#send");btn.disabled=true;btn.textContent=t("sending");
   const at=new Date().toISOString(),sig="Consent button tapped ("+L+") · "+navigator.userAgent;
-  const data={"form-name":"booking-agreement","bot-field":"",booking:B.code,invoice:B.invoiceNumber,client:B.client,pets:B.pets,total:money(B.total),
+  const data={"form-name":"booking-agreement","bot-field":"",booking:B.code,invoice:B.invoiceNumber,client:B.client,pets:B.pets,total:money(B.total),chosen_option:B.options?(B.options[B.optIdx].label.en+" – "+money(B.total)):"",
    phone:v("#fPhone"),email:$("#fEmail")?v("#fEmail"):"",address:$("#fAddr")?v("#fAddr"):"",emergency_contact:v("#fEmergName")+" – "+v("#fEmergPhone"),vet:v("#fVet"),food:v("#fFood"),meds:v("#fMeds"),behavior:v("#fBeh"),
    vet_limit:"$"+v("#fLim"),photo_optout:$("#fPhoto").checked?"YES, do not share photos or comments":"no",client_notes:v("#fNotes"),extra_care:$("#fExtra")&&$("#fExtra").checked?"YES, add Extra Care $10/night":"no",agreed_sections:"Checked box: read and agreed to full Service Agreement (version "+window.OWP_AGREEMENT_VERSION+", "+L+"). Sections: "+TERMS.en.map(x=>x[0]).join(" | "),signed_name:B.client,signed_at:at,signature:sig};
   try{
@@ -418,7 +433,7 @@ $("#lang").onclick=()=>{const ids=["fPhone","fEmail","fAddr","fEmergName","fEmer
 
 const code=(new URLSearchParams(location.search).get("b")||"").replace(/[^a-z0-9-]/gi,"");
 if(!code){$("#app").innerHTML='<p style="text-align:center">This booking link is missing a code. Please text us at (772) 775-5227.</p>'}
-else fetch("bookings/"+code+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{B=d;try{saved=JSON.parse(localStorage.getItem(KEY()))}catch(e){saved=null}render()})
+else fetch("bookings/"+code+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{B=d;applyOpt();try{saved=JSON.parse(localStorage.getItem(KEY()))}catch(e){saved=null}render()})
  .catch(()=>{$("#app").innerHTML='<p style="text-align:center">We couldn\'t find this booking. Please text us at (772) 775-5227.</p>'});
 }
 </script>

@@ -13,7 +13,7 @@
   "dueText": "Mon, Dec 7, 2026 (at drop-off)",
   "items": [
     {
-      "name": "Doggy daycare – Pepper (Mon Dec 7, Tue Dec 8, Wed Dec 9)",
+      "name": "Daycare – Pepper",
       "qty": "3 days",
       "unit": 15,
       "total": 45
@@ -40,5 +40,61 @@
     "behavior": "",
     "vetLimit": "",
     "email": ""
-  }
+  },
+  "options": [
+    {
+      "label": {
+        "en": "Option 1: Mon, Tue, Wed (3 days)",
+        "es": "Opción 1: lun, mar, mié (3 días)"
+      },
+      "sub": {
+        "en": "Dec 7, 8, 9",
+        "es": "7, 8 y 9 de dic"
+      },
+      "items": [
+        {
+          "name": "Daycare – Pepper",
+          "qty": "3 days",
+          "unit": 15,
+          "total": 45
+        }
+      ],
+      "total": 45,
+      "stayEnd": "2026-12-09",
+      "note": "You drop Pepper off at our place 8:15–9:15 AM and pick him up 4:30–6:00 PM each day, Mon Dec 7 – Wed Dec 9. Need Thursday too? Just tell us by Tuesday.",
+      "paws": [
+        {
+          "label": "Daycare for Pepper",
+          "date": "Dec 7–9, 2026"
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Option 2: Mon–Thu (4 days)",
+        "es": "Opción 2: lun a jue (4 días)"
+      },
+      "sub": {
+        "en": "Dec 7, 8, 9, 10",
+        "es": "7, 8, 9 y 10 de dic"
+      },
+      "items": [
+        {
+          "name": "Daycare – Pepper",
+          "qty": "4 days",
+          "unit": 15,
+          "total": 60
+        }
+      ],
+      "total": 60,
+      "stayEnd": "2026-12-10",
+      "note": "You drop Pepper off at our place 8:15–9:15 AM and pick him up 4:30–6:00 PM each day, Mon Dec 7 – Thu Dec 10.",
+      "paws": [
+        {
+          "label": "Daycare for Pepper",
+          "date": "Dec 7–10, 2026"
+        }
+      ]
+    }
+  ]
 }
