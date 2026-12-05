@@ -46,7 +46,7 @@ h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
 <p class="lead" id="lead">All your pet care support, wrapped up in one cozy place 🐾</p>
 <div class="steps" id="steps"></div>
 </header>
-<div class="tools"><button type="button" id="toggleAll">Collapse all</button></div>
+
 <div id="app"><p style="text-align:center">Loading your booking…</p></div>
 </main>
 
@@ -59,9 +59,6 @@ details.sec>summary::-webkit-details-marker{display:none}
 summary h2{font-size:20px;flex:1}
 summary .tag{font:800 12px Nunito;color:var(--ok)}
 summary .chev{display:inline-flex;align-items:center;gap:6px;color:var(--pink-d);font-weight:800;font-size:20px}
-.tap{font:800 12px Nunito;background:var(--pink);color:#fff;border-radius:999px;padding:4px 10px;animation:nudge 1.6s ease-in-out infinite}
-@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
-details[open]>summary .tap{display:none}
 details[open]>summary .chev{transform:rotate(90deg)}
 .body{padding:0 18px 18px}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -148,6 +145,9 @@ label.f span.req{color:var(--pink)}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
 .lockbox{background:var(--butter);border-radius:14px;padding:14px;text-align:center;font-weight:800;color:var(--brown)}
 .review{text-align:center}
+.pg>summary{cursor:default;pointer-events:none}.pg>summary .chev{display:none}
+.pnav{display:flex;gap:10px;margin:4px 0 16px}.pnav .btn{flex:1;min-height:54px;font-size:17px}.pnav [hidden]{display:none!important}
+.step.cur{border-color:var(--pink);color:var(--pink-d)}
 .stars{font-size:30px;letter-spacing:4px;color:#f5b301}
 .foot{text-align:center;font-size:14px;color:var(--mut);padding:10px 0 0}
 .foot a{color:var(--pink-d);font-weight:800}
@@ -216,7 +216,7 @@ function steps(){
 
 function render(){
  document.documentElement.lang=L;
- $("#title").textContent=t("title");$("#lead").textContent=t("lead");$("#lang").textContent=t("lang");$("#toggleAll").textContent=t("collapse");
+ $("#title").textContent=t("title");$("#lead").textContent=t("lead");$("#lang").textContent=t("lang");
  $("#who").textContent=B.client+" · "+B.pets;
  steps();
  const rows=B.items.map(i=>`<tr><td>${esc(i.name)}</td><td class="r">${esc(i.qty)}</td><td class="r">${money(i.unit)}</td><td class="r">${money(i.total)}</td></tr>`).join("");
@@ -224,13 +224,13 @@ function render(){
  const spots=[0,0,0,{t:"15%",s:L==="es"?"4ª visita":"4th visit"},0,{t:L==="es"?"GRATIS":"FREE",s:L==="es"?"6ª visita":"6th visit"}];
  const signedBlock=saved?`<div class="signed">${esc(t("signedOk"))}<br><span style="font-weight:500">${esc(t("signedOn"))} ${esc(new Date(saved.at).toLocaleString(L==="es"?"es-US":"en-US"))} · ${esc(saved.name)}</span>${saved.sig&&saved.sig.startsWith("data:image/png")?`<img src="${saved.sig}" alt="Signature">`:""}</div>`:"";
  $("#app").innerHTML=`
-<details class="sec done" open><summary><span class="num">1</span><h2>${esc(t("inv"))}</h2><span class="chev"><span class="tap">${esc(t("tap"))}</span>›</span></summary><div class="body">
+<details class="sec done" open id="secQuote"><summary><span class="num">1</span><h2>${esc(t("inv"))}</h2><span class="chev">›</span></summary><div class="body">
 <div class="meta"><div><b>${esc(t("invn"))}</b>${esc(B.invoiceNumber)}</div><div><b>${esc(t("stay"))}</b>${fmt(B.stayStart)} – ${fmt(B.stayEnd)}</div><div><b>${esc(t("due"))}</b>${esc(B.dueText)}</div></div>
 <table><thead><tr><th>${esc(t("service"))}</th><th class="r">${esc(t("qty"))}</th><th class="r">${esc(t("price"))}</th><th class="r">${esc(t("amt"))}</th></tr></thead><tbody>${rows}
 <tr class="totrow"><td colspan="3">${esc(t("total"))}</td><td class="r">${money(B.total)}</td></tr></tbody></table>
-${B.note?`<div class="note">🚐 ${esc(B.note)}</div>`:""}</div></details>
+${B.note?`<div class="note">${B.transport?"🚐":"📝"} ${esc(B.note)}</div>`:""}</div></details>
 
-<details class="sec${saved?" done":""}" open id="secSign"><summary><span class="num">2</span><h2>${esc(t("sign"))}</h2>${saved?`<span class="tag">✓ ${esc(t("lockedIn"))}</span>`:""}<span class="chev"><span class="tap">${esc(t("tap"))}</span>›</span></summary><div class="body">
+<details class="sec${saved?" done":""}" open id="secSign"><summary><span class="num">2</span><h2>${esc(t("sign"))}</h2>${saved?`<span class="tag">✓ ${esc(t("lockedIn"))}</span>`:""}<span class="chev">›</span></summary><div class="body">
 ${saved?signedBlock:`<p style="margin-top:0">${esc(t("signLead"))}</p>
 <div class="wbar" aria-hidden="true"><div class="wfill" id="wfill"></div></div>
 <div class="wdots" id="wdots">${t("wsteps").map((n,i)=>`<span data-i="${i}">${i+1}. ${esc(n)}</span>`).join("")}</div>
@@ -257,14 +257,14 @@ ${B.transport||/groom|walk|visit/i.test(B.service||"")?((B.prefill||{}).address?
 </section>
 <section class="wstep" data-w="3" hidden><h3>${esc(t("wsteps")[3])}</h3>
 <p style="margin:4px 0 8px">${esc(t("reviewLead"))}</p>
-<div class="terms">${TERMS[L].map((s,i)=>`<details class="term"><summary><span style="flex:1">${i+1}. ${esc(s[0])}</span><span class="chev"><span class="tap">${esc(t("tapRead"))}</span>›</span></summary><ul>${s[1].filter(x=>B.transport||!/^(Pet transportation|El transporte)/.test(x)).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`).join("")}</div>
+<div class="terms">${TERMS[L].map((s,i)=>`<details class="term"><summary><span style="flex:1">${i+1}. ${esc(s[0])}</span><span class="chev">›</span></summary><ul>${s[1].filter(x=>B.transport||!/^(Pet transportation|El transporte)/.test(x)).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`).join("")}</div>
 <p class="consent">${esc(t("consentNote"))}</p>
 </section>
 <div class="err" id="err" role="alert"></div>
 <div class="wnav"><button class="btn ghost" type="button" id="wBack">${esc(t("back"))}</button><button class="btn" type="button" id="wNext">${esc(t("next"))}</button><button class="btn" type="button" id="send" hidden>✅ ${esc(t("submit"))}</button></div>`}
 </div></details>
 
-<details class="sec" open id="secPay"><summary><span class="num">3</span><h2>${esc(t("pay"))} ${money(B.total)}</h2><span class="chev"><span class="tap">${esc(t("tap"))}</span>›</span></summary><div class="body">
+<details class="sec" open id="secPay"><summary><span class="num">3</span><h2>${esc(t("pay"))} ${money(B.total)}</h2><span class="chev">›</span></summary><div class="body">
 ${PAID||B.status==="paid"?`<div class="signed" style="margin-bottom:12px">${esc(t("paidOk"))}</div>`:""}<p style="margin-top:0">${esc(t("payLead"))}</p>
 <div class="pays">
 <div class="pay card"><div class="badge">💳</div><div class="t"><h3>${esc(t("card"))}</h3><p>${esc(t("cardSub"))}</p></div><button class="btn" type="button" id="payCard">${esc(t("cardBtn"))}</button></div>
@@ -273,19 +273,20 @@ ${PAID||B.status==="paid"?`<div class="signed" style="margin-bottom:12px">${esc(
 <div class="pay pp"><div class="badge">P</div><div class="t"><h3>PayPal</h3><p>Oh Wau, Patitas!</p></div><a class="btn" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2">${esc(t("ppBtn"))}</a></div>
 </div><p class="payhint">${esc(t("q"))} (772) 775-5227</p></div></details>
 
-<details class="sec${PAID||B.status==="paid"?"":" locked"}" open id="secBring"><summary><span class="num">🎒</span><h2>${esc(t("bring"))}</h2><span class="chev"><span class="tap">${esc(t("tap"))}</span>›</span></summary><div class="body">
+<details class="sec${PAID||B.status==="paid"?"":" locked"}" open id="secBring"><summary><span class="num">🎒</span><h2>${esc(t("bring"))}</h2><span class="chev">›</span></summary><div class="body">
 ${PAID||B.status==="paid"?`<p style="margin-top:0">${esc(t("bringLead").replace("{pets}",B.pets))}</p><ul class="bring">${t("bringItems").map((x,i)=>`<li><label><input type="checkbox" class="bi" data-i="${i}"> <span>${esc(x)}</span></label></li>`).join("")}</ul><div class="bringdone" id="bringDone" hidden>${esc(t("bringDone"))}</div>`:`<div class="lockbox">${esc(t("bringLocked"))}</div>`}
 </div></details>
 
-<details class="sec done" open><summary><span class="num">🐾</span><h2>${esc(t("paw"))}</h2><span class="chev"><span class="tap">${esc(t("tap"))}</span>›</span></summary><div class="body">
+<details class="sec done" open id="secPaw"><summary><span class="num">🐾</span><h2>${esc(t("paw"))}</h2><span class="chev">›</span></summary><div class="body">
 <div class="paw" id="pawBox"><h3>${B.pawsEarned} ${esc(t("paws"))}</h3><p>${esc(t("pawLead"))}</p>
 <div class="dots" id="dots">${spots.map((d,i)=>`<div class="dot${d?" prize":""}">${d?`<span>${esc(d.t)}<small>${esc(d.s)}</small></span>`:paw}</div>`).join("")}</div>
 <canvas id="fx"></canvas></div>
 <ul class="visits">${B.paws.map((p,i)=>`<li><span>${L==="es"?"Patita":"Paw"} ${i+1} · ${esc(p.label)}</span><b>${esc(p.date)}</b></li>`).join("")}</ul>
 <button class="btn ghost block" type="button" id="magic">${esc(t("magic"))}</button></div></details>
 
-<details class="sec done" open><summary><span class="num">⭐</span><h2>${esc(t("rev"))}</h2><span class="chev"><span class="tap">${esc(t("tap"))}</span>›</span></summary><div class="body review">
+<details class="sec done" open id="secRev"><summary><span class="num">⭐</span><h2>${esc(t("rev"))}</h2><span class="chev">›</span></summary><div class="body review">
 <div class="stars">★★★★★</div><p>${esc(t("revLead"))}</p><a class="btn block" href="${REVIEW}">${esc(t("revBtn"))}</a></div></details>
+<div class="pnav"><button class="btn ghost" type="button" id="pBack">${esc(t("back"))}</button><button class="btn" type="button" id="pNext">${esc(t("next"))} →</button></div>
 <p class="foot">${esc(t("q"))} <a href="sms:+17727755227">(772) 775-5227</a> · <a href="https://wa.me/17727755227">WhatsApp</a><br>© 2026 OH WAU PATITAS LLC · Hablamos español 💖</p>`;
  wire();
 }
@@ -304,8 +305,26 @@ function wire(){
  const BK="owp-bring-"+B.code;let bs={};try{bs=JSON.parse(localStorage.getItem(BK))||{}}catch(e){}
  const bis=[...document.querySelectorAll(".bi")],chk=()=>{const d=$("#bringDone");if(d)d.hidden=!(bis.length&&bis.every(b=>b.checked))};
  bis.forEach(b=>{b.checked=!!bs[b.dataset.i];b.onchange=()=>{bs[b.dataset.i]=b.checked;try{localStorage.setItem(BK,JSON.stringify(bs))}catch(e){}chk()}});chk();
- fx=pawFx();setTimeout(()=>fx.play(),600);
+ fx=pawFx();
  if(!saved)sigPad();
+ pages();
+}
+function pages(){
+ const ids=["secQuote","secSign","secPay","secBring","secPaw","secRev"],secs=ids.map(id=>document.getElementById(id)).filter(Boolean);
+ secs.forEach(d=>{d.classList.add("pg");d.open=true;d.querySelector("summary").addEventListener("click",e=>e.preventDefault())});
+ const stepOf=id=>({secQuote:0,secSign:1,secPay:2}[id]??3);
+ const signed=()=>!!saved||B.status==="signed";
+ let start=window.__pg||(PAID||B.status==="paid"?"secBring":signed()?"secPay":"secQuote");
+ let i=Math.max(0,secs.findIndex(d=>d.id===start));
+ const go=n=>{i=n;window.__pg=secs[i].id;secs.forEach((d,j)=>d.hidden=j!==i);
+  $("#pBack").hidden=i===0;
+  $("#pNext").hidden=i===secs.length-1||(secs[i].id==="secSign"&&!signed());
+  [...document.querySelectorAll("#steps .step")].forEach((el,k)=>el.classList.toggle("cur",k===stepOf(secs[i].id)));
+  if(secs[i].id==="secPaw"&&fx)setTimeout(()=>fx.play(),300);
+  window.scrollTo({top:0,behavior:"smooth"})};
+ $("#pBack").onclick=()=>go(Math.max(0,i-1));
+ $("#pNext").onclick=()=>go(Math.min(secs.length-1,i+1));
+ go(i);
 }
 
 function sigPad(){
@@ -330,7 +349,7 @@ function sigPad(){
    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()});
    if(!r.ok)throw new Error(r.status);
    saved={name:data.signed_name,at,sig};try{localStorage.setItem(KEY(),JSON.stringify(saved))}catch(e){}
-   render();$("#secPay").scrollIntoView({behavior:"smooth",block:"start"});
+   window.__pg="secPay";render();
   }catch(e){$("#err").textContent=t("fail");btn.disabled=false;btn.textContent=t("submit")}
  };
 }
@@ -367,7 +386,6 @@ $("#lang").onclick=()=>{const ids=["fPhone","fEmail","fAddr","fEmergName","fEmer
  const cur=[...document.querySelectorAll(".wstep")].findIndex(el=>!el.hidden);window.__wStep=cur>0?cur:0;
  const ex=$("#fExtra"),k2={photo:ph&&ph.checked,ag:ag&&ag.checked,ex:ex&&ex.checked};L=L==="en"?"es":"en";render();
  ids.forEach(i=>{const el=document.getElementById(i);if(el&&keep[i]!=null)el.value=keep[i]});if($("#fPhoto"))$("#fPhoto").checked=!!k2.photo;if($("#fExtra"))$("#fExtra").checked=!!k2.ex;if($("#agAll"))$("#agAll").checked=!!k2.ag};
-$("#toggleAll").onclick=()=>{const ds=[...document.querySelectorAll("details.sec")],open=ds.some(d=>d.open);ds.forEach(d=>d.open=!open);$("#toggleAll").textContent=open?t("expand"):t("collapse")};
 
 const code=(new URLSearchParams(location.search).get("b")||"").replace(/[^a-z0-9-]/gi,"");
 if(!code){$("#app").innerHTML='<p style="text-align:center">This booking link is missing a code. Please text us at (772) 775-5227.</p>'}
