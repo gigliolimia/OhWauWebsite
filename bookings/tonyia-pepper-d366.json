@@ -1,0 +1,51 @@
+{
+  "code": "tonyia-pepper-d366",
+  "status": "pending",
+  "client": "Tonyia M.",
+  "firstName": "Tonyia",
+  "pets": "Pepper",
+  "petType": "dog",
+  "service": "Boarding",
+  "invoiceNumber": "001-B2",
+  "sentOn": "2026-12-05",
+  "stayStart": "2026-12-07",
+  "stayEnd": "2026-12-09",
+  "dueText": "Mon 12/7 at drop-off",
+  "items": [
+    {
+      "name": "Pepper 12/7–9",
+      "n": 2,
+      "qty": "2 nights",
+      "unit": 27,
+      "total": 54
+    }
+  ],
+  "discount": 0,
+  "total": 54,
+  "note": "Drop-off: Mon 12/7, 8:15–9:15 AM\nPickup: Wed 12/9, 4:30–5:30 PM\nExtra night if the flooring runs long: $27",
+  "pawsEarned": 2,
+  "paws": [
+    {
+      "label": "Boarding for Pepper",
+      "date": "Jul 7–15, 2026"
+    },
+    {
+      "label": "Boarding for Pepper",
+      "date": "Dec 7–9, 2026"
+    }
+  ],
+  "prefill": {
+    "phone": "(919) 935-7992",
+    "address": "",
+    "emergency": "",
+    "vet": "",
+    "food": "",
+    "meds": "",
+    "behavior": "",
+    "vetLimit": "",
+    "email": ""
+  },
+  "stayText": "Dec 7 – 9, 2026",
+  "signVer": 3,
+  "internalNumber": "OWP-2026-1204B"
+}
