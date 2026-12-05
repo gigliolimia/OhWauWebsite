@@ -13,13 +13,14 @@
   "dueText": "Mon, Dec 7, 2026 (at drop-off)",
   "items": [
     {
-      "name": "Pepper – boarding",
+      "name": "Pepper 12/7–9",
+      "n": 2,
       "qty": "2 nights",
       "unit": 45,
       "total": 90
     },
     {
-      "name": "First-client discount (10% off)",
+      "name": "10% off (1st client)",
       "qty": "",
       "unit": -9,
       "total": -9
@@ -55,8 +56,8 @@
         "es": "Entrega"
       },
       "when": {
-        "en": "Mon, Dec 7 · 8:15–9:15 AM",
-        "es": "lun 7 de dic · 8:15–9:15 AM"
+        "en": "Mon 12/7 · 8:15–9:15 AM",
+        "es": "lun 7/12 · 8:15–9:15 AM"
       },
       "detail": {
         "en": "You bring Pepper to us",
@@ -70,8 +71,8 @@
         "es": "Pago"
       },
       "when": {
-        "en": "Mon, Dec 7",
-        "es": "lun 7 de dic"
+        "en": "Mon 12/7 at drop-off",
+        "es": "lun 7/12 en la entrega"
       },
       "detail": {
         "en": "At drop-off",
@@ -85,8 +86,8 @@
         "es": "Recogida"
       },
       "when": {
-        "en": "Wed, Dec 9 · 4:30–6 PM",
-        "es": "mié 9 de dic · 4:30–6 PM"
+        "en": "Wed 12/9 · 4:30–6 PM",
+        "es": "mié 9/12 · 4:30–6 PM"
       },
       "detail": {
         "en": "You pick Pepper up from us",
@@ -96,16 +97,12 @@
     {
       "icon": "⏳",
       "label": {
-        "en": "Thursday, Dec 10?",
-        "es": "¿Jueves 10 de dic?"
+        "en": "Thu 12/10",
+        "es": "jue 10/12"
       },
       "when": {
-        "en": "On hold",
-        "es": "En espera"
-      },
-      "detail": {
-        "en": "Just let us know by Tuesday and we'll add it",
-        "es": "Avísenos el martes y lo agregamos"
+        "en": "On hold till Tue",
+        "es": "En espera hasta el mar"
       }
     }
   ]
