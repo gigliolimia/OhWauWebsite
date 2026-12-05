@@ -13,19 +13,19 @@
   "dueText": "Tue, Dec 15, 2026 at 12 PM (when we bring Joey & Sky home)",
   "items": [
     {
-      "name": "Boarding – Joey (Dec 13–15)",
-      "qty": "1 stay",
+      "name": "Joey – boarding",
+      "qty": "2 nights",
       "unit": 40,
       "total": 40
     },
     {
-      "name": "Boarding – Sky (Dec 13–15)",
-      "qty": "1 stay",
+      "name": "Sky – boarding",
+      "qty": "2 nights",
       "unit": 40,
       "total": 40
     },
     {
-      "name": "Transportation – we drop Joey & Sky off at home",
+      "name": "🚐 Ride home",
       "qty": "1",
       "unit": 30,
       "total": 30
@@ -33,7 +33,7 @@
   ],
   "discount": 0,
   "total": 110,
-  "note": "Drop-off: Sun, Dec 13 at 12 PM. Transportation included: on Tue, Dec 15 at 12 PM, we'll bring Joey & Sky back to your house in Palm City.",
+  "note": "",
   "cardLink": "https://buy.stripe.com/7sY8wOeA77eA7Ds17YfMA03",
   "pawsEarned": 2,
   "paws": [
@@ -57,5 +57,52 @@
     "vetLimit": "",
     "email": ""
   },
-  "transport": true
+  "transport": true,
+  "schedule": [
+    {
+      "icon": "🐾",
+      "label": {
+        "en": "Drop-off",
+        "es": "Entrega"
+      },
+      "when": {
+        "en": "Sun, Dec 13 · 12 PM",
+        "es": "dom 13 de dic · 12 PM"
+      },
+      "detail": {
+        "en": "You bring Joey & Sky to us",
+        "es": "Usted nos trae a Joey y Sky"
+      }
+    },
+    {
+      "icon": "🚐",
+      "label": {
+        "en": "Ride home",
+        "es": "Regreso a casa"
+      },
+      "when": {
+        "en": "Tue, Dec 15 · 12 PM",
+        "es": "mar 15 de dic · 12 PM"
+      },
+      "detail": {
+        "en": "We bring them to your house in Palm City",
+        "es": "Los llevamos a su casa en Palm City"
+      }
+    },
+    {
+      "icon": "💳",
+      "label": {
+        "en": "Payment due",
+        "es": "Pago"
+      },
+      "when": {
+        "en": "Tue, Dec 15",
+        "es": "mar 15 de dic"
+      },
+      "detail": {
+        "en": "When we bring them home",
+        "es": "Cuando los llevemos a casa"
+      }
+    }
+  ]
 }

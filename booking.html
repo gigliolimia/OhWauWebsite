@@ -135,6 +135,13 @@ label.f span.req{color:var(--pink)}
 .dot .pawi{width:60%;height:auto;opacity:.28}
 .dot.on .pawi{opacity:1}
 .noVet{margin-top:-4px}
+.sched{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.sched li{display:flex;gap:12px;align-items:flex-start;background:var(--pink-xs);border-radius:16px;padding:12px 14px}
+.sched .si{font-size:26px;line-height:1.2;width:34px;flex:none;text-align:center}
+.sched b{display:block;font-size:17px;color:var(--brown)}
+.sched .sw{display:block;font-size:19px;font-weight:800;color:var(--pink-d)}
+.sched small{display:block;font-size:16px;color:var(--mut)}
+.qno{font-size:15px;color:var(--mut);margin:10px 0 0}
 #fVet:disabled{background:#fff7ef;color:var(--mut)}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .visits{list-style:none;padding:0;margin:14px 0 0;text-align:left;font-size:14px}
@@ -286,11 +293,11 @@ function render(){
  const signedBlock=saved?`<div class="signed">${esc(t("signedOk"))}<br><span style="font-weight:500">${esc(t("signedOn"))} ${esc(new Date(saved.at).toLocaleString(L==="es"?"es-US":"en-US"))} · ${esc(saved.name)}</span>${saved.sig&&saved.sig.startsWith("data:image/png")?`<img src="${saved.sig}" alt="Signature">`:""}</div>`:"";
  $("#app").innerHTML=`
 <details class="sec done" open id="secQuote"><summary><span class="num">1</span><h2>${esc(t("inv"))}</h2><span class="chev">›</span></summary><div class="body">
-<div class="meta"><div><b>${esc(t("invn"))}</b>${esc(B.invoiceNumber)}</div><div><b>${esc(t("stay"))}</b>${fmt(B.stayStart)} – ${fmt(B.stayEnd)}</div><div><b>${esc(t("due"))}</b>${esc(B.dueText)}</div></div>
+${B.schedule?`<ul class="sched">${B.schedule.map(x=>`<li><span class="si">${esc(x.icon)}</span><div><b>${esc((x.label||{})[L]||x.label.en)}</b><span class="sw">${esc((x.when||{})[L]||x.when.en)}</span>${x.detail?`<small>${esc(x.detail[L]||x.detail.en)}</small>`:""}</div></li>`).join("")}</ul>`:`<div class="meta"><div><b>${esc(t("invn"))}</b>${esc(B.invoiceNumber)}</div><div><b>${esc(t("stay"))}</b>${fmt(B.stayStart)} – ${fmt(B.stayEnd)}</div><div><b>${esc(t("due"))}</b>${esc(B.dueText)}</div></div>`}
 ${B.options?(saved?`<div class="opt on" style="cursor:default"><span class="dot"></span><span class="ot"><b>${esc(t("chosen"))}: ${esc(B.options[B.optIdx].label[L]||B.options[B.optIdx].label.en)}</b></span><b class="op">${money(B.total)}</b></div>`:`<p class="optlead">${esc(t("choose"))}</p><div class="opts" role="radiogroup">${B.options.map((o,i)=>`<button type="button" class="opt${i===B.optIdx?" on":""}" role="radio" aria-checked="${i===B.optIdx}" data-opt="${i}"><span class="dot"></span><span class="ot"><b>${esc(o.label[L]||o.label.en)}</b><small>${esc((o.sub||{})[L]||(o.sub||{}).en||"")}</small></span><b class="op">${money(o.total)}</b></button>`).join("")}</div>`):""}
 <table><thead><tr><th>${esc(t("service"))}</th><th class="r">${esc(t("qty"))}</th><th class="r">${esc(t("price"))}</th><th class="r">${esc(t("amt"))}</th></tr></thead><tbody>${rows}
 <tr class="totrow"><td style="white-space:nowrap">${esc(t("total"))}</td><td></td><td></td><td class="r">${money(B.total)}</td></tr></tbody></table>
-${B.note?`<div class="note">${B.transport?"🚐":"📝"} ${esc(B.note)}</div>`:""}</div></details>
+${B.schedule?`<p class="qno">${esc(t("invn"))} ${esc(B.invoiceNumber)}</p>`:""}${B.note?`<div class="note">${B.transport?"🚐":"📝"} ${esc(B.note)}</div>`:""}</div></details>
 
 <details class="sec${saved?" done":""}" open id="secSign"><summary><span class="num">2</span><h2>${esc(t("sign"))}</h2>${saved?`<span class="tag">✓ ${esc(t("lockedIn"))}</span>`:""}<span class="chev">›</span></summary><div class="body">
 ${saved?signedBlock:`<p style="margin-top:0">${esc(t("signLead"))}</p>
