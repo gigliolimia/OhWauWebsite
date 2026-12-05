@@ -1,0 +1,109 @@
+{
+  "code": "yaretzi-gorilla-g5v8",
+  "status": "pending",
+  "client": "Yaretzi",
+  "firstName": "Yaretzi",
+  "pets": "Gorilla",
+  "petType": "dog",
+  "service": "Grooming",
+  "invoiceNumber": "023-G1",
+  "internalNumber": "OWP-2026-1205",
+  "sentOn": "2026-12-05",
+  "serviceDate": "2026-12-05",
+  "stayStart": "2026-12-05",
+  "stayEnd": "2026-12-05",
+  "dueText": "Sat 12/5, after the groom",
+  "depositPaid": 25,
+  "items": [
+    {
+      "name": "Gorilla – full groom",
+      "n": 1,
+      "qty": "1",
+      "unit": 95,
+      "total": 95
+    },
+    {
+      "name": "10% off (1st visit)",
+      "qty": "",
+      "unit": -9.5,
+      "total": -9.5
+    },
+    {
+      "name": "Deposit paid",
+      "qty": "",
+      "unit": -25,
+      "total": -25
+    }
+  ],
+  "discount": 9.5,
+  "total": 60.5,
+  "note": "",
+  "cardLink": "https://buy.stripe.com/7sYdR82Rp56s4rg9EufMA05",
+  "cardLinks": {
+    "15": "https://buy.stripe.com/eVq28qcrZ42o2j83g6fMA06",
+    "20": "https://buy.stripe.com/5kQfZg63B8iE9LA2c2fMA07",
+    "25": "https://buy.stripe.com/00wfZg4Zx8iE9LA3g6fMA08"
+  },
+  "pawsEarned": 1,
+  "paws": [
+    {
+      "label": "Full groom for Gorilla",
+      "date": "Dec 5, 2026"
+    }
+  ],
+  "prefill": {
+    "phone": "(772) 532-7419",
+    "address": "8676 103rd Ct, Vero Beach, FL",
+    "emergency": "",
+    "vet": "",
+    "food": "",
+    "meds": "",
+    "behavior": "",
+    "vetLimit": "",
+    "email": ""
+  },
+  "transport": false,
+  "schedule": [
+    {
+      "icon": "🛁",
+      "label": {
+        "en": "Groom",
+        "es": "Baño"
+      },
+      "when": {
+        "en": "Sat 12/5 · 11 AM",
+        "es": "sáb 5/12 · 11 AM"
+      },
+      "detail": {
+        "en": "We come to you in Vero Beach",
+        "es": "Vamos a su casa en Vero Beach"
+      }
+    },
+    {
+      "icon": "✅",
+      "label": {
+        "en": "Deposit",
+        "es": "Depósito"
+      },
+      "when": {
+        "en": "$25 paid",
+        "es": "$25 pagado"
+      },
+      "detail": {
+        "en": "Already taken off your total",
+        "es": "Ya se descontó de su total"
+      }
+    },
+    {
+      "icon": "💳",
+      "label": {
+        "en": "Payment due",
+        "es": "Pago"
+      },
+      "when": {
+        "en": "Sat 12/5, after the groom",
+        "es": "sáb 5/12, después del baño"
+      }
+    }
+  ]
+}
