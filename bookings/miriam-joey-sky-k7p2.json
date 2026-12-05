@@ -10,7 +10,7 @@
   "sentOn": "2026-12-04",
   "stayStart": "2026-12-13",
   "stayEnd": "2026-12-15",
-  "dueText": "Dec 15, 2026 (at drop-off)",
+  "dueText": "Tue, Dec 15, 2026 at 12 PM (at drop-off)",
   "items": [
     {
       "name": "Boarding – Joey (Dec 13–15)",
@@ -33,7 +33,7 @@
   ],
   "discount": 0,
   "total": 110,
-  "note": "Transportation included: on Dec 15, we'll bring Joey & Sky back to your house.",
+  "note": "Drop-off: Sun, Dec 13 at 12 PM. Transportation included: on Tue, Dec 15 at 12 PM, we'll bring Joey & Sky back to your house in Palm City.",
   "cardLink": "",
   "pawsEarned": 2,
   "paws": [
