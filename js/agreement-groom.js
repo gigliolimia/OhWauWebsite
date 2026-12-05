@@ -7,7 +7,6 @@ window.OWP_TERMS_GROOM={
    "Health and safety",
    [
     "Your pet is healthy and has had nothing contagious (kennel cough, parasites, skin infections) in the last 30 days. Please tell us about any health problems, injuries or sore spots before we start.",
-    "Your pet is on flea and tick prevention. If we find fleas or ticks, we treat them at your cost ($15). If there are too many to groom safely, the groom stops and 20% of the groom price is charged.",
     "Senior pets and pets with health conditions carry more risk, and you accept that risk when you book. Seniors may need shorter or split grooming visits.",
     "Our team are not veterinarians and can't diagnose illness. If we notice something like a lump, a skin problem or sore ears, we'll tell you so you can check with your vet.",
     "If your pet gets sick or hurt during the groom, we stop and tell you right away. In an emergency, if we can't reach you, you authorize us to take your pet to your vet or the nearest emergency vet. You pay all vet bills."
@@ -70,7 +69,6 @@ window.OWP_TERMS_GROOM={
    "Salud y seguridad",
    [
     "Su mascota está sana y no ha tenido nada contagioso (tos de las perreras, parásitos, infecciones de piel) en los últimos 30 días. Por favor avísenos de cualquier problema de salud, lesión o zona adolorida antes de empezar.",
-    "Su mascota tiene prevención contra pulgas y garrapatas. Si encontramos pulgas o garrapatas, las tratamos a su costo ($15). Si hay demasiadas para bañarla con seguridad, paramos el servicio y se cobra el 20% del precio.",
     "Las mascotas mayores o con problemas de salud tienen más riesgo, y usted acepta ese riesgo al reservar. Las mayores pueden necesitar visitas más cortas o divididas.",
     "Nuestro equipo no son veterinarios y no pueden diagnosticar enfermedades. Si notamos algo como un bulto, un problema de piel u oídos irritados, le avisamos para que lo revise con su veterinario.",
     "Si su mascota se enferma o se lastima durante el servicio, paramos y le avisamos de inmediato. En una emergencia, si no le encontramos, nos autoriza a llevar a su mascota a su veterinario o a la emergencia veterinaria más cercana. Usted paga los gastos del veterinario."
