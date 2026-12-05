@@ -10,7 +10,7 @@
   "sentOn": "2026-12-04",
   "stayStart": "2026-12-07",
   "stayEnd": "2026-12-09",
-  "dueText": "Mon, Dec 7, 2026 (at drop-off)",
+  "dueText": "Mon, Dec 7 (at drop-off)",
   "items": [
     {
       "name": "Pepper 12/7–9",
@@ -28,7 +28,7 @@
   ],
   "discount": 9,
   "total": 81,
-  "note": "",
+  "note": "Drop-off: Mon 12/7, 8:15–9:15 AM\nPickup: Wed 12/9, 4:30–6 PM\nPayment: at drop-off\nThu 12/10: on hold till Tue",
   "cardLink": "https://buy.stripe.com/4gMaEW0Jh2YkcXMdUKfMA04",
   "pawsEarned": 2,
   "paws": [
@@ -51,63 +51,5 @@
     "behavior": "",
     "vetLimit": "",
     "email": ""
-  },
-  "schedule": [
-    {
-      "icon": "🐾",
-      "label": {
-        "en": "Drop-off",
-        "es": "Entrega"
-      },
-      "when": {
-        "en": "Mon 12/7 · 8:15–9:15 AM",
-        "es": "lun 7/12 · 8:15–9:15 AM"
-      },
-      "detail": {
-        "en": "You bring Pepper to us",
-        "es": "Usted nos trae a Pepper"
-      }
-    },
-    {
-      "icon": "💳",
-      "label": {
-        "en": "Payment due",
-        "es": "Pago"
-      },
-      "when": {
-        "en": "Mon 12/7 at drop-off",
-        "es": "lun 7/12 en la entrega"
-      },
-      "detail": {
-        "en": "At drop-off",
-        "es": "En la entrega"
-      }
-    },
-    {
-      "icon": "🏠",
-      "label": {
-        "en": "Pickup",
-        "es": "Recogida"
-      },
-      "when": {
-        "en": "Wed 12/9 · 4:30–6 PM",
-        "es": "mié 9/12 · 4:30–6 PM"
-      },
-      "detail": {
-        "en": "You pick Pepper up from us",
-        "es": "Usted recoge a Pepper"
-      }
-    },
-    {
-      "icon": "⏳",
-      "label": {
-        "en": "Thu 12/10",
-        "es": "jue 10/12"
-      },
-      "when": {
-        "en": "On hold till Tue",
-        "es": "En espera hasta el mar"
-      }
-    }
-  ]
+  }
 }

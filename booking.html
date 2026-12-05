@@ -300,7 +300,7 @@ ${B.schedule?`<ul class="sched">${B.schedule.map(x=>`<li><span class="si">${esc(
 ${B.options?(saved?`<div class="opt on" style="cursor:default"><span class="dot"></span><span class="ot"><b>${esc(t("chosen"))}: ${esc(B.options[B.optIdx].label[L]||B.options[B.optIdx].label.en)}</b></span><b class="op">${money(B.total)}</b></div>`:`<p class="optlead">${esc(t("choose"))}</p><div class="opts" role="radiogroup">${B.options.map((o,i)=>`<button type="button" class="opt${i===B.optIdx?" on":""}" role="radio" aria-checked="${i===B.optIdx}" data-opt="${i}"><span class="dot"></span><span class="ot"><b>${esc(o.label[L]||o.label.en)}</b><small>${esc((o.sub||{})[L]||(o.sub||{}).en||"")}</small></span><b class="op">${money(o.total)}</b></button>`).join("")}</div>`):""}
 <table><thead><tr><th>${esc(t("service"))}</th><th class="r">${esc(t("qty"))}</th><th class="r">${esc(t("amt"))}</th></tr></thead><tbody>${rows}
 <tr class="totrow"><td style="white-space:nowrap">${esc(t("total"))}</td><td></td><td class="r">${money(B.total)}</td></tr></tbody></table>
-${B.schedule?`<p class="qno">${esc(t("invn"))} ${esc(B.invoiceNumber)}</p>`:""}${B.note?`<div class="note">${B.transport?"🚐":"📝"} ${esc(B.note)}</div>`:""}</div></details>
+${B.schedule?`<p class="qno">${esc(t("invn"))} ${esc(B.invoiceNumber)}</p>`:""}${B.note?`<div class="note">${B.transport?"🚐":"📝"} ${esc(B.note).replace(/\n/g,"<br>")}</div>`:""}</div></details>
 
 <details class="sec${saved?" done":""}" open id="secSign"><summary><span class="num">2</span><h2>${esc(t("sign"))}</h2>${saved?`<span class="tag">✓ ${esc(t("lockedIn"))}</span>`:""}<span class="chev">›</span></summary><div class="body">
 ${saved?signedBlock:`<p style="margin-top:0">${esc(t("signLead"))}</p>
