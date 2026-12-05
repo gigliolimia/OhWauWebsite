@@ -132,6 +132,8 @@ label.f span.req{color:var(--pink)}
 .dot.prize{border-style:solid;border-color:var(--brown);background:#fff7ef}
 .dot.on{border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#ffb3d6,#ff4fa3 70%);color:#fff;box-shadow:0 0 0 4px #ff9ccc,0 0 30px 8px rgba(255,79,163,.7);transform:scale(1.06)}
 .dot.on svg{fill:#fff;opacity:1}
+.dot .pawi{width:60%;height:auto;opacity:.28}
+.dot.on .pawi{opacity:1}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .visits{list-style:none;padding:0;margin:14px 0 0;text-align:left;font-size:14px}
 .visits li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #ff9ccc}.visits b{color:var(--pink-d);white-space:nowrap}
@@ -239,7 +241,7 @@ const T={
   signName:"Type your full name",sigHere:"Sign here with your finger or mouse",clear:"Clear",submit:"I agree & sign",sending:"Sending…",
   needAll:"Please check the box to agree before signing.",fail:"That didn't go through. Please try again, or text us at (772) 775-5227.",
   signedOk:"Signed! Thank you, we got it. 🐾",signedOn:"Signed on",
-  pawLead:"Every visit earns a paw. Your 4th visit is 15% off, and your 6th is FREE!",magic:"✨ Sprinkle the magic again",paws:"paws stamped!",
+  pawLead:"Every visit earns a paw. Your 4th visit is 15% off, and your 6th is FREE!",magic:"✨ Sprinkle the magic again",paws:"paws stamped!",paw1:"paw stamped!",
   revLead:"Loved your experience? A quick Google review helps our small, women-owned business so much.",revBtn:"Write a Google review",
   q:"Questions? Text or call",lockedIn:"Signed",bring:"What to bring",bringLocked:"🔒 Your packing list unlocks as soon as your payment is confirmed!",bringLead:"Pack these for {pets} and tick them off as you go! Please label everything with their name. 💕",bringItems:["🧸 Something that smells like home: a blanket, their bed, or a T-shirt you've worn","🍖 Their food for every day of the stay, plus 1 extra day, in daily bags labeled with their name","💊 Medicines in the original bottle, with written instructions (if they take any)","🦮 Collar or harness with ID tags, and a regular leash (no retractable leashes)","🥣 Their food and water bowls. Forgot them? We can provide bowls for $5 per stay.","🛏️ Their bed. Forgot it? We can provide one for $10 per stay.","📄 Vaccine records for rabies, DHPP and Bordetella, if you haven't sent them yet","🦴 Their favorite treats. Forgot them? We can provide treats for $3 per day.","🧸 A favorite chew toy","😌 Anything that helps them relax, like calming treats or a favorite toy"],bringDone:"All packed! See you soon! 🎉",paidOk:"Payment received! Thank you 💖 We'll text you the boarding details soon.",opening:"Opening secure checkout…"},
  es:{title:"Su reservación",lead:"Todo el cuidado de su peludito, en un solo lugar acogedor 🐾",steps:["Cotización","Firmar","Pagar","¡Listo!"],tap:"Toque",tapRead:"Toque para leer",collapse:"Cerrar todo",expand:"Abrir todo",lang:"English",
@@ -254,7 +256,7 @@ const T={
   signName:"Escriba su nombre completo",sigHere:"Firme aquí con su dedo o el mouse",clear:"Borrar",submit:"Acepto y firmo",sending:"Enviando…",
   needAll:"Marque la casilla para aceptar antes de firmar.",fail:"No se pudo enviar. Intente de nuevo o escríbanos al (772) 775-5227.",
   signedOk:"¡Firmado! Gracias, lo recibimos. 🐾",signedOn:"Firmado el",
-  pawLead:"Cada visita gana una patita. ¡Su 4ª visita tiene 15% de descuento y la 6ª es GRATIS!",magic:"✨ Ver la magia otra vez",paws:"¡patitas selladas!",
+  pawLead:"Cada visita gana una patita. ¡Su 4ª visita tiene 15% de descuento y la 6ª es GRATIS!",magic:"✨ Ver la magia otra vez",paws:"¡patitas selladas!",paw1:"¡patita sellada!",
   revLead:"¿Le encantó? Una reseña rápida en Google ayuda muchísimo a nuestro pequeño negocio de mujeres.",revBtn:"Escribir reseña en Google",
   q:"¿Preguntas? Escriba o llame al",lockedIn:"Firmado",bring:"Qué traer",bringLocked:"🔒 Su lista para empacar se abre en cuanto confirmemos su pago.",bringLead:"Empaque esto para {pets} y márquelo al ir terminando. Por favor ponga su nombre en todo. 💕",bringItems:["🧸 Algo que huela a casa: una cobija, su camita o una camiseta usada por usted","🍖 Su comida para cada día de la estadía, más 1 día extra, en bolsitas diarias con su nombre","💊 Medicinas en su frasco original, con instrucciones por escrito (si toma alguna)","🦮 Collar o arnés con placa de identificación y una correa normal (no retráctil)","🥣 Sus platos de comida y agua. ¿Se le olvidaron? Se los damos por $5 por estadía.","🛏️ Su camita. ¿Se le olvidó? Le damos una por $10 por estadía.","📄 Registros de vacunas de rabia, DHPP y Bordetella, si aún no nos los envió","🦴 Sus premios favoritos. ¿Se le olvidaron? Se los damos por $3 al día.","🧸 Su juguete favorito para morder","😌 Algo que le ayude a relajarse, como premios calmantes o su juguete favorito"],bringDone:"¡Todo listo! ¡Nos vemos pronto! 🎉",paidOk:"¡Pago recibido! Gracias 💖 Pronto le enviaremos los detalles del hospedaje.",opening:"Abriendo pago seguro…"}};
 const TERMS=window.OWP_TERMS;
@@ -277,7 +279,7 @@ function render(){
  $("#who").textContent=B.client+" · "+B.pets;
  steps();
  const rows=B.items.map(i=>`<tr><td>${esc(i.name)}</td><td class="r">${esc(i.qty)}</td><td class="r">${money(i.unit)}</td><td class="r">${money(i.total)}</td></tr>`).join("");
- const paw='<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="14" ry="12"/><circle cx="14" cy="26" r="7"/><circle cx="25" cy="15" r="7"/><circle cx="39" cy="15" r="7"/><circle cx="50" cy="26" r="7"/></svg>';
+ const paw='<img class="pawi" src="images/paw-logo.png?v=1" alt="" aria-hidden="true">';
  const spots=[0,0,0,{t:"15%",s:L==="es"?"4ª visita":"4th visit"},0,{t:L==="es"?"GRATIS":"FREE",s:L==="es"?"6ª visita":"6th visit"}];
  const signedBlock=saved?`<div class="signed">${esc(t("signedOk"))}<br><span style="font-weight:500">${esc(t("signedOn"))} ${esc(new Date(saved.at).toLocaleString(L==="es"?"es-US":"en-US"))} · ${esc(saved.name)}</span>${saved.sig&&saved.sig.startsWith("data:image/png")?`<img src="${saved.sig}" alt="Signature">`:""}</div>`:"";
  $("#app").innerHTML=`
@@ -340,7 +342,7 @@ ${PAID||B.status==="paid"?`<p style="margin-top:0">${esc(t("bringLead").replace(
 </div></details>
 
 <details class="sec done" open id="secPaw"><summary><span class="num">🐾</span><h2>${esc(t("paw"))}</h2><span class="chev">›</span></summary><div class="body">
-<div class="paw" id="pawBox"><h3>${B.pawsEarned} ${esc(t("paws"))}</h3><p>${esc(t("pawLead"))}</p>
+<div class="paw" id="pawBox"><h3>${B.pawsEarned} ${esc(t(B.pawsEarned===1?"paw1":"paws"))}</h3><p>${esc(t("pawLead"))}</p>
 <div class="dots" id="dots">${spots.map((d,i)=>`<div class="dot${d?" prize":""}">${d?`<span>${esc(d.t)}<small>${esc(d.s)}</small></span>`:paw}</div>`).join("")}</div>
 <canvas id="fx"></canvas></div>
 <ul class="visits">${B.paws.map((p,i)=>`<li><span>${L==="es"?"Patita":"Paw"} ${i+1} · ${esc(p.label)}</span><b>${esc(p.date)}</b></li>`).join("")}</ul>
