@@ -30,8 +30,12 @@
   "total": 81,
   "note": "",
   "cardLink": "https://buy.stripe.com/4gMaEW0Jh2YkcXMdUKfMA04",
-  "pawsEarned": 1,
+  "pawsEarned": 2,
   "paws": [
+    {
+      "label": "Boarding for Pepper",
+      "date": "Jul 7–15, 2026"
+    },
     {
       "label": "Boarding for Pepper",
       "date": "Dec 7–9, 2026"
