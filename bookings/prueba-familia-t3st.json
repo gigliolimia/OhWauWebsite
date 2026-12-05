@@ -1,0 +1,44 @@
+{
+  "code": "prueba-familia-t3st",
+  "status": "pending",
+  "client": "Test Client",
+  "firstName": "Test",
+  "pets": "Mia",
+  "petType": "dog",
+  "service": "Boarding",
+  "invoiceNumber": "TEST-0001",
+  "sentOn": "2026-12-04",
+  "stayStart": "2026-12-07",
+  "stayEnd": "2026-12-09",
+  "dueText": "Mon, Dec 7, 2026 (at drop-off)",
+  "items": [
+    {
+      "name": "Boarding – Mia (test)",
+      "qty": "2 nights",
+      "unit": 45,
+      "total": 90
+    }
+  ],
+  "discount": 9,
+  "total": 90,
+  "note": "This is a TEST booking. Nothing here is real. Please tap through every step and tell Laura what was confusing!",
+  "cardLink": "",
+  "pawsEarned": 1,
+  "paws": [
+    {
+      "label": "Test stay",
+      "date": "Dec 2026"
+    }
+  ],
+  "prefill": {
+    "phone": "",
+    "address": "",
+    "emergency": "",
+    "vet": "",
+    "food": "",
+    "meds": "",
+    "behavior": "",
+    "vetLimit": "",
+    "email": ""
+  }
+}
