@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Service Agreement · Oh Wau, Patitas!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#e8378f;--pink-d:#c2187a;--pink-xs:#fff0f7;--butter:#fff3b0;--brown:#6b574b;--ink:#3a2340;--mut:#6b5670;--line:#f3d3e4}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.65 Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--butter),#ffd6ec 55%,var(--butter));background-attachment:fixed}
+.wrap{max-width:760px;margin:0 auto;padding:20px 14px 48px}
+.card{background:#fff;border-radius:22px;padding:22px 20px;box-shadow:0 10px 30px rgba(194,24,122,.12)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.logo{width:96px;height:96px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:800 16px Nunito;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--pink-xs);color:var(--pink-d);cursor:pointer}
+button:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+h1{font:700 clamp(28px,6vw,36px)/1.15 Fredoka,sans-serif;color:var(--pink-d);margin:8px 0 4px}
+.sub{color:var(--mut);margin:0 0 18px}
+h2{font:700 22px Fredoka,sans-serif;color:var(--brown);margin:26px 0 6px}
+ul{padding-left:22px;margin:0}li{margin:8px 0}
+.foot{margin-top:26px;font-size:16px;color:var(--mut)}
+.foot a{color:var(--pink-d);font-weight:800}
+@media print{body{background:#fff}.btns{display:none}.card{box-shadow:none;padding:0}}
+</style></head><body>
+<main class="wrap"><div class="card">
+<div class="top"><img class="logo" src="images/logo.png?v=paw4" alt="Oh Wau, Patitas! logo"><div class="btns"><button type="button" id="lang">Español</button><button type="button" onclick="window.print()" id="print">Print / Save PDF</button></div></div>
+<h1 id="title">Service Agreement</h1>
+<p class="sub" id="sub"></p>
+<div id="doc"></div>
+<p class="foot" id="foot"></p>
+</div></main>
+<script src="js/agreement.js?v=3"></script>
+<script>
+{
+const T={en:{title:"Service Agreement",sub:"OH WAU PATITAS LLC · Women-owned pet care · Version ",lang:"Español",print:"Print / Save PDF",
+ intro:"This agreement is between Oh Wau, Patitas! (OH WAU PATITAS LLC) and the pet owner. It covers every service we offer: mobile grooming, drop-off grooming, boarding, daycare, dog walks, pet check-in visits and pet transportation (an add-on booked for a scheduled time). The owner agrees to it once, and it applies to every future booking.",
+ foot:"Questions? Text or call <a href=\"sms:+17727755227\">(772) 775-5227</a> · Hablamos español 💖"},
+ es:{title:"Acuerdo de servicio",sub:"OH WAU PATITAS LLC · Cuidado de mascotas de mujeres · Versión ",lang:"English",print:"Imprimir / Guardar PDF",
+ intro:"Este acuerdo es entre Oh Wau, Patitas! (OH WAU PATITAS LLC) y el dueño de la mascota. Cubre todos nuestros servicios: grooming móvil, grooming en nuestra casa, hospedaje, guardería, paseos, visitas y transporte de mascotas (un servicio adicional reservado a una hora fija). El dueño lo acepta una vez y aplica a todas sus reservas futuras.",
+ foot:"¿Preguntas? Escriba o llame al <a href=\"sms:+17727755227\">(772) 775-5227</a> · Hablamos español 💖"}};
+let L=new URLSearchParams(location.search).get("lang")==="es"?"es":"en";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){const t=T[L];document.documentElement.lang=L;
+ document.getElementById("title").textContent=t.title;document.title=t.title+" · Oh Wau, Patitas!";
+ document.getElementById("sub").textContent=t.sub+window.OWP_AGREEMENT_VERSION;
+ document.getElementById("lang").textContent=t.lang;document.getElementById("print").textContent=t.print;
+ document.getElementById("doc").innerHTML="<p>"+esc(t.intro)+"</p>"+window.OWP_TERMS[L].map((s,i)=>`<h2>${i+1}. ${esc(s[0])}</h2><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("");
+ document.getElementById("foot").innerHTML=t.foot;}
+document.getElementById("lang").onclick=()=>{L=L==="en"?"es":"en";render()};
+render();
+}
+</script>
+</body></html>

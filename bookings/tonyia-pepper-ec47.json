@@ -1,0 +1,50 @@
+{
+  "code": "tonyia-pepper-ec47",
+  "status": "pending",
+  "client": "Tonyia M.",
+  "firstName": "Tonyia",
+  "pets": "Pepper",
+  "petType": "dog",
+  "service": "Boarding",
+  "invoiceNumber": "OWP-2026-1204B",
+  "sentOn": "2026-12-04",
+  "stayStart": "2026-12-07",
+  "stayEnd": "2026-12-09",
+  "dueText": "Mon, Dec 7, 2026 (at drop-off)",
+  "items": [
+    {
+      "name": "Boarding – Pepper (Mon Dec 7 – Wed Dec 9)",
+      "qty": "2 nights",
+      "unit": 45,
+      "total": 90
+    },
+    {
+      "name": "Returning client discount (10% off)",
+      "qty": "",
+      "unit": -9,
+      "total": -9
+    }
+  ],
+  "discount": 9,
+  "total": 81,
+  "note": "You drop Pepper off Mon Dec 7, 8:15–9:15 AM, and pick him up Wed Dec 9, 4:30–6:00 PM. We'll hold off on Thursday Dec 10 until you confirm on Tuesday.",
+  "cardLink": "https://buy.stripe.com/4gMaEW0Jh2YkcXMdUKfMA04",
+  "pawsEarned": 1,
+  "paws": [
+    {
+      "label": "Boarding for Pepper",
+      "date": "Dec 7–9, 2026"
+    }
+  ],
+  "prefill": {
+    "phone": "(919) 935-7992",
+    "address": "",
+    "emergency": "",
+    "vet": "",
+    "food": "",
+    "meds": "",
+    "behavior": "",
+    "vetLimit": "",
+    "email": ""
+  }
+}
