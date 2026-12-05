@@ -44,7 +44,7 @@ window.OWP_TERMS_GROOM={
   [
    "Payment and cancellation",
    [
-    "Your deposit locks in your appointment and goes toward the total. The rest, plus any add-ons and tips, is paid right after the groom.",
+    "Your deposit locks in your appointment and goes toward the total. The rest, plus any add-ons and an optional tip, is paid right after the groom, all in one payment. If you pay by card, your tip is added to the same charge. Paying in cash takes 5% off the service.",
     "Cancel at least 5 hours before your appointment to keep your deposit as credit. Later cancellations and no-shows lose the deposit. After 3 late cancellations or no-shows, we may ask for full payment up front or stop booking.",
     "A returned or disputed payment after the groom carries a $30 fee. Prices may change, with notice first."
    ]
@@ -61,7 +61,7 @@ window.OWP_TERMS_GROOM={
     "We may share photos and videos of your pet on our website and social media, without your last name or address. Tick the box in step 1 to opt out.",
     "Kind words you send us about our service (by text, email, social media or a review site) may be shared as a testimonial on our website, social media and ads, with your first name and last initial only. Tick the box in step 1 to opt out.",
     "This agreement covers this and all future grooms until you sign a new one. If we update it, we'll send the new version before your next booking. If any part is found invalid, the rest still applies.",
-    "Tapping \"I agree & sign\" has the same effect as a handwritten signature."
+    "Tapping \"I agree\" has the same effect as a handwritten signature."
    ]
   ]
  ],
@@ -107,7 +107,7 @@ window.OWP_TERMS_GROOM={
   [
    "Pago y cancelación",
    [
-    "Su depósito asegura su cita y se descuenta del total. El resto, más extras y propinas, se paga justo después del servicio.",
+    "Su depósito asegura su cita y se descuenta del total. El resto, más extras y una propina opcional, se paga justo después del servicio, todo en un solo pago. Si paga con tarjeta, la propina se suma al mismo cargo. Si paga en efectivo, tiene 5% de descuento en el servicio.",
     "Cancele al menos 5 horas antes de su cita para guardar su depósito como crédito. Si cancela más tarde o no se presenta, pierde el depósito. Después de 3 cancelaciones tardías o ausencias, podemos pedir el pago completo por adelantado o dejar de reservar.",
     "Un pago devuelto o disputado después del servicio tiene un cargo de $30. Los precios pueden cambiar, con aviso previo."
    ]
@@ -124,7 +124,7 @@ window.OWP_TERMS_GROOM={
     "Podemos compartir fotos y videos de su mascota en nuestra página web y redes sociales, sin su apellido ni dirección. Marque la casilla en el paso 1 si no desea.",
     "Las palabras bonitas que nos envíe sobre nuestro servicio (por mensaje, correo, redes sociales o sitios de reseñas) pueden compartirse como testimonio en nuestra página, redes y anuncios, solo con su nombre e inicial del apellido. Marque la casilla en el paso 1 si no desea.",
     "Este acuerdo cubre este y todos los servicios futuros hasta que firme uno nuevo. Si lo actualizamos, le enviaremos la nueva versión antes de su próxima reserva. Si alguna parte no es válida, el resto sigue vigente.",
-    "Tocar \"Acepto y firmo\" tiene el mismo efecto que una firma a mano."
+    "Tocar \"Acepto\" tiene el mismo efecto que una firma a mano."
    ]
   ]
  ]
