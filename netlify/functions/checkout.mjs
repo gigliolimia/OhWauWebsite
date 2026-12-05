@@ -23,6 +23,9 @@ export default async (req) => {
   const cents = Math.round(Number(b.total) * 100);
   if (!Number.isFinite(cents) || cents < 50) return json({ error: "bad amount" }, 400);
 
+  // Optional tip (dollars) chosen on the page; capped so a typo can't overcharge.
+  const tipCents = Math.round(Math.min(Math.max(Number(url.searchParams.get("tip")) || 0, 0), Math.max(Number(b.total) * 2, 100)) * 100);
+
   const form = new URLSearchParams({
     mode: "payment",
     "line_items[0][quantity]": "1",
@@ -30,6 +33,13 @@ export default async (req) => {
     "line_items[0][price_data][unit_amount]": String(cents),
     "line_items[0][price_data][product_data][name]": `${b.service || "Pet care"} for ${b.pets} (${b.invoiceNumber})`,
     "line_items[0][price_data][product_data][description]": `Oh Wau, Patitas! invoice ${b.invoiceNumber} for ${b.client}`,
+    ...(tipCents >= 50 ? {
+      "line_items[1][quantity]": "1",
+      "line_items[1][price_data][currency]": "usd",
+      "line_items[1][price_data][unit_amount]": String(tipCents),
+      "line_items[1][price_data][product_data][name]": `Tip for ${b.pets}'s care team 💕`,
+      "metadata[tip]": (tipCents / 100).toFixed(2),
+    } : {}),
     success_url: `${site}/booking.html?b=${code}&paid=1`,
     cancel_url: `${site}/booking.html?b=${code}`,
     client_reference_id: code,

@@ -220,6 +220,14 @@ label.f{font-size:16px}
 </style>
 <style>
 .pms{display:grid;gap:10px;margin:0 0 12px}
+.tipbox{background:var(--pink-xs);border-radius:16px;padding:12px 14px;margin:0 0 16px}
+.tipbox h3{margin:0 0 10px;font-size:19px;color:var(--brown)}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tipb{font:800 18px Nunito,sans-serif;min-height:64px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;line-height:1.1}
+.tipb small{display:block;font-weight:600;font-size:14px;color:var(--mut)}
+.tipb.on{border-color:var(--pink);background:var(--pink);color:#fff}.tipb.on small{color:#fff}
+.tipc[hidden]{display:none}.tipc{display:block;margin-top:10px;font-weight:800;font-size:18px}.tipc input{width:120px;font-size:18px;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 10px;margin-left:6px}
+.tiptot{margin:12px 0 0;font-size:18px}.tiptot b{font-size:22px;color:var(--pink-d)}
 .pm{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px 14px;min-height:62px;cursor:pointer}
 .pm .dot{flex:0 0 24px;height:24px;border-radius:50%;border:3px solid var(--pink);background:#fff}
 .pm.on{border-color:var(--pink);background:var(--pink-xs)}.pm.on .dot{background:radial-gradient(var(--pink) 45%,#fff 50%)}
@@ -235,7 +243,7 @@ label.f{font-size:16px}
 <script src="js/agreement.js?v=3"></script>
 <script src="js/agreement-groom.js?v=1"></script>
 <!-- Netlify Forms: this hidden copy lets Netlify find the form at deploy time -->
-<form name="payment-choice" data-netlify="true" hidden><input name="booking"><input name="client"><input name="invoice"><input name="method"><input name="total"><input name="at"><input name="step"><input name="cash_total"></form>
+<form name="payment-choice" data-netlify="true" hidden><input name="booking"><input name="client"><input name="invoice"><input name="method"><input name="total"><input name="at"><input name="step"><input name="cash_total"><input name="tip"></form>
 <form name="booking-agreement" data-netlify="true" netlify-honeypot="bot-field" hidden>
 <input name="bot-field"><input name="booking"><input name="invoice"><input name="client"><input name="pets"><input name="total"><input name="chosen_option">
 <input name="phone"><input name="email"><input name="address"><input name="emergency_contact"><input name="vet">
@@ -252,7 +260,7 @@ const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const fmt=s=>pd(s).toLocaleDateString(L==="es"?"es-US":"en-US",{month:"short",day:"numeric",year:"numeric"});
 const REVIEW="https://g.page/r/CYl4eq5EfVMzEAE/review";
 const ZELLE="ohwaupatitas@hotmail.com";
-let L="en",B=null;const PAID=new URLSearchParams(location.search).get("paid")==="1";
+let L="en",B=null,TIP=0,TIPSEL="";const r2=n=>Math.round(n*100)/100;const DUE=()=>r2(B.total+TIP);const CASHDUE=()=>r2(Math.round(B.total*95)/100+TIP);const PAID=new URLSearchParams(location.search).get("paid")==="1";
 const T={
  en:{title:"Your booking",lead:"All your pet care support, wrapped up in one cozy place 🐾",steps:["Quote","Promise","Pay","Enjoy!"],tap:"Tap",tapRead:"Tap to read",collapse:"Collapse all",expand:"Expand all",lang:"Español",
   inv:"Your quote",choose:"Pick the option that works for you 👇",chosen:"Your choice",pay:"Pay",sign:"Paw Promise 🐾",paw:"Your Paw Card",rev:"Leave us a review",
@@ -268,7 +276,7 @@ const T={
   signedOk:"Signed! Thank you, we got it. 🐾",signedOn:"Signed on",
   pawLead:"Every visit earns a paw. Your 4th visit is 15% off, and your 6th is FREE!",magic:"✨ Sprinkle the magic again",paws:"paws stamped!",paw1:"paw stamped!",
   revLead:"Loved your experience? A quick Google review helps our small, women-owned business so much.",revBtn:"Write a Google review",
-  q:"Questions? Text or call",lockedIn:"Signed",bring:"What to bring",bringLocked:"🔒 Your packing list unlocks as soon as your payment is confirmed!",bringLead:"Pack these for {pets} and tick them off as you go! Please label everything with their name. 💕",bringItems:["🧸 Something that smells like home: a blanket, their bed, or a T-shirt you've worn","🍖 Their food for every day of the stay, plus 1 extra day, in daily bags labeled with their name","💊 Medicines in the original bottle, with written instructions (if they take any)","🦮 Collar or harness with ID tags, and a regular leash (no retractable leashes)","🥣 Their food and water bowls. Forgot them? We can provide bowls for $5 per stay.","🛏️ Their bed. Forgot it? We can provide one for $10 per stay.","📄 Vaccine records for rabies, DHPP and Bordetella, if you haven't sent them yet","🦴 Their favorite treats. Forgot them? We can provide treats for $3 per day.","🧸 A favorite chew toy","😌 Anything that helps them relax, like calming treats or a favorite toy"],bringDone:"All packed! See you soon! 🎉",paidOkG:"Payment received! Thank you 💖 {pets} says thanks for the spa day! 🛁",cashSubG:"Pay in cash to Laura or Sandra before we drive off 🚐",cashOkG:"Got it! 💖 Just hand it to us before we drive off.",paidOk:"Payment received! Thank you 💖 We'll text you the boarding details soon.",opening:"Opening secure checkout…"},
+  q:"Questions? Text or call",lockedIn:"Signed",bring:"What to bring",bringLocked:"🔒 Your packing list unlocks as soon as your payment is confirmed!",bringLead:"Pack these for {pets} and tick them off as you go! Please label everything with their name. 💕",bringItems:["🧸 Something that smells like home: a blanket, their bed, or a T-shirt you've worn","🍖 Their food for every day of the stay, plus 1 extra day, in daily bags labeled with their name","💊 Medicines in the original bottle, with written instructions (if they take any)","🦮 Collar or harness with ID tags, and a regular leash (no retractable leashes)","🥣 Their food and water bowls. Forgot them? We can provide bowls for $5 per stay.","🛏️ Their bed. Forgot it? We can provide one for $10 per stay.","📄 Vaccine records for rabies, DHPP and Bordetella, if you haven't sent them yet","🦴 Their favorite treats. Forgot them? We can provide treats for $3 per day.","🧸 A favorite chew toy","😌 Anything that helps them relax, like calming treats or a favorite toy"],bringDone:"All packed! See you soon! 🎉",tipQ:"Add a tip for {pets}'s glam squad? 💕",noTip:"No tip",otherTip:"Custom",yourTotal:"Your total:",paidOkG:"Payment received! Thank you 💖 {pets} says thanks for the spa day! 🛁",cashSubG:"Pay in cash to Laura or Sandra before we drive off 🚐",cashOkG:"Got it! 💖 Just hand it to us before we drive off.",paidOk:"Payment received! Thank you 💖 We'll text you the boarding details soon.",opening:"Opening secure checkout…"},
  es:{title:"Su reservación",lead:"Todo el cuidado de su peludito, en un solo lugar acogedor 🐾",steps:["Cotización","Promesa","Pagar","¡Listo!"],tap:"Toque",tapRead:"Toque para leer",collapse:"Cerrar todo",expand:"Abrir todo",lang:"English",
   inv:"Su cotización",choose:"Elija la opción que le funcione 👇",chosen:"Su elección",pay:"Pagar",sign:"Promesa de patitas 🐾",paw:"Su tarjeta de patitas",rev:"Déjenos una reseña",
   service:"Servicio",qty:"Cant.",price:"Precio",amt:"Monto",total:"Total a pagar",stay:"Estadía",due:"Vence",invn:"Cotización #",
@@ -283,7 +291,7 @@ const T={
   signedOk:"¡Firmado! Gracias, lo recibimos. 🐾",signedOn:"Firmado el",
   pawLead:"Cada visita gana una patita. ¡Su 4ª visita tiene 15% de descuento y la 6ª es GRATIS!",magic:"✨ Ver la magia otra vez",paws:"¡patitas selladas!",paw1:"¡patita sellada!",
   revLead:"¿Le encantó? Una reseña rápida en Google ayuda muchísimo a nuestro pequeño negocio de mujeres.",revBtn:"Escribir reseña en Google",
-  q:"¿Preguntas? Escriba o llame al",lockedIn:"Firmado",bring:"Qué traer",bringLocked:"🔒 Su lista para empacar se abre en cuanto confirmemos su pago.",bringLead:"Empaque esto para {pets} y márquelo al ir terminando. Por favor ponga su nombre en todo. 💕",bringItems:["🧸 Algo que huela a casa: una cobija, su camita o una camiseta usada por usted","🍖 Su comida para cada día de la estadía, más 1 día extra, en bolsitas diarias con su nombre","💊 Medicinas en su frasco original, con instrucciones por escrito (si toma alguna)","🦮 Collar o arnés con placa de identificación y una correa normal (no retráctil)","🥣 Sus platos de comida y agua. ¿Se le olvidaron? Se los damos por $5 por estadía.","🛏️ Su camita. ¿Se le olvidó? Le damos una por $10 por estadía.","📄 Registros de vacunas de rabia, DHPP y Bordetella, si aún no nos los envió","🦴 Sus premios favoritos. ¿Se le olvidaron? Se los damos por $3 al día.","🧸 Su juguete favorito para morder","😌 Algo que le ayude a relajarse, como premios calmantes o su juguete favorito"],bringDone:"¡Todo listo! ¡Nos vemos pronto! 🎉",paidOkG:"¡Pago recibido! Gracias 💖 ¡{pets} le agradece su día de spa! 🛁",cashSubG:"Pague en efectivo a Laura o Sandra antes de que nos vayamos 🚐",cashOkG:"¡Listo! 💖 Solo entréguenoslo antes de irnos.",paidOk:"¡Pago recibido! Gracias 💖 Pronto le enviaremos los detalles del hospedaje.",opening:"Abriendo pago seguro…"}};
+  q:"¿Preguntas? Escriba o llame al",lockedIn:"Firmado",bring:"Qué traer",bringLocked:"🔒 Su lista para empacar se abre en cuanto confirmemos su pago.",bringLead:"Empaque esto para {pets} y márquelo al ir terminando. Por favor ponga su nombre en todo. 💕",bringItems:["🧸 Algo que huela a casa: una cobija, su camita o una camiseta usada por usted","🍖 Su comida para cada día de la estadía, más 1 día extra, en bolsitas diarias con su nombre","💊 Medicinas en su frasco original, con instrucciones por escrito (si toma alguna)","🦮 Collar o arnés con placa de identificación y una correa normal (no retráctil)","🥣 Sus platos de comida y agua. ¿Se le olvidaron? Se los damos por $5 por estadía.","🛏️ Su camita. ¿Se le olvidó? Le damos una por $10 por estadía.","📄 Registros de vacunas de rabia, DHPP y Bordetella, si aún no nos los envió","🦴 Sus premios favoritos. ¿Se le olvidaron? Se los damos por $3 al día.","🧸 Su juguete favorito para morder","😌 Algo que le ayude a relajarse, como premios calmantes o su juguete favorito"],bringDone:"¡Todo listo! ¡Nos vemos pronto! 🎉",tipQ:"¿Una propina para el equipo de {pets}? 💕",noTip:"Sin propina",otherTip:"Otra",yourTotal:"Su total:",paidOkG:"¡Pago recibido! Gracias 💖 ¡{pets} le agradece su día de spa! 🛁",cashSubG:"Pague en efectivo a Laura o Sandra antes de que nos vayamos 🚐",cashOkG:"¡Listo! 💖 Solo entréguenoslo antes de irnos.",paidOk:"¡Pago recibido! Gracias 💖 Pronto le enviaremos los detalles del hospedaje.",opening:"Abriendo pago seguro…"}};
 let TERMS=window.OWP_TERMS;
 const t=k=>T[L][k];
 const KEY=()=>"owp-signed-"+(B&&B.code)+(B&&B.signVer?"-v"+B.signVer:"");
@@ -344,25 +352,26 @@ ${B.transport||/groom|walk|visit/i.test(B.service||"")?((B.prefill||{}).address?
 <section class="wstep" data-w="3" hidden><h3>${esc(t("wsteps")[3])}</h3>
 <p style="margin:4px 0 8px">${esc(t("docLead"))}</p>
 <div class="docbox" tabindex="0" aria-label="${esc(t("docTitle"))}"><h4>${esc(t("docTitle"))}</h4>${TERMS[L].map((s,i)=>`<h5>${i+1}. ${esc(s[0])}</h5><ul>${s[1].filter(x=>B.transport||!/^(Pet transportation|El transporte)/.test(x)).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("")}</div>
-<p style="margin:10px 0"><a href="policy.html${L==="es"?"?lang=es":""}" target="_blank" rel="noopener" style="color:var(--pink-d);font-weight:800">📄 ${esc(t("docOpen"))}</a></p>
+${G?"":`<p style="margin:10px 0"><a href="policy.html${L==="es"?"?lang=es":""}" target="_blank" rel="noopener" style="color:var(--pink-d);font-weight:800">📄 ${esc(t("docOpen"))}</a></p>`}
 <label class="agree big"><input type="checkbox" id="agAll"> <span>${esc(t("agreeAll"))}</span></label>
 </section>
 <div class="err" id="err" role="alert"></div>
 <div class="wnav"><button class="btn ghost" type="button" id="wBack">${esc(t("back"))}</button><button class="btn" type="button" id="wNext">${esc(t("next"))}</button><button class="btn" type="button" id="send" hidden>✅ ${esc(t("submit"))}</button></div>`}
 </div></details>
 
-<details class="sec" open id="secPay"><summary><span class="num">3</span><h2>${esc(t("pay"))} ${money(B.total)}</h2><span class="chev">›</span></summary><div class="body">
+<details class="sec" open id="secPay"><summary><span class="num">3</span><h2>${esc(t("pay"))} <span class="paytot">${money(DUE())}</span></h2><span class="chev">›</span></summary><div class="body">
 ${PAID||B.status==="paid"?`<div class="signed" style="margin-bottom:12px">${esc(G?t("paidOkG").replace("{pets}",B.pets):t("paidOk"))}</div>`:""}<p style="margin-top:0">${esc(t("payLead"))}</p>
+${G&&!(PAID||B.status==="paid")?(()=>{const base=r2(B.total+(B.depositPaid||0));const pc=[15,20,25].map(p=>[String(p),p+"%",r2(base*p/100)]);return `<div class="tipbox"><h3>${esc(t("tipQ").replace("{pets}",B.pets))}</h3><div class="tips">${pc.map(([k,l,a])=>`<button type="button" class="tipb${TIPSEL===k?" on":""}" data-tip="${k}" data-amt="${a}">${l}<small>${money(a)}</small></button>`).join("")}<button type="button" class="tipb${TIPSEL==="custom"?" on":""}" data-tip="custom">${esc(t("otherTip"))}</button><button type="button" class="tipb${TIPSEL==="0"?" on":""}" data-tip="0" data-amt="0" style="grid-column:span 2">${esc(t("noTip"))}</button></div><label class="tipc" id="tipC"${TIPSEL==="custom"?"":" hidden"}>$<input id="tipIn" type="number" min="0" step="1" inputmode="decimal" value="${TIPSEL==="custom"&&TIP?TIP:""}"></label><p class="tiptot">${esc(t("yourTotal"))} <b class="paytot">${money(DUE())}</b></p></div>`})():""}
 <p class="optlead">${esc(t("howPay"))}</p>
 <div class="pms" role="radiogroup">
 ${[["card","💳",t("card"),""],["zelle","Z","Zelle",""],["cashapp","$","Cash App",""],["paypal","P","PayPal",""],["cash","💵",t("cashName"),t("save5")]].map(([k,ic,n,tag])=>`<button type="button" class="pm pm-${k}" role="radio" aria-checked="false" data-pm="${k}"><span class="dot"></span><span class="ic">${ic}</span><b>${esc(n)}</b>${tag?`<span class="tag5">${esc(tag)}</span>`:""}</button>`).join("")}
 </div>
 <div class="pmbox" id="pmBox" hidden>
-<div data-box="card" hidden><p>${esc(t("cardSub"))}</p><button class="btn" type="button" id="payCard">${esc(t("cardBtn"))} ${money(B.total)}</button></div>
+<div data-box="card" hidden><p>${esc(t("cardSub"))}</p><button class="btn" type="button" id="payCard">${esc(t("cardBtn"))} <span class="paytot">${money(DUE())}</span></button></div>
 <div data-box="zelle" hidden><p>${esc(t("zelleSub"))}<br><b>OH WAU PATITAS LLC</b></p><button class="btn" type="button" id="cz">${esc(t("copy"))}</button></div>
 <div data-box="cashapp" hidden><p>$ilorita</p><a class="btn" href="https://cash.app/$ilorita" target="_blank" rel="noopener">${esc(t("cashBtn"))}</a></div>
 <div data-box="paypal" hidden><p>Oh Wau, Patitas!</p><a class="btn" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2" target="_blank" rel="noopener">${esc(t("ppBtn"))}</a></div>
-<div data-box="cash" hidden><p class="cashtot">${esc(t("cashTotal"))} <b>${money(Math.round(B.total*95)/100)}</b> <s>${money(B.total)}</s></p><p>${esc(t(G&&B.depositPaid?"cashSubG":"cashSub"))}</p><button class="btn" type="button" id="payCash">${esc(t("cashPick"))}</button><p class="cashok" id="cashOk" hidden>${esc(t(G&&B.depositPaid?"cashOkG":"cashOk"))}</p></div>
+<div data-box="cash" hidden><p class="cashtot">${esc(t("cashTotal"))} <b id="cashDue">${money(CASHDUE())}</b> <s class="paytot">${money(DUE())}</s></p><p>${esc(t(G&&B.depositPaid?"cashSubG":"cashSub"))}</p><button class="btn" type="button" id="payCash">${esc(t("cashPick"))}</button><p class="cashok" id="cashOk" hidden>${esc(t(G&&B.depositPaid?"cashOkG":"cashOk"))}</p></div>
 </div><p class="payhint">${esc(t("q"))} (772) 775-5227</p></div></details>
 
 <details class="sec${PAID||B.status==="paid"?"":" locked"}" open id="secBring"><summary><span class="num">🎒</span><h2>${esc(t("bring"))}</h2><span class="chev">›</span></summary><div class="body">
@@ -388,17 +397,21 @@ function wire(){
  if(!/board/i.test(B.service||"")){const sb=$("#secBring");if(sb)sb.remove()}/* packing list is for boarding only */
  const cz=$("#cz");if(cz)cz.onclick=async()=>{try{await navigator.clipboard.writeText(ZELLE);cz.textContent=t("copied")}catch(e){cz.textContent=ZELLE}};
  $("#magic").onclick=()=>fx&&fx.play();
- const logPay=(m,extra)=>{try{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:B.code,client:B.client,invoice:B.invoiceNumber,method:m,total:money(B.total),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
+ const logPay=(m,extra)=>{try{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:B.code,client:B.client,invoice:B.invoiceNumber,method:m,total:money(DUE()),tip:money(TIP),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
  document.querySelectorAll("[data-pm]").forEach(btn=>btn.onclick=()=>{const k=btn.dataset.pm;
   document.querySelectorAll("[data-pm]").forEach(x=>{const on=x===btn;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});
   $("#pmBox").hidden=false;document.querySelectorAll("[data-box]").forEach(x=>x.hidden=x.dataset.box!==k);
   $("#pmBox").scrollIntoView({behavior:"smooth",block:"nearest"});logPay(k,{step:"picked"})});
  const nv=$("#fNoVet"),fv=$("#fVet");if(nv&&fv)nv.onchange=()=>{if(nv.checked){fv.dataset.keep=fv.value;fv.value="No vet – use nearest emergency vet";fv.disabled=true;fv.classList.remove("bad")}else{fv.disabled=false;fv.value=fv.dataset.keep||""}};
- const pcash=$("#payCash");if(pcash)pcash.onclick=()=>{logPay("cash",{step:"confirmed",cash_total:money(Math.round(B.total*95)/100)});pcash.hidden=true;$("#cashOk").hidden=false};
+ const pcash=$("#payCash");if(pcash)pcash.onclick=()=>{logPay("cash",{step:"confirmed",cash_total:money(CASHDUE())});pcash.hidden=true;$("#cashOk").hidden=false};
+ const upd=()=>{document.querySelectorAll(".paytot").forEach(e=>e.textContent=money(DUE()));const cd=$("#cashDue");if(cd)cd.textContent=money(CASHDUE())};
+ document.querySelectorAll("[data-tip]").forEach(b=>b.onclick=()=>{TIPSEL=b.dataset.tip;document.querySelectorAll("[data-tip]").forEach(x=>x.classList.toggle("on",x===b));
+  const c=$("#tipC");if(TIPSEL==="custom"){c.hidden=false;const i=$("#tipIn");TIP=Math.max(0,r2(+i.value||0));i.focus()}else{c.hidden=true;TIP=+b.dataset.amt}upd()});
+ const ti=$("#tipIn");if(ti)ti.oninput=()=>{TIP=Math.min(500,Math.max(0,r2(+ti.value||0)));upd()};
  const pc=$("#payCard");if(pc)pc.onclick=async()=>{
-  if(/^https:\/\/buy\.stripe\.com\//.test(B.cardLink||"")){location.href=B.cardLink;return}
+  if(!TIP&&/^https:\/\/buy\.stripe\.com\//.test(B.cardLink||"")){location.href=B.cardLink;return}
   pc.disabled=true;pc.textContent=t("opening");
-  try{const r=await fetch("/.netlify/functions/checkout?b="+encodeURIComponent(B.code),{method:"POST"});const d=await r.json();if(r.ok&&/^https:\/\/checkout\.stripe\.com\//.test(d.url)){location.href=d.url;return}throw 0}
+  try{const r=await fetch("/.netlify/functions/checkout?b="+encodeURIComponent(B.code)+(TIP?"&tip="+TIP:""),{method:"POST"});const d=await r.json();if(r.ok&&/^https:\/\/checkout\.stripe\.com\//.test(d.url)){location.href=d.url;return}throw 0}
   catch(e){if(/^https:\/\//.test(B.cardLink||"")){location.href=B.cardLink;return}pc.disabled=false;pc.textContent=t("cardSoon");pc.onclick=()=>{location.href="sms:+17727755227"}}
  };
  const P=B.prefill||{},map={fPhone:"phone",fEmail:"email",fAddr:"address",fEmerg:"emergency",fVet:"vet",fFood:"food",fMeds:"meds",fBeh:"behavior",fLim:"vetLimit"};
