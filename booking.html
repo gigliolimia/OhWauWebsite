@@ -288,6 +288,8 @@ function wire(){
   try{const r=await fetch("/.netlify/functions/checkout?b="+encodeURIComponent(B.code),{method:"POST"});const d=await r.json();if(r.ok&&/^https:\/\/checkout\.stripe\.com\//.test(d.url)){location.href=d.url;return}throw 0}
   catch(e){if(/^https:\/\//.test(B.cardLink||"")){location.href=B.cardLink;return}pc.disabled=false;pc.textContent=t("cardSoon");pc.onclick=()=>{location.href="sms:+17727755227"}}
  };
+ const P=B.prefill||{},map={fPhone:"phone",fEmail:"email",fAddr:"address",fEmerg:"emergency",fVet:"vet",fFood:"food",fMeds:"meds",fBeh:"behavior",fLim:"vetLimit"};
+ Object.entries(map).forEach(([id,k])=>{const el=document.getElementById(id);if(el&&P[k]&&!el.value)el.value=P[k]});
  fx=pawFx();setTimeout(()=>fx.play(),600);
  if(!saved)sigPad();
 }

@@ -45,5 +45,16 @@
       "label": "Boarding for Joey & Sky",
       "date": "Dec 13–15, 2026"
     }
-  ]
+  ],
+  "prefill": {
+    "phone": "(561) 866-3944",
+    "address": "",
+    "emergency": "",
+    "vet": "",
+    "food": "",
+    "meds": "",
+    "behavior": "",
+    "vetLimit": "",
+    "email": ""
+  }
 }
