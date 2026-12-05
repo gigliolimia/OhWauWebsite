@@ -109,7 +109,7 @@ label.f span.req{color:var(--pink)}
 .wbar{height:8px;background:var(--pink-xs);border-radius:99px;overflow:hidden;margin:6px 0 8px}
 .wfill{height:100%;width:25%;background:var(--pink);border-radius:99px;transition:width .3s}
 .wdots{display:flex;flex-wrap:wrap;gap:6px 12px;font:700 12px Nunito;color:var(--mut);margin-bottom:6px}
-.wdots span.on{color:var(--pink-d)}.wdots span.ok{color:var(--ok)}
+.wdots span[hidden]{display:none}.wdots span.on{color:var(--pink-d)}.wdots span.ok{color:var(--ok)}
 .wstep h3{font-size:19px;color:var(--brown);margin:10px 0 2px}
 .term{border:2px solid var(--line);border-radius:12px;margin:6px 0;padding:0 12px}
 .term summary{cursor:pointer;font:700 15px Nunito;color:var(--brown);min-height:48px;display:flex;align-items:center;gap:8px;list-style:none}
@@ -310,7 +310,7 @@ function wire(){
 
 function sigPad(){
  let W=0;const steps=[...document.querySelectorAll(".wstep")],dots=[...document.querySelectorAll("#wdots span")];
- const show=(n,sc)=>{W=n;steps.forEach((el,i)=>el.hidden=i!==n);dots.forEach((d,i)=>d.className=i===n?"on":i<n?"ok":"");
+ const show=(n,sc)=>{W=n;steps.forEach((el,i)=>el.hidden=i!==n);dots.forEach((d,i)=>{d.className=i===n?"on":i<n?"ok":"";d.hidden=i>n});
   $("#wfill").style.width=((n+1)/steps.length*100)+"%";$("#wBack").style.visibility=n?"visible":"hidden";
   $("#wNext").hidden=n===steps.length-1;$("#send").hidden=n!==steps.length-1;$("#err").textContent="";
   if(sc)$("#secSign").scrollIntoView({behavior:"smooth",block:"start"})};
