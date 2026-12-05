@@ -354,10 +354,10 @@ ${B.transport||/groom|walk|visit/i.test(B.service||"")?((B.prefill||{}).address?
 <p style="margin:4px 0 8px">${esc(t("docLead"))}</p>
 <div class="docbox" tabindex="0" aria-label="${esc(t("docTitle"))}"><h4>${esc(t("docTitle"))}</h4>${TERMS[L].map((s,i)=>`<h5>${i+1}. ${esc(s[0])}</h5><ul>${s[1].filter(x=>B.transport||!/^(Pet transportation|El transporte)/.test(x)).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("")}</div>
 ${G?"":`<p style="margin:10px 0"><a href="policy.html${L==="es"?"?lang=es":""}" target="_blank" rel="noopener" style="color:var(--pink-d);font-weight:800">📄 ${esc(t("docOpen"))}</a></p>`}
-<label class="agree big"><input type="checkbox" id="agAll"> <span>${esc(G?t("agreeAll").split(t("submit")).join(t("submitG")):t("agreeAll"))}</span></label>
+<label class="agree big"><input type="checkbox" id="agAll"> <span>${esc(t("agreeAll").split(t("submit")).join(t("submitG")))}</span></label>
 </section>
 <div class="err" id="err" role="alert"></div>
-<div class="wnav"><button class="btn ghost" type="button" id="wBack">${esc(t("back"))}</button><button class="btn" type="button" id="wNext">${esc(t("next"))}</button><button class="btn" type="button" id="send" hidden>${G?esc(t("submitG")):"✅ "+esc(t("submit"))}</button></div>`}
+<div class="wnav"><button class="btn ghost" type="button" id="wBack">${esc(t("back"))}</button><button class="btn" type="button" id="wNext">${esc(t("next"))}</button><button class="btn" type="button" id="send" hidden>${esc(t("submitG"))}</button></div>`}
 </div></details>
 
 <details class="sec" open id="secPay"><summary><span class="num">3</span><h2>${esc(t("pay"))} <span class="paytot">${money(DUE())}</span></h2><span class="chev">›</span></summary><div class="body">
@@ -473,7 +473,7 @@ function sigPad(){
    if(!r.ok)throw new Error(r.status);
    saved={name:data.signed_name,at,sig};try{localStorage.setItem(KEY(),JSON.stringify(saved))}catch(e){}
    window.__pg="secPay";render();
-  }catch(e){$("#err").textContent=t("fail");btn.disabled=false;btn.textContent=/groom/i.test(B.service||"")?t("submitG"):t("submit")}
+  }catch(e){$("#err").textContent=t("fail");btn.disabled=false;btn.textContent=t("submitG")}
  };
 }
 
