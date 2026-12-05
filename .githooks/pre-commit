@@ -1,0 +1,7 @@
+#!/bin/sh
+# Block changes to bookings that were already sent to the client ("locked": true)
+for f in $(git diff --cached --name-only -- 'bookings/*.json'); do
+  if git show HEAD:"$f" 2>/dev/null | grep -q '"locked": true'; then
+    echo "STOP: $f was already sent to the client and is locked."; exit 1
+  fi
+done
