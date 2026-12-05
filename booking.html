@@ -179,7 +179,7 @@ const T={
   card:"Credit or debit card",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pay by card",cardSoon:"Card link coming soon: text us",
   zelleSub:"Send to "+ZELLE,copy:"Copy Zelle email",copied:"Copied! ✓",cashBtn:"Pay with Cash App",ppBtn:"Pay with PayPal",
   signLead:"4 quick steps, about 2 minutes. You read and agree to everything at the end.",agreeTick:"I have read and agree to this part",wsteps:["Your contact info","Your pet","Your choices","Read & agree"],next:"Next",back:"Back",needStep:"Please fill in the starred boxes.",reviewLead:"Tap each part to read it. When you're ready, tap the button below.",consentNote:"By tapping \"I agree & sign\", you agree to all 7 parts of our Service Agreement. This tap is your electronic signature.",agreeAll:"I have read and agree to all 7 parts of our Service Agreement",
-  info:"Your pet's info",phone:"Phone",email:"Email",addr:"Home address (for drop-off)",emerg:"Emergency contact (name and phone)",vet:"Your vet (name and phone)",food:"Food: brand, amount, times",meds:"Medicines: name, dose, times (or none)",beh:"Anything we should know? Fears, habits, ever bitten?",
+  info:"Your pet's info",phone:"Phone",email:"Email",addr:"Home address (for drop-off)",emerg:"Emergency contact (name and phone)",emName:"Name",emPhone:"Phone",vet:"Your vet (name and phone)",food:"Food: brand, amount, times",meds:"Medicines: name, dose, times (or none)",beh:"Anything we should know? Fears, habits, ever bitten?",
   vetlim:"If we can't reach you, OK to spend on vet care up to $",photo:"Please don't share photos of my pets or my comments online",notes:"📝 Notes for us (optional)",notesPh:"Anything else we should know? Routines, nicknames, favorite spots for belly rubs...",extra:"💖 Add Extra Care: +$10/night for more one-on-one time, extra potty breaks and cuddles (we'll add it to your invoice)",
   signName:"Type your full name",sigHere:"Sign here with your finger or mouse",clear:"Clear",submit:"I agree & sign",sending:"Sending…",
   needAll:"Please tick the box, type your name and sign.",fail:"That didn't go through. Please try again, or text us at (772) 775-5227.",
@@ -194,7 +194,7 @@ const T={
   card:"Tarjeta de crédito o débito",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pagar con tarjeta",cardSoon:"Enlace de tarjeta pronto: escríbanos",
   zelleSub:"Envíe a "+ZELLE,copy:"Copiar correo de Zelle",copied:"¡Copiado! ✓",cashBtn:"Pagar con Cash App",ppBtn:"Pagar con PayPal",
   signLead:"4 pasos rápidos, unos 2 minutos. Al final lee y acepta todo.",agreeTick:"Leí y acepto esta parte",wsteps:["Sus datos","Su mascota","Sus opciones","Leer y aceptar"],next:"Siguiente",back:"Atrás",needStep:"Complete las casillas con estrella.",reviewLead:"Toque cada parte para leerla. Cuando esté listo, toque el botón abajo.",consentNote:"Al tocar \"Acepto y firmo\", acepta las 7 partes de nuestro Acuerdo de servicio. Este toque es su firma electrónica.",agreeAll:"Leí y acepto las 7 partes de nuestro Acuerdo de servicio",
-  info:"Información de su mascota",phone:"Teléfono",email:"Correo",addr:"Dirección (para la entrega)",emerg:"Contacto de emergencia (nombre y teléfono)",vet:"Su veterinario (nombre y teléfono)",food:"Comida: marca, cantidad, horario",meds:"Medicinas: nombre, dosis, horario (o ninguna)",beh:"¿Algo que debamos saber? Miedos, hábitos, ¿ha mordido?",
+  info:"Información de su mascota",phone:"Teléfono",email:"Correo",addr:"Dirección (para la entrega)",emerg:"Contacto de emergencia (nombre y teléfono)",emName:"Nombre",emPhone:"Teléfono",vet:"Su veterinario (nombre y teléfono)",food:"Comida: marca, cantidad, horario",meds:"Medicinas: nombre, dosis, horario (o ninguna)",beh:"¿Algo que debamos saber? Miedos, hábitos, ¿ha mordido?",
   vetlim:"Si no le encontramos, puede gastar en veterinario hasta $",photo:"Por favor no compartan fotos de mis mascotas ni mis comentarios",notes:"📝 Notas para nosotros (opcional)",notesPh:"¿Algo más que debamos saber? Rutinas, apodos, dónde le gustan los cariños...",extra:"💖 Agregar Cuidado Extra: +$10/noche por más tiempo uno a uno, más salidas al baño y mimos (lo agregamos a su factura)",
   signName:"Escriba su nombre completo",sigHere:"Firme aquí con su dedo o el mouse",clear:"Borrar",submit:"Acepto y firmo",sending:"Enviando…",
   needAll:"Marque la casilla, escriba su nombre y firme.",fail:"No se pudo enviar. Intente de nuevo o escríbanos al (772) 775-5227.",
@@ -235,10 +235,12 @@ ${saved?signedBlock:`<p style="margin-top:0">${esc(t("signLead"))}</p>
 <div class="wbar" aria-hidden="true"><div class="wfill" id="wfill"></div></div>
 <div class="wdots" id="wdots">${t("wsteps").map((n,i)=>`<span data-i="${i}">${i+1}. ${esc(n)}</span>`).join("")}</div>
 <section class="wstep" data-w="0"><h3>${esc(t("wsteps")[0])}</h3><div class="fields">
-<label class="f">${esc(t("phone"))} <span class="req">*</span><input id="fPhone" type="tel" autocomplete="tel" data-req></label>
-${(B.prefill||{}).email?`<label class="f">${esc(t("email"))}<input id="fEmail" type="email" autocomplete="email"></label>`:""}
-${B.transport||/groom|walk|visit/i.test(B.service||"")?`<label class="f full">${esc(t("addr"))} <span class="req">*</span><input id="fAddr" autocomplete="street-address" data-req></label>`:""}
-<label class="f full">${esc(t("emerg"))} <span class="req">*</span><input id="fEmerg" data-req></label>
+${(B.prefill||{}).phone?`<input id="fPhone" type="hidden">`:`<label class="f">${esc(t("phone"))} <span class="req">*</span><input id="fPhone" type="tel" autocomplete="tel" data-req></label>`}
+${(B.prefill||{}).email?`<input id="fEmail" type="hidden">`:""}
+${B.transport||/groom|walk|visit/i.test(B.service||"")?((B.prefill||{}).address?`<input id="fAddr" type="hidden">`:`<label class="f full">${esc(t("addr"))} <span class="req">*</span><input id="fAddr" autocomplete="street-address" data-req></label>`):""}
+<p class="full" style="margin:6px 0 0;font-weight:800;color:var(--brown)">${esc(t("emerg"))} <span style="color:var(--pink)">*</span></p>
+<label class="f">${esc(t("emName"))} <span class="req">*</span><input id="fEmergName" autocomplete="off" data-req></label>
+<label class="f">${esc(t("emPhone"))} <span class="req">*</span><input id="fEmergPhone" type="tel" autocomplete="off" data-req></label>
 </div></section>
 <section class="wstep" data-w="1" hidden><h3>${esc(t("wsteps")[1])}</h3><div class="fields">
 <label class="f full">${esc(t("vet"))} <span class="req">*</span><input id="fVet" data-req></label>
@@ -322,7 +324,7 @@ function sigPad(){
   $("#err").textContent="";const btn=$("#send");btn.disabled=true;btn.textContent=t("sending");
   const at=new Date().toISOString(),sig="Consent button tapped ("+L+") · "+navigator.userAgent;
   const data={"form-name":"booking-agreement","bot-field":"",booking:B.code,invoice:B.invoiceNumber,client:B.client,pets:B.pets,total:money(B.total),
-   phone:v("#fPhone"),email:$("#fEmail")?v("#fEmail"):"",address:$("#fAddr")?v("#fAddr"):"",emergency_contact:v("#fEmerg"),vet:v("#fVet"),food:v("#fFood"),meds:v("#fMeds"),behavior:v("#fBeh"),
+   phone:v("#fPhone"),email:$("#fEmail")?v("#fEmail"):"",address:$("#fAddr")?v("#fAddr"):"",emergency_contact:v("#fEmergName")+" – "+v("#fEmergPhone"),vet:v("#fVet"),food:v("#fFood"),meds:v("#fMeds"),behavior:v("#fBeh"),
    vet_limit:"$"+v("#fLim"),photo_optout:$("#fPhoto").checked?"YES, do not share photos or comments":"no",client_notes:v("#fNotes"),extra_care:$("#fExtra")&&$("#fExtra").checked?"YES, add Extra Care $10/night":"no",agreed_sections:"ALL: "+TERMS.en.map(x=>x[0]).join(" | "),signed_name:B.client,signed_at:at,signature:sig};
   try{
    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()});
@@ -360,7 +362,7 @@ function pawFx(){
   fairy={path,hits,t0:performance.now()+250,dur:850*(path.length-1)};if(!raf)raf=requestAnimationFrame(loop)}};
 }
 
-$("#lang").onclick=()=>{const ids=["fPhone","fEmail","fAddr","fEmerg","fVet","fFood","fMeds","fBeh","fLim","fName","fNotes"],keep={};
+$("#lang").onclick=()=>{const ids=["fPhone","fEmail","fAddr","fEmergName","fEmergPhone","fVet","fFood","fMeds","fBeh","fLim","fName","fNotes"],keep={};
  ids.forEach(i=>{const el=document.getElementById(i);if(el)keep[i]=el.value});const ph=$("#fPhoto"),ag=$("#agAll");
  const cur=[...document.querySelectorAll(".wstep")].findIndex(el=>!el.hidden);window.__wStep=cur>0?cur:0;
  const ex=$("#fExtra"),k2={photo:ph&&ph.checked,ag:ag&&ag.checked,ex:ex&&ex.checked};L=L==="en"?"es":"en";render();
