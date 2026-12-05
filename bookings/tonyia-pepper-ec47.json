@@ -61,7 +61,7 @@
       ],
       "total": 45,
       "stayEnd": "2026-12-09",
-      "note": "You drop Pepper off at our place 8:15–9:15 AM and pick him up 4:30–6:00 PM each day, Mon Dec 7 – Wed Dec 9. Need Thursday Dec 10 too? Tell us by Tuesday and we'll add it ($15).",
+      "note": "You drop Pepper off at our place 8:15–9:15 AM and pick him up 4:30–6:00 PM each day, Mon Dec 7, Tue Dec 8 and Wed Dec 9.",
       "paws": [
         {
           "label": "Daycare for Pepper",
@@ -75,20 +75,20 @@
         "es": "Opción 2: Hospedaje (se queda a dormir)"
       },
       "sub": {
-        "en": "Mon Dec 7 → Wed Dec 9 · 2 nights · $27 a night",
-        "es": "lun 7 → mié 9 de dic · 2 noches · $27 por noche"
+        "en": "Mon Dec 7 → Wed Dec 9 · 2 nights · $45 a night",
+        "es": "lun 7 → mié 9 de dic · 2 noches · $45 por noche"
       },
       "items": [
         {
           "name": "Boarding – Pepper",
           "qty": "2 nights",
-          "unit": 27,
-          "total": 54
+          "unit": 45,
+          "total": 90
         }
       ],
-      "total": 54,
+      "total": 90,
       "stayEnd": "2026-12-09",
-      "note": "You drop Pepper off Mon Dec 7, 8:15–9:15 AM, and pick him up Wed Dec 9, 4:30–6:00 PM. Need Thursday Dec 10 too? Tell us by Tuesday and we'll add a night ($27).",
+      "note": "You drop Pepper off Mon Dec 7, 8:15–9:15 AM, and pick him up Wed Dec 9, 4:30–6:00 PM.",
       "paws": [
         {
           "label": "Boarding for Pepper",
