@@ -1,0 +1,108 @@
+{
+  "code": "yaretzi-gorilla-g5v8",
+  "status": "pending",
+  "client": "Yaretzi",
+  "firstName": "Yaretzi",
+  "pets": "Gorilla",
+  "petType": "dog",
+  "service": "Grooming",
+  "invoiceNumber": "023-G1",
+  "internalNumber": "OWP-2026-1205",
+  "sentOn": "2026-12-05",
+  "serviceDate": "2026-12-05",
+  "stayStart": "2026-12-05",
+  "stayEnd": "2026-12-05",
+  "dueText": "Today, Sat Dec 5, after the groom",
+  "depositPaid": 25,
+  "items": [
+    {
+      "name": "🛁 Full groom for Gorilla: bath, trim, ears, hygiene, nails",
+      "n": 1,
+      "qty": "1",
+      "unit": 95,
+      "total": 95
+    },
+    {
+      "name": "10% off (first visit) 🎉",
+      "qty": "",
+      "unit": -9.5,
+      "total": -9.5
+    },
+    {
+      "name": "Deposit paid Dec 4 ✓",
+      "qty": "",
+      "unit": -25,
+      "total": -25
+    }
+  ],
+  "discount": 9.5,
+  "total": 60.5,
+  "note": "Thank you for trusting us with Gorilla! 🦍💕 Your $25 deposit is already counted, so $60.50 is all that's left. Tips are never expected, but always appreciated by Gorilla's glam squad 🐾",
+  "cardLink": "",
+  "pawsEarned": 1,
+  "paws": [
+    {
+      "label": "Full groom for Gorilla",
+      "date": "Dec 5, 2026"
+    }
+  ],
+  "prefill": {
+    "phone": "(772) 532-7419",
+    "address": "8676 103rd Ct, Vero Beach, FL",
+    "emergency": "",
+    "vet": "",
+    "food": "",
+    "meds": "",
+    "behavior": "",
+    "vetLimit": "",
+    "email": ""
+  },
+  "transport": false,
+  "schedule": [
+    {
+      "icon": "🛁",
+      "label": {
+        "en": "Mobile groom",
+        "es": "Baño a domicilio"
+      },
+      "when": {
+        "en": "Sat 12/5 · 11 AM",
+        "es": "sáb 5/12 · 11 AM"
+      },
+      "detail": {
+        "en": "We came to you in Vero Beach 🚐",
+        "es": "Fuimos a su casa en Vero Beach 🚐"
+      }
+    },
+    {
+      "icon": "✅",
+      "label": {
+        "en": "Deposit",
+        "es": "Depósito"
+      },
+      "when": {
+        "en": "$25 paid Fri 12/4",
+        "es": "$25 pagado vie 4/12"
+      },
+      "detail": {
+        "en": "Already taken off your total",
+        "es": "Ya se descontó de su total"
+      }
+    },
+    {
+      "icon": "💳",
+      "label": {
+        "en": "Left to pay",
+        "es": "Falta pagar"
+      },
+      "when": {
+        "en": "$60.50 today",
+        "es": "$60.50 hoy"
+      },
+      "detail": {
+        "en": "Right after Gorilla's groom",
+        "es": "Justo después del baño de Gorilla"
+      }
+    }
+  ]
+}
