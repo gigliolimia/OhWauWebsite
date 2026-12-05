@@ -153,7 +153,7 @@ label.f span.req{color:var(--pink)}
 <input name="bot-field"><input name="booking"><input name="invoice"><input name="client"><input name="pets"><input name="total">
 <input name="phone"><input name="email"><input name="address"><input name="emergency_contact"><input name="vet">
 <textarea name="food"></textarea><textarea name="meds"></textarea><textarea name="behavior"></textarea>
-<input name="vet_limit"><input name="photo_optout"><input name="extra_care"><input name="agreed_sections"><input name="signed_name"><input name="signed_at"><textarea name="signature"></textarea>
+<input name="vet_limit"><input name="photo_optout"><input name="extra_care"><textarea name="client_notes"></textarea><input name="agreed_sections"><input name="signed_name"><input name="signed_at"><textarea name="signature"></textarea>
 </form>
 
 <script>
@@ -175,7 +175,7 @@ const T={
   zelleSub:"Send to "+ZELLE,copy:"Copy Zelle email",copied:"Copied! ✓",cashBtn:"Pay with Cash App",ppBtn:"Pay with PayPal",
   signLead:"4 quick steps, about 2 minutes. You read and agree to everything at the end.",agreeTick:"I have read and agree to this part",wsteps:["Your contact info","Your pet","Your choices","Read & agree"],next:"Next",back:"Back",needStep:"Please fill in the starred boxes.",reviewLead:"Tap each part to read it. When you're ready, tap the button below.",consentNote:"By tapping \"I agree & sign\", you agree to all 7 parts of our Service Agreement. This tap is your electronic signature.",agreeAll:"I have read and agree to all 7 parts of our Service Agreement",
   info:"Your pet's info",phone:"Phone",email:"Email",addr:"Home address (for drop-off)",emerg:"Emergency contact (name and phone)",vet:"Your vet (name and phone)",food:"Food: brand, amount, times",meds:"Medicines: name, dose, times (or none)",beh:"Anything we should know? Fears, habits, ever bitten?",
-  vetlim:"If we can't reach you, OK to spend on vet care up to $",photo:"Please don't share photos of my pets or my comments online",extra:"💖 Add Extra Care: +$10/night for more one-on-one time, extra potty breaks and cuddles (we'll add it to your invoice)",
+  vetlim:"If we can't reach you, OK to spend on vet care up to $",photo:"Please don't share photos of my pets or my comments online",notes:"📝 Notes for us (optional)",notesPh:"Anything else we should know? Routines, nicknames, favorite spots for belly rubs...",extra:"💖 Add Extra Care: +$10/night for more one-on-one time, extra potty breaks and cuddles (we'll add it to your invoice)",
   signName:"Type your full name",sigHere:"Sign here with your finger or mouse",clear:"Clear",submit:"I agree & sign",sending:"Sending…",
   needAll:"Please tick the box, type your name and sign.",fail:"That didn't go through. Please try again, or text us at (772) 775-5227.",
   signedOk:"Signed! Thank you, we got it. 🐾",signedOn:"Signed on",
@@ -190,7 +190,7 @@ const T={
   zelleSub:"Envíe a "+ZELLE,copy:"Copiar correo de Zelle",copied:"¡Copiado! ✓",cashBtn:"Pagar con Cash App",ppBtn:"Pagar con PayPal",
   signLead:"4 pasos rápidos, unos 2 minutos. Al final lee y acepta todo.",agreeTick:"Leí y acepto esta parte",wsteps:["Sus datos","Su mascota","Sus opciones","Leer y aceptar"],next:"Siguiente",back:"Atrás",needStep:"Complete las casillas con estrella.",reviewLead:"Toque cada parte para leerla. Cuando esté listo, toque el botón abajo.",consentNote:"Al tocar \"Acepto y firmo\", acepta las 7 partes de nuestro Acuerdo de servicio. Este toque es su firma electrónica.",agreeAll:"Leí y acepto las 7 partes de nuestro Acuerdo de servicio",
   info:"Información de su mascota",phone:"Teléfono",email:"Correo",addr:"Dirección (para la entrega)",emerg:"Contacto de emergencia (nombre y teléfono)",vet:"Su veterinario (nombre y teléfono)",food:"Comida: marca, cantidad, horario",meds:"Medicinas: nombre, dosis, horario (o ninguna)",beh:"¿Algo que debamos saber? Miedos, hábitos, ¿ha mordido?",
-  vetlim:"Si no le encontramos, puede gastar en veterinario hasta $",photo:"Por favor no compartan fotos de mis mascotas ni mis comentarios",extra:"💖 Agregar Cuidado Extra: +$10/noche por más tiempo uno a uno, más salidas al baño y mimos (lo agregamos a su factura)",
+  vetlim:"Si no le encontramos, puede gastar en veterinario hasta $",photo:"Por favor no compartan fotos de mis mascotas ni mis comentarios",notes:"📝 Notas para nosotros (opcional)",notesPh:"¿Algo más que debamos saber? Rutinas, apodos, dónde le gustan los cariños...",extra:"💖 Agregar Cuidado Extra: +$10/noche por más tiempo uno a uno, más salidas al baño y mimos (lo agregamos a su factura)",
   signName:"Escriba su nombre completo",sigHere:"Firme aquí con su dedo o el mouse",clear:"Borrar",submit:"Acepto y firmo",sending:"Enviando…",
   needAll:"Marque la casilla, escriba su nombre y firme.",fail:"No se pudo enviar. Intente de nuevo o escríbanos al (772) 775-5227.",
   signedOk:"¡Firmado! Gracias, lo recibimos. 🐾",signedOn:"Firmado el",
@@ -244,6 +244,7 @@ ${saved?signedBlock:`<p style="margin-top:0">${esc(t("signLead"))}</p>
 <section class="wstep" data-w="2" hidden><h3>${esc(t("wsteps")[2])}</h3><div class="fields">
 <label class="f full">${esc(t("vetlim"))} <span class="req">*</span><input id="fLim" inputmode="decimal" data-req></label>
 </div>
+<label class="f full" style="display:block;margin:10px 0">${esc(t("notes"))}<textarea id="fNotes" placeholder="${esc(t("notesPh"))}"></textarea></label>
 <label class="agree" style="background:#fff;border:2px solid var(--pink)"><input type="checkbox" id="fExtra"> ${esc(t("extra"))}</label>
 <label class="agree" style="background:#fff;border:2px solid var(--line)"><input type="checkbox" id="fPhoto"> ${esc(t("photo"))}</label>
 </section>
@@ -317,7 +318,7 @@ function sigPad(){
   const at=new Date().toISOString(),sig="Consent button tapped ("+L+") · "+navigator.userAgent;
   const data={"form-name":"booking-agreement","bot-field":"",booking:B.code,invoice:B.invoiceNumber,client:B.client,pets:B.pets,total:money(B.total),
    phone:v("#fPhone"),email:v("#fEmail"),address:v("#fAddr"),emergency_contact:v("#fEmerg"),vet:v("#fVet"),food:v("#fFood"),meds:v("#fMeds"),behavior:v("#fBeh"),
-   vet_limit:"$"+v("#fLim"),photo_optout:$("#fPhoto").checked?"YES, do not share photos or comments":"no",extra_care:$("#fExtra")&&$("#fExtra").checked?"YES, add Extra Care $10/night":"no",agreed_sections:"ALL: "+TERMS.en.map(x=>x[0]).join(" | "),signed_name:B.client,signed_at:at,signature:sig};
+   vet_limit:"$"+v("#fLim"),photo_optout:$("#fPhoto").checked?"YES, do not share photos or comments":"no",client_notes:v("#fNotes"),extra_care:$("#fExtra")&&$("#fExtra").checked?"YES, add Extra Care $10/night":"no",agreed_sections:"ALL: "+TERMS.en.map(x=>x[0]).join(" | "),signed_name:B.client,signed_at:at,signature:sig};
   try{
    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()});
    if(!r.ok)throw new Error(r.status);
@@ -354,7 +355,7 @@ function pawFx(){
   fairy={path,hits,t0:performance.now()+250,dur:850*(path.length-1)};if(!raf)raf=requestAnimationFrame(loop)}};
 }
 
-$("#lang").onclick=()=>{const ids=["fPhone","fEmail","fAddr","fEmerg","fVet","fFood","fMeds","fBeh","fLim","fName"],keep={};
+$("#lang").onclick=()=>{const ids=["fPhone","fEmail","fAddr","fEmerg","fVet","fFood","fMeds","fBeh","fLim","fName","fNotes"],keep={};
  ids.forEach(i=>{const el=document.getElementById(i);if(el)keep[i]=el.value});const ph=$("#fPhoto"),ag=$("#agAll");
  const cur=[...document.querySelectorAll(".wstep")].findIndex(el=>!el.hidden);window.__wStep=cur>0?cur:0;
  const ex=$("#fExtra"),k2={photo:ph&&ph.checked,ag:ag&&ag.checked,ex:ex&&ex.checked};L=L==="en"?"es":"en";render();
