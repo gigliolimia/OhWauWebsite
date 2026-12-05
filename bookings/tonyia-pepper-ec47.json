@@ -21,7 +21,7 @@
   ],
   "discount": 0,
   "total": 45,
-  "note": "You drop Pepper off at our place 8:15–9:15 AM and pick him up 4:30–6:00 PM each day, Mon Dec 7, Tue Dec 8 and Wed Dec 9.",
+  "note": "You drop Pepper off at our place 8:15–9:15 AM and pick him up 4:30–6:00 PM each day, Mon Dec 7, Tue Dec 8 and Wed Dec 9. We'll hold off on Thursday Dec 10 until you confirm on Tuesday.",
   "cardLink": "",
   "pawsEarned": 1,
   "paws": [
@@ -61,7 +61,7 @@
       ],
       "total": 45,
       "stayEnd": "2026-12-09",
-      "note": "You drop Pepper off at our place 8:15–9:15 AM and pick him up 4:30–6:00 PM each day, Mon Dec 7, Tue Dec 8 and Wed Dec 9.",
+      "note": "You drop Pepper off at our place 8:15–9:15 AM and pick him up 4:30–6:00 PM each day, Mon Dec 7, Tue Dec 8 and Wed Dec 9. We'll hold off on Thursday Dec 10 until you confirm on Tuesday.",
       "paws": [
         {
           "label": "Daycare for Pepper",
@@ -88,7 +88,7 @@
       ],
       "total": 90,
       "stayEnd": "2026-12-09",
-      "note": "You drop Pepper off Mon Dec 7, 8:15–9:15 AM, and pick him up Wed Dec 9, 4:30–6:00 PM.",
+      "note": "You drop Pepper off Mon Dec 7, 8:15–9:15 AM, and pick him up Wed Dec 9, 4:30–6:00 PM. We'll hold off on Thursday Dec 10 until you confirm on Tuesday.",
       "paws": [
         {
           "label": "Boarding for Pepper",
