@@ -12,24 +12,24 @@
   "serviceDate": "2026-12-05",
   "stayStart": "2026-12-05",
   "stayEnd": "2026-12-05",
-  "dueText": "Today, Sat Dec 5, after the groom",
+  "dueText": "Sat 12/5, after the groom",
   "depositPaid": 25,
   "items": [
     {
-      "name": "🛁 Full groom for Gorilla: bath, trim, ears, hygiene, nails",
+      "name": "Gorilla – full groom",
       "n": 1,
       "qty": "1",
       "unit": 95,
       "total": 95
     },
     {
-      "name": "10% off (first visit) 🎉",
+      "name": "10% off (1st visit)",
       "qty": "",
       "unit": -9.5,
       "total": -9.5
     },
     {
-      "name": "Deposit paid Dec 4 ✓",
+      "name": "Deposit paid",
       "qty": "",
       "unit": -25,
       "total": -25
@@ -37,7 +37,7 @@
   ],
   "discount": 9.5,
   "total": 60.5,
-  "note": "Thank you for trusting us with Gorilla! 🦍💕 Your $25 deposit is already counted, so $60.50 is all that's left. Tips are never expected, but always appreciated by Gorilla's glam squad 🐾",
+  "note": "",
   "cardLink": "",
   "pawsEarned": 1,
   "paws": [
@@ -62,16 +62,16 @@
     {
       "icon": "🛁",
       "label": {
-        "en": "Mobile groom",
-        "es": "Baño a domicilio"
+        "en": "Groom",
+        "es": "Baño"
       },
       "when": {
         "en": "Sat 12/5 · 11 AM",
         "es": "sáb 5/12 · 11 AM"
       },
       "detail": {
-        "en": "We came to you in Vero Beach 🚐",
-        "es": "Fuimos a su casa en Vero Beach 🚐"
+        "en": "We come to you in Vero Beach",
+        "es": "Vamos a su casa en Vero Beach"
       }
     },
     {
@@ -81,8 +81,8 @@
         "es": "Depósito"
       },
       "when": {
-        "en": "$25 paid Fri 12/4",
-        "es": "$25 pagado vie 4/12"
+        "en": "$25 paid",
+        "es": "$25 pagado"
       },
       "detail": {
         "en": "Already taken off your total",
@@ -92,16 +92,12 @@
     {
       "icon": "💳",
       "label": {
-        "en": "Left to pay",
-        "es": "Falta pagar"
+        "en": "Payment due",
+        "es": "Pago"
       },
       "when": {
-        "en": "$60.50 today",
-        "es": "$60.50 hoy"
-      },
-      "detail": {
-        "en": "Right after Gorilla's groom",
-        "es": "Justo después del baño de Gorilla"
+        "en": "Sat 12/5, after the groom",
+        "es": "sáb 5/12, después del baño"
       }
     }
   ]
