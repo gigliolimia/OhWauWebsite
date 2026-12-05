@@ -10,7 +10,7 @@
   "sentOn": "2026-12-04",
   "stayStart": "2026-12-07",
   "stayEnd": "2026-12-09",
-  "dueText": "Mon, Dec 7 (at drop-off)",
+  "dueText": "Mon 12/7 at drop-off",
   "items": [
     {
       "name": "Pepper 12/7–9",
@@ -51,5 +51,6 @@
     "behavior": "",
     "vetLimit": "",
     "email": ""
-  }
+  },
+  "stayText": "Dec 7 – 9, 2026"
 }
