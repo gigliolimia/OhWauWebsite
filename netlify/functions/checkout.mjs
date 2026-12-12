@@ -24,22 +24,32 @@ export default async (req) => {
     const phone = (url.searchParams.get("phone") || "").replace(/\D/g, "").slice(0, 15);
     const tip = Math.min(Math.max(Number(url.searchParams.get("tip")) || 0, 0), amt);
     const amtCents = Math.round(amt * 100), tipCents = Math.round(tip * 100);
-    const back = new URLSearchParams({ amount: amt.toFixed(2), ...(inv ? { inv } : {}), ...(name ? { name } : {}) });
     const label = inv ? `Oh Wau, Patitas! invoice ${inv}` : "Oh Wau, Patitas! pet care";
+    // Optional invoice lines "Full groom|85~Travel fee|10". Shown one by one at checkout only when
+    // every line is positive and they add up to the amount; otherwise one line with the total.
+    const rawItems = (url.searchParams.get("items") || "").split("~").slice(0, 12).map((x) => {
+      const i = x.lastIndexOf("|");
+      return i < 1 ? null : { n: x.slice(0, i).replace(/[^\p{L}\p{N} .,#'&()+\/-]/gu, "").trim().slice(0, 60), c: Math.round(Number(x.slice(i + 1)) * 100) };
+    }).filter((x) => x && x.n && Number.isFinite(x.c));
+    const itemize = rawItems.length > 1 && rawItems.every((x) => x.c >= 1) && rawItems.reduce((t, x) => t + x.c, 0) === amtCents;
+    const lines = itemize ? [...rawItems] : [{ n: label, c: amtCents, d: name ? `For ${name}` : "" }];
+    if (tipCents >= 50) lines.push({ n: "Tip for your pet's care team 💕", c: tipCents });
+    const li = {};
+    lines.forEach((x, i) => {
+      li[`line_items[${i}][quantity]`] = "1";
+      li[`line_items[${i}][price_data][currency]`] = "usd";
+      li[`line_items[${i}][price_data][unit_amount]`] = String(x.c);
+      li[`line_items[${i}][price_data][product_data][name]`] = x.n;
+      if (x.d) li[`line_items[${i}][price_data][product_data][description]`] = x.d;
+    });
+    // Send the client back to the same invoice (paid or not).
+    const date = (url.searchParams.get("date") || "").replace(/[^0-9-]/g, "").slice(0, 10);
+    const back = new URLSearchParams({ amount: amt.toFixed(2), ...(inv ? { inv } : {}), ...(name ? { name } : {}), ...(date ? { date } : {}),
+      ...(rawItems.length ? { items: rawItems.map((x) => `${x.n}|${(x.c / 100).toFixed(2)}`).join("~") } : {}) });
     const form = new URLSearchParams({
       mode: "payment",
-      "line_items[0][quantity]": "1",
-      "line_items[0][price_data][currency]": "usd",
-      "line_items[0][price_data][unit_amount]": String(amtCents),
-      "line_items[0][price_data][product_data][name]": label,
-      ...(name ? { "line_items[0][price_data][product_data][description]": `For ${name}` } : {}),
-      ...(tipCents >= 50 ? {
-        "line_items[1][quantity]": "1",
-        "line_items[1][price_data][currency]": "usd",
-        "line_items[1][price_data][unit_amount]": String(tipCents),
-        "line_items[1][price_data][product_data][name]": "Tip for your pet's care team 💕",
-        "metadata[tip]": (tipCents / 100).toFixed(2),
-      } : {}),
+      ...li,
+      ...(tipCents >= 50 ? { "metadata[tip]": (tipCents / 100).toFixed(2) } : {}),
       success_url: `${site}/pay.html?paid=1&${back}`,
       cancel_url: `${site}/pay.html?${back}`,
       "metadata[source]": "pay-page",

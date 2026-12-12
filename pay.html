@@ -2,56 +2,100 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pay Oh Wau, Patitas!</title>
 <meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Nunito,system-ui,sans-serif;background:linear-gradient(160deg,#fff3b0 0%,#ffd6ec 50%,#fff3b0 100%);background-attachment:fixed;min-height:100vh;color:#3a2340}
-.top{background:transparent;padding:28px 20px 34px;text-align:center}
-h1{font-family:Fredoka,sans-serif;font-size:32px;margin:0;color:#c2187a}
+.top{padding:24px 20px 30px;text-align:center}
 .sub{margin:6px 0 0;font-size:16px}
 .wrap{max-width:460px;margin:-18px auto 30px;padding:0 16px}
 .card{background:#ffe6f2;border:2px solid #f6d3e6;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(194,24,122,.08)}
+.card.white{background:#fff}
 .row{display:flex;align-items:center;gap:12px}
 .badge{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:Fredoka;font-weight:700;color:#fff;font-size:20px;flex:none}
 h2{font-family:Fredoka;font-size:21px;margin:0}
+h2.pink{color:#c2187a}
 .small{font-size:14px;color:#6b5670;margin:2px 0 0}
 a.btn,button.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;font:700 17px Nunito;color:#fff;text-align:center;text-decoration:none;cursor:pointer}
+button.btn[disabled]{opacity:.6}
 .zelle .badge,.zelle .btn{background:#6d1ed4}
 .cash .badge,.cash .btn{background:#00b843}
 .pp .badge,.pp .btn{background:#0070e0}
 .card-pay .badge,.card-pay .btn{background:#635bff}
 .fl{display:block;font-size:14px;font-weight:700;color:#6b5670;margin-top:10px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .fl{margin-top:10px}
-.card.info{background:#fff}
-.fl input[readonly]{background:#fff0f7;font-weight:800;color:#c2187a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fl input{display:block;width:100%;margin-top:4px;font:17px Nunito;min-height:46px;padding:8px 10px;border:2px solid #f6d3e6;border-radius:12px;background:#fff;color:#3a2340}
-.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
-.tip{min-height:46px;border-radius:12px;border:2px solid #f6d3e6;background:#fff;font:800 15px Nunito;color:#3a2340;cursor:pointer}
-.tip.on{background:#635bff;border-color:#635bff;color:#fff}
-.ctot{margin:12px 0 0;font-size:17px}.ctot b{font-size:21px;color:#c2187a}
+.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.tip{min-height:58px;border-radius:12px;border:2px solid #f6d3e6;background:#fff;font:800 16px/1.1 Nunito;color:#3a2340;cursor:pointer}
+.tip small{display:block;font-weight:700;font-size:12px;color:#6b5670;margin-top:2px}
+.tip.on{background:#e8378f;border-color:#e8378f;color:#fff}.tip.on small{color:#fff}
+.tipc{display:block;margin-top:10px;font-weight:800}.tipc input{width:110px;font:17px Nunito;min-height:44px;border:2px solid #f6d3e6;border-radius:12px;padding:0 10px;margin-left:6px}
+.grand{margin:14px 0 0;display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:18px}.grand b{font-size:26px;color:#c2187a}
 .cerr{color:#b3261e;font-weight:700;font-size:14px;margin:8px 0 0}
-.due{margin:14px auto 0;max-width:420px;background:#fff;border:2px solid #f48fbf;border-radius:16px;padding:10px 14px;font-weight:700}.due b{font-size:24px;color:#c2187a}
-.paidok{background:#e9fbf2;border:2px solid #9be3c0;border-radius:16px;padding:14px;color:#0f6b41;font-weight:800;text-align:center;margin-bottom:14px}
-.money .badge{background:#e83e8c}
-.card.money{background:#ffe0ef;border-color:#f48fbf}
-.money h2{color:#c2187a}
+.amtline{margin:8px 0 0;font-weight:800}.amtline b{color:#c2187a}
 .email{margin-top:12px;background:#f7f0ff;border-radius:12px;padding:10px 12px;font-weight:700;word-break:break-all}
-.qr{display:block;margin:12px auto 0;width:180px;height:180px}
-details summary{cursor:pointer;color:#6d1ed4;font-weight:700;margin-top:12px}
+/* invoice */
+.inv{background:#fff;border-radius:20px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 14px rgba(194,24,122,.1);border:2px solid #f6d3e6}
+.invhead{background:#6b4226;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.invhead h2{font-size:22px}.invhead .biz{font-size:12px;letter-spacing:.04em;opacity:.9}
+.invhead .no{text-align:right;font-size:13px;font-weight:700}
+.invbody{padding:12px 16px 16px}
+.billto{font-size:15px;color:#6b5670;margin:0 0 8px}.billto b{color:#3a2340}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:9px 0;border-bottom:1px dashed #f3c2dc;vertical-align:top}
+td.r{text-align:right;white-space:nowrap;padding-left:10px;font-weight:700}
+tr.neg td.r{color:#137a35}
+tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
+.gracias{text-align:center;font-style:italic;color:#6b4226;margin:12px 0 0;font-weight:700}
+.thanks{background:#e9fbf2;border:2px solid #9be3c0;border-radius:20px;padding:18px;text-align:center;color:#0f6b41;margin-bottom:14px}
+.thanks h2{font-size:24px;color:#0f6b41}.thanks p{margin:8px 0 0;font-size:16px;font-weight:700}
+.step{display:inline-block;background:#e8378f;color:#fff;border-radius:999px;font:700 13px Nunito;padding:2px 10px;margin-bottom:6px}
 .foot{text-align:center;font-size:14px;color:#6b5670;padding:6px 16px 30px}
 .social{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}.social a{padding:10px 16px;border-radius:999px;color:#fff;font-weight:700;text-decoration:none}.wa{background:#25d366}.ig{background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4)}
 .foot b{color:#c2187a}
+[hidden]{display:none!important}
 </style></head><body>
-<div class="top"><img src="images/logo.png?v=paw4" alt="Oh Wau, Patitas! logo" style="width:180px;height:180px;display:block;margin:0 auto 4px"><p class="sub">Thank you! Pick how you'd like to pay.<br><i>¡Gracias! Elija cómo desea pagar.</i></p><div class="due" id="due" hidden></div></div>
+<div class="top"><img src="images/logo.png?v=paw4" alt="Oh Wau, Patitas! logo" style="width:160px;height:160px;display:block;margin:0 auto 4px"><p class="sub" id="hello">Thank you! Pick how you'd like to pay.<br><i>¡Gracias! Elija cómo desea pagar.</i></p></div>
 <div class="wrap">
-<div class="paidok" id="paidOk" hidden>Payment received! Thank you 💖<br><i>¡Pago recibido! ¡Gracias!</i></div>
-<div class="card info" id="infoBox"><h2 style="color:#c2187a">Your info / Su información</h2><p class="small">So we know who paid. / Para saber quién pagó.</p>
+
+<div class="thanks" id="thanksTop" hidden></div>
+
+<!-- 1. Invoice (only on invoice links) -->
+<div class="inv" id="invBox" hidden>
+ <div class="invhead"><div><h2>Invoice</h2><div class="biz">OH WAU, PATITAS! · WOMEN-OWNED PET CARE</div></div><div class="no" id="invNo"></div></div>
+ <div class="invbody"><p class="billto" id="billTo"></p><table><tbody id="invRows"></tbody></table>
+ <p class="gracias">¡Gracias por confiar en nosotros! 💖</p></div>
+</div>
+
+<!-- 2. Tip -->
+<div class="card white" id="tipBox" hidden><span class="step">Step 1 · Paso 1</span>
+ <h2 class="pink">Treat your pet's care team? 🦴💕</h2><p class="small">Totally optional. / Totalmente opcional.</p>
+ <div class="tips" id="tips"><button type="button" class="tip on" data-p="0">No tip<small>Sin propina</small></button><button type="button" class="tip" data-p="15">15%<small></small></button><button type="button" class="tip" data-p="20">20%<small></small></button><button type="button" class="tip" data-p="custom">Other<small>Otra</small></button></div>
+ <label class="tipc" id="tipC" hidden>Tip / Propina $<input id="tipIn" type="number" min="0" step="1" inputmode="decimal"></label>
+ <div class="grand"><span>Total to pay<br><small class="small">Total a pagar</small></span><b id="grand">$0.00</b></div>
+</div>
+
+<!-- Your info -->
+<div class="card white" id="infoBox"><span class="step" id="infoStep" hidden>Step 2 · Paso 2</span><h2 class="pink">Your info / Su información</h2><p class="small">So we know who paid. / Para saber quién pagó.</p>
 <div class="two"><label class="fl">First name / Nombre<input id="cFirst" maxlength="40" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"></label>
 <label class="fl">Last name / Apellido<input id="cLast" maxlength="40" autocomplete="family-name" autocapitalize="words" enterkeyhint="next"></label></div>
 <label class="fl">Phone / Teléfono<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(772) 555-1234" enterkeyhint="done"></label></div>
 
+<p id="payStep" hidden style="margin:4px 4px 10px"><span class="step">Step 3 · Paso 3</span> <b>Pick how to pay / Elija cómo pagar</b></p>
+
+<div class="card card-pay" id="cardBox"><div class="row"><div class="badge">💳</div><div><h2>Card / Tarjeta</h2><p class="small">Visa, Mastercard, Amex, Apple Pay. Secure checkout by Stripe.<br><i>Pago seguro con tarjeta por Stripe.</i></p></div></div>
+<div id="freeAmt">
+<label class="fl">Amount to pay / Monto a pagar ($)<input id="cAmt" type="number" min="1" max="5000" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+<label class="fl">Invoice or quote # (optional) / Factura # (opcional)<input id="cInv" maxlength="40" autocomplete="off"></label>
+<div class="fl">Add a tip? / ¿Agregar propina?</div>
+<div class="tips" id="tips2"><button type="button" class="tip on" data-p="0">No tip</button><button type="button" class="tip" data-p="15">15%</button><button type="button" class="tip" data-p="20">20%</button><button type="button" class="tip" data-p="25">25%</button></div>
+</div>
+<button class="btn" type="button" id="cPay">Pay by card / Pagar con tarjeta</button>
+<p class="cerr" id="cErr" role="alert"></p></div>
+
 <div class="card zelle"><div class="row"><div class="badge">Z</div><div><h2>Zelle</h2><p class="small">Open your bank app → Zelle → send to:<br><i>Abra su banco → Zelle → envíe a:</i></p></div></div>
 <div class="email">ohwaupatitas@hotmail.com<br><span class="small">OH WAU PATITAS LLC</span></div>
+<p class="amtline" data-amt hidden>Send / Envíe <b></b></p>
 <button class="btn" id="cz">Copy email / Copiar</button>
 </div>
 
@@ -59,55 +103,82 @@ details summary{cursor:pointer;color:#6d1ed4;font-weight:700;margin-top:12px}
 <a class="btn" id="cashBtn" href="https://cash.app/$ilorita">Pay with Cash App</a></div>
 
 <div class="card pp"><div class="row"><div class="badge">P</div><div><h2>PayPal</h2><p class="small">Tap below / Toque abajo</p></div></div>
-<a class="btn" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2">Pay with PayPal</a></div>
+<p class="amtline" data-amt hidden>Send / Envíe <b></b></p>
+<a class="btn" id="ppBtn" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2">Pay with PayPal</a></div>
 
-<div class="card card-pay" id="cardBox"><div class="row"><div class="badge">💳</div><div><h2>Card / Tarjeta</h2><p class="small">Visa, Mastercard, Amex and more. Secure checkout by Stripe.<br><i>Visa, Mastercard, Amex y más. Pago seguro con Stripe.</i></p></div></div>
-<label class="fl">Amount to pay / Monto a pagar ($)<input id="cAmt" type="number" min="1" max="5000" step="0.01" inputmode="decimal" placeholder="0.00"></label>
-<label class="fl">Invoice or quote # (optional) / Factura # (opcional)<input id="cInv" maxlength="40" autocomplete="off"></label>
-<div class="fl">Add a tip? / ¿Agregar propina?</div>
-<div class="tips" id="tips"><button type="button" class="tip on" data-p="0">No tip</button><button type="button" class="tip" data-p="15">15%</button><button type="button" class="tip" data-p="20">20%</button><button type="button" class="tip" data-p="25">25%</button></div>
-<p class="ctot">Total: <b id="cTot">$0.00</b></p>
-<button class="btn" type="button" id="cPay">Pay by card / Pagar con tarjeta</button>
-<p class="cerr" id="cErr" role="alert"></p></div>
-
+<div class="thanks" id="thanksBottom" hidden></div>
 
 </div>
 <div class="foot">© 2026 OH WAU PATITAS LLC<br>Questions? <b>(772) 775-5227</b><br>Hablamos español 💖
 <div class="social"><a class="wa" href="https://wa.me/17727755227">WhatsApp</a><a class="ig" href="https://instagram.com/ohwaupatitas">Instagram @ohwaupatitas</a></div></div>
 <script>
-document.getElementById('cz').addEventListener('click',async e=>{
- try{await navigator.clipboard.writeText('ohwaupatitas@hotmail.com');e.target.textContent='Copied! ✓ / ¡Copiado!'}catch(_){e.target.textContent='Press and hold the email to copy'}
-});
-// Invoice links: pay.html?amount=85&inv=023-G1&name=Rose fills in the amount for card and Cash App.
+// One invoice link: pay.html?inv=023-G1&name=Rose&date=2026-12-12&items=Full%20groom|85~Travel%20fee|10
+// Older links (?amount=85&inv=..&name=..) still work as a one-line invoice. No params = plain pay page.
 (()=>{
  const q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
- const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+ const money=n=>(n<0?"–$":"$")+Math.abs(Number(n)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
  const r2=n=>Math.round(n*100)/100,STATIC="https://buy.stripe.com/3cIbJ0bnVdCYf5UaIyfMA00";
- const a0=Number(q.get("amount")),inv0=(q.get("inv")||"").slice(0,40),nm0=(q.get("name")||"").slice(0,60),ln0=(q.get("last")||"").slice(0,40),ph0=(q.get("phone")||"").slice(0,20);
- if(a0>0){$("cAmt").value=r2(a0).toFixed(2);$("cAmt").readOnly=true;const w=document.querySelector(".wrap"),cb=$("cardBox");w.insertBefore(cb,$("infoBox").nextSibling);$("cashBtn").href="https://cash.app/$ilorita/"+r2(a0).toFixed(2);
-  const d=$("due");d.hidden=false;d.innerHTML="Amount due / Monto a pagar<br><b></b>"+(inv0?"<br><span class=small></span>":"");
-  d.querySelector("b").textContent=money(a0);if(inv0)d.querySelector("span").textContent="Invoice / Factura "+inv0}
- if(inv0)$("cInv").value=inv0;if(nm0)$("cFirst").value=nm0;if(ln0)$("cLast").value=ln0;if(ph0)$("cPhone").value=ph0;
+ const clean=(s,n)=>String(s||"").replace(/[<>]/g,"").trim().slice(0,n);
+ let items=(q.get("items")||"").split("~").map(x=>{const i=x.lastIndexOf("|");return i<1?null:{n:clean(x.slice(0,i),60),p:r2(Number(x.slice(i+1)))}}).filter(x=>x&&x.n&&Number.isFinite(x.p)).slice(0,12);
+ const inv0=clean(q.get("inv"),40),nm0=clean(q.get("name"),40),ln0=clean(q.get("last"),40),ph0=clean(q.get("phone"),20),dt0=clean(q.get("date"),10),a0=r2(Number(q.get("amount"))||0);
+ if(!items.length&&a0>0)items=[{n:inv0?"Pet care · invoice "+inv0:"Pet care",p:a0}];
+ const BASE=r2(items.reduce((s,x)=>s+x.p,0)),INV=items.length>0&&BASE>=1&&BASE<=5000,PAID=q.get("paid")==="1";
  const fullName=()=>($("cFirst").value.trim()+" "+$("cLast").value.trim()).trim(),digits=()=>$("cPhone").value.replace(/\D/g,"");
- $("cPhone").addEventListener("input",e=>{const d=digits().replace(/^1(?=\d{10})/,"").slice(0,10);if(d.length===10)e.target.value=`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`});
+ // payer info: link first, then what this phone remembers
+ if(nm0)$("cFirst").value=nm0;if(ln0)$("cLast").value=ln0;if(ph0)$("cPhone").value=ph0;
  try{const sv=JSON.parse(localStorage.getItem("owp-payer")||"{}");if(!$("cFirst").value&&sv.f)$("cFirst").value=sv.f;if(!$("cLast").value&&sv.l)$("cLast").value=sv.l;if(!$("cPhone").value&&sv.p)$("cPhone").value=sv.p}catch(e){}
  const remember=()=>{try{localStorage.setItem("owp-payer",JSON.stringify({f:$("cFirst").value.trim(),l:$("cLast").value.trim(),p:$("cPhone").value.trim()}))}catch(e){}};
- if(q.get("paid")==="1")$("paidOk").hidden=false;
- let pct=0;const amt=()=>r2(Number($("cAmt").value)||0),tip=()=>r2(amt()*pct/100),tot=()=>r2(amt()+tip());
- const upd=()=>{$("cTot").textContent=money(tot())};
- $("cAmt").addEventListener("input",upd);
- document.querySelectorAll(".tip").forEach(b=>b.onclick=()=>{pct=+b.dataset.p;document.querySelectorAll(".tip").forEach(x=>x.classList.toggle("on",x===b));upd()});
- const log=(m,extra)=>{try{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:"pay-page",client:fullName(),phone:$("cPhone").value.trim(),invoice:$("cInv").value.trim(),method:m,total:money(tot()),tip:money(tip()),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
- document.querySelectorAll(".zelle .btn,#cashBtn,.pp .btn").forEach(b=>b.addEventListener("click",()=>{remember();log(b.closest(".card").classList[1],{step:"opened",total:amt()?money(amt()):""})}));
+ $("cPhone").addEventListener("input",e=>{const d=digits().replace(/^1(?=\d{10})/,"").slice(0,10);if(d.length===10)e.target.value=`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`});
+ // tip
+ let pct=0,custom=0;
+ const baseAmt=()=>INV?BASE:r2(Number($("cAmt").value)||0);
+ const tip=()=>pct==="custom"?r2(custom):r2(baseAmt()*pct/100);
+ const tot=()=>r2(baseAmt()+tip());
+ const pets=["Your pup is doing a happy dance! 🐶💃","Tails are officially wagging! 🐾","You're pawsitively the best! 🐾","That was fur-tastic! 🐕✨"];
+ const thanksHTML=(paid)=>`<h2>${paid?"Payment received! 🎉":"Thank you! 💖"}</h2><p>${pets[Math.floor(Math.random()*pets.length)]}</p><p>We pride ourselves in specialized care, and we're so glad you trusted us with your fur baby. 💕<br><i>¡Gracias por confiar en este negocio de mujeres! Nos vemos pronto. 🐾</i></p>`;
+ const upd=()=>{
+  const t=tot(),show=INV||t>0;
+  if(INV)$("grand").textContent=money(t);
+  document.querySelectorAll("[data-amt]").forEach(el=>{el.hidden=!show;el.querySelector("b").textContent=money(t)});
+  $("cashBtn").href="https://cash.app/$ilorita"+(t>0?"/"+t.toFixed(2):"");
+  $("cPay").textContent="Pay by card / Pagar con tarjeta"+(INV?" · "+money(t):"");
+ };
+ const pick=(wrap,onPick)=>wrap.querySelectorAll(".tip").forEach(b=>b.onclick=()=>{wrap.querySelectorAll(".tip").forEach(x=>x.classList.toggle("on",x===b));onPick(b.dataset.p);upd()});
+ if(INV){
+  // invoice
+  $("invBox").hidden=false;$("tipBox").hidden=false;$("freeAmt").hidden=true;$("infoStep").hidden=false;$("payStep").hidden=false;
+  $("hello").innerHTML="Here's your invoice! Take a peek, then pay in 3 easy steps.<br><i>¡Aquí está su factura! Revísela y pague en 3 pasos.</i>";
+  $("invNo").innerHTML=(inv0?"# "+inv0.replace(/&/g,"&amp;"):"")+(dt0?"<br>"+(/^\d{4}-\d{2}-\d{2}$/.test(dt0)?new Date(dt0+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):dt0.replace(/&/g,"")):"");
+  $("billTo").innerHTML=nm0?"For / Para: <b></b>":"";if(nm0)$("billTo").querySelector("b").textContent=(nm0+" "+ln0).trim();
+  const tb=$("invRows");items.forEach(x=>{const tr=document.createElement("tr");if(x.p<0)tr.className="neg";tr.innerHTML="<td></td><td class=r></td>";tr.children[0].textContent=x.n;tr.children[1].textContent=money(x.p);tb.appendChild(tr)});
+  const tr=document.createElement("tr");tr.className="tot";tr.innerHTML="<td>Total</td><td class=r></td>";tr.children[1].textContent=money(BASE);tb.appendChild(tr);
+  // tip amounts on the buttons
+  $("tips").querySelectorAll(".tip").forEach(b=>{const p=+b.dataset.p;if(p>0)b.querySelector("small").textContent=money(r2(BASE*p/100))});
+  pick($("tips"),p=>{if(p==="custom"){pct="custom";$("tipC").hidden=false;$("tipIn").focus()}else{pct=+p;$("tipC").hidden=true}});
+  $("tipIn").addEventListener("input",()=>{custom=Math.min(BASE,Math.max(0,Number($("tipIn").value)||0));upd()});
+  // card first among payment options
+  $("payStep").after($("cardBox"));
+ }else{
+  pick($("tips2"),p=>{pct=+p});$("cAmt").addEventListener("input",upd);
+  if(inv0)$("cInv").value=inv0;
+ }
+ if(PAID){const th=$("thanksTop");th.hidden=false;th.innerHTML=thanksHTML(true);$("hello").hidden=true;$("tipBox").hidden=true}
+ const log=(m,extra)=>{try{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:INV?"invoice-link":"pay-page",client:fullName(),phone:$("cPhone").value.trim(),invoice:INV?inv0:$("cInv").value.trim(),method:m,total:tot()?money(tot()):"",tip:money(tip()),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
+ const thankBelow=()=>{if(PAID)return;const th=$("thanksBottom");th.hidden=false;th.innerHTML=thanksHTML(false)};
+ $("cz").addEventListener("click",async e=>{remember();log("zelle",{step:"opened"});thankBelow();
+  try{await navigator.clipboard.writeText("ohwaupatitas@hotmail.com");e.target.textContent="Copied! ✓ / ¡Copiado!"}catch(_){e.target.textContent="Press and hold the email to copy"}});
+ $("cashBtn").addEventListener("click",()=>{remember();log("cashapp",{step:"opened"});thankBelow()});
+ $("ppBtn").addEventListener("click",()=>{remember();log("paypal",{step:"opened"});thankBelow()});
  $("cPay").onclick=async()=>{
-  const a=amt(),err=$("cErr"),btn=$("cPay");err.textContent="";
+  const a=baseAmt(),err=$("cErr"),btn=$("cPay");err.textContent="";
   if(!(a>=1&&a<=5000)){err.textContent="Please enter the amount to pay. / Escriba el monto a pagar.";$("cAmt").focus();return}
   const miss=[["cFirst",!$("cFirst").value.trim()],["cLast",!$("cLast").value.trim()],["cPhone",!/^1?\d{10}$/.test(digits())]].find(x=>x[1]);
-  if(miss){err.textContent="Please add your first name, last name and a 10-digit phone at the top. / Agregue su nombre, apellido y teléfono de 10 dígitos arriba.";$(miss[0]).scrollIntoView({behavior:"smooth",block:"center"});$(miss[0]).focus();return}
-  remember();
-  btn.disabled=true;btn.textContent="Opening secure checkout… / Abriendo pago…";
-  const p=new URLSearchParams({amount:a.toFixed(2)});if(tip()>=0.5)p.set("tip",tip().toFixed(2));
-  const iv=$("cInv").value.trim();if(iv)p.set("inv",iv);p.set("name",fullName());p.set("phone",digits());
+  if(miss){err.textContent="Please add your first name, last name and a 10-digit phone above. / Agregue su nombre, apellido y teléfono de 10 dígitos arriba.";$(miss[0]).scrollIntoView({behavior:"smooth",block:"center"});$(miss[0]).focus();return}
+  remember();btn.disabled=true;btn.textContent="Opening secure checkout… / Abriendo pago…";
+  const p=new URLSearchParams({amount:a.toFixed(2),name:fullName(),phone:digits()});
+  if(tip()>=0.5)p.set("tip",tip().toFixed(2));
+  const iv=INV?inv0:$("cInv").value.trim();if(iv)p.set("inv",iv);if(INV&&dt0)p.set("date",dt0);
+  if(INV)p.set("items",items.map(x=>x.n.replace(/[|~]/g," ")+"|"+x.p.toFixed(2)).join("~"));
   try{const r=await fetch("/.netlify/functions/checkout?"+p,{method:"POST"}),d=await r.json();
    if(r.ok&&/^https:\/\/checkout\.stripe\.com\//.test(d.url)){log("card",{step:"opened"});location.href=d.url;return}throw 0}
   catch(e){log("card",{step:"backup-link"});location.href=STATIC}
