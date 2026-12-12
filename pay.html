@@ -162,7 +162,7 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
   pick($("tips2"),p=>{pct=+p});$("cAmt").addEventListener("input",upd);
   if(inv0)$("cInv").value=inv0;
  }
- if(PAID){const th=$("thanksTop");th.hidden=false;th.innerHTML=thanksHTML(true);$("hello").hidden=true;$("tipBox").hidden=true}
+ if(PAID){const th=$("thanksTop");th.hidden=false;th.innerHTML=thanksHTML(true);$("hello").hidden=true;["tipBox","infoBox","payStep","cardBox"].forEach(id=>$(id).hidden=true);document.querySelectorAll(".zelle,.cash,.pp").forEach(el=>el.hidden=true)}
  const log=(m,extra)=>{try{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:INV?"invoice-link":"pay-page",client:fullName(),phone:$("cPhone").value.trim(),invoice:INV?inv0:$("cInv").value.trim(),method:m,total:tot()?money(tot()):"",tip:money(tip()),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
  const thankBelow=()=>{if(PAID)return;const th=$("thanksBottom");th.hidden=false;th.innerHTML=thanksHTML(false)};
  $("cz").addEventListener("click",async e=>{remember();log("zelle",{step:"opened"});thankBelow();
@@ -175,7 +175,7 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
   const miss=[["cFirst",!$("cFirst").value.trim()],["cLast",!$("cLast").value.trim()],["cPhone",!/^1?\d{10}$/.test(digits())]].find(x=>x[1]);
   if(miss){err.textContent="Please add your first name, last name and a 10-digit phone above. / Agregue su nombre, apellido y teléfono de 10 dígitos arriba.";$(miss[0]).scrollIntoView({behavior:"smooth",block:"center"});$(miss[0]).focus();return}
   remember();btn.disabled=true;btn.textContent="Opening secure checkout… / Abriendo pago…";
-  const p=new URLSearchParams({amount:a.toFixed(2),name:fullName(),phone:digits()});
+  const p=new URLSearchParams({amount:a.toFixed(2),name:fullName(),phone:digits(),first:$("cFirst").value.trim()});
   if(tip()>=0.5)p.set("tip",tip().toFixed(2));
   const iv=INV?inv0:$("cInv").value.trim();if(iv)p.set("inv",iv);if(INV&&dt0)p.set("date",dt0);
   if(INV)p.set("items",items.map(x=>x.n.replace(/[|~]/g," ")+"|"+x.p.toFixed(2)).join("~"));

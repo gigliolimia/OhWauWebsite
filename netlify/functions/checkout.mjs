@@ -44,7 +44,8 @@ export default async (req) => {
     });
     // Send the client back to the same invoice (paid or not).
     const date = (url.searchParams.get("date") || "").replace(/[^0-9-]/g, "").slice(0, 10);
-    const back = new URLSearchParams({ amount: amt.toFixed(2), ...(inv ? { inv } : {}), ...(name ? { name } : {}), ...(date ? { date } : {}),
+    const first = clean("first", 40) || name;
+    const back = new URLSearchParams({ amount: amt.toFixed(2), ...(inv ? { inv } : {}), ...(first ? { name: first } : {}), ...(date ? { date } : {}),
       ...(rawItems.length ? { items: rawItems.map((x) => `${x.n}|${(x.c / 100).toFixed(2)}`).join("~") } : {}) });
     const form = new URLSearchParams({
       mode: "payment",
