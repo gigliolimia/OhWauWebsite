@@ -12,10 +12,54 @@ export default async (req) => {
   if (!key) return json({ error: "card payments are not set up yet" }, 503);
 
   const url = new URL(req.url);
+  const site = process.env.URL || url.origin;
   const code = (url.searchParams.get("b") || "").replace(/[^a-z0-9-]/gi, "");
+
+  // Pay page (pay.html): any invoice amount the client pays by card, e.g. pay.html?amount=85&inv=023-G1&name=Rose
+  if (!code && url.searchParams.has("amount")) {
+    const amt = Number(url.searchParams.get("amount"));
+    if (!Number.isFinite(amt) || amt < 1 || amt > 5000) return json({ error: "bad amount" }, 400);
+    const clean = (k, n) => (url.searchParams.get(k) || "").replace(/[^\p{L}\p{N} .,#'&-]/gu, "").trim().slice(0, n);
+    const inv = clean("inv", 40), name = clean("name", 60);
+    const tip = Math.min(Math.max(Number(url.searchParams.get("tip")) || 0, 0), amt);
+    const amtCents = Math.round(amt * 100), tipCents = Math.round(tip * 100);
+    const back = new URLSearchParams({ amount: amt.toFixed(2), ...(inv ? { inv } : {}), ...(name ? { name } : {}) });
+    const label = inv ? `Oh Wau, Patitas! invoice ${inv}` : "Oh Wau, Patitas! pet care";
+    const form = new URLSearchParams({
+      mode: "payment",
+      "line_items[0][quantity]": "1",
+      "line_items[0][price_data][currency]": "usd",
+      "line_items[0][price_data][unit_amount]": String(amtCents),
+      "line_items[0][price_data][product_data][name]": label,
+      ...(name ? { "line_items[0][price_data][product_data][description]": `For ${name}` } : {}),
+      ...(tipCents >= 50 ? {
+        "line_items[1][quantity]": "1",
+        "line_items[1][price_data][currency]": "usd",
+        "line_items[1][price_data][unit_amount]": String(tipCents),
+        "line_items[1][price_data][product_data][name]": "Tip for your pet's care team 💕",
+        "metadata[tip]": (tipCents / 100).toFixed(2),
+      } : {}),
+      success_url: `${site}/pay.html?paid=1&${back}`,
+      cancel_url: `${site}/pay.html?${back}`,
+      "metadata[source]": "pay-page",
+      "metadata[invoice]": inv,
+      "metadata[client]": name,
+      "payment_intent_data[description]": `${label}${name ? " · " + name : ""}`,
+      "payment_intent_data[metadata][source]": "pay-page",
+      "payment_intent_data[metadata][invoice]": inv,
+    });
+    const s = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
+      body: form,
+    });
+    const out = await s.json();
+    if (!s.ok) return json({ error: out?.error?.message || "stripe error" }, 502);
+    return json({ url: out.url });
+  }
+
   if (!code) return json({ error: "missing booking code" }, 400);
 
-  const site = process.env.URL || url.origin;
   const res = await fetch(`${site}/bookings/${code}.json`, { cache: "no-store" });
   if (!res.ok) return json({ error: "booking not found" }, 404);
   const b = await res.json();
