@@ -21,6 +21,7 @@ a.btn,button.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;
 .pp .badge,.pp .btn{background:#0070e0}
 .card-pay .badge,.card-pay .btn{background:#635bff}
 .fl{display:block;font-size:14px;font-weight:700;color:#6b5670;margin-top:10px}
+.fl input[readonly]{background:#fff0f7;font-weight:800;color:#c2187a}
 .fl input{display:block;width:100%;margin-top:4px;font:17px Nunito;min-height:46px;padding:8px 10px;border:2px solid #f6d3e6;border-radius:12px;background:#fff;color:#3a2340}
 .tips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
 .tip{min-height:46px;border-radius:12px;border:2px solid #f6d3e6;background:#fff;font:800 15px Nunito;color:#3a2340;cursor:pointer}
@@ -78,7 +79,7 @@ document.getElementById('cz').addEventListener('click',async e=>{
  const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
  const r2=n=>Math.round(n*100)/100,STATIC="https://buy.stripe.com/3cIbJ0bnVdCYf5UaIyfMA00";
  const a0=Number(q.get("amount")),inv0=(q.get("inv")||"").slice(0,40),nm0=(q.get("name")||"").slice(0,60);
- if(a0>0){$("cAmt").value=r2(a0).toFixed(2);$("cashBtn").href="https://cash.app/$ilorita/"+r2(a0).toFixed(2);
+ if(a0>0){$("cAmt").value=r2(a0).toFixed(2);$("cAmt").readOnly=true;const w=document.querySelector(".wrap"),cb=$("cardBox");w.insertBefore(cb,$("paidOk").nextSibling);$("cashBtn").href="https://cash.app/$ilorita/"+r2(a0).toFixed(2);
   const d=$("due");d.hidden=false;d.innerHTML="Amount due / Monto a pagar<br><b></b>"+(inv0?"<br><span class=small></span>":"");
   d.querySelector("b").textContent=money(a0);if(inv0)d.querySelector("span").textContent="Invoice / Factura "+inv0}
  if(inv0)$("cInv").value=inv0;if(nm0)$("cName").value=nm0;
