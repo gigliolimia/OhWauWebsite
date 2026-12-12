@@ -21,6 +21,7 @@ export default async (req) => {
     if (!Number.isFinite(amt) || amt < 1 || amt > 5000) return json({ error: "bad amount" }, 400);
     const clean = (k, n) => (url.searchParams.get(k) || "").replace(/[^\p{L}\p{N} .,#'&-]/gu, "").trim().slice(0, n);
     const inv = clean("inv", 40), name = clean("name", 60);
+    const phone = (url.searchParams.get("phone") || "").replace(/\D/g, "").slice(0, 15);
     const tip = Math.min(Math.max(Number(url.searchParams.get("tip")) || 0, 0), amt);
     const amtCents = Math.round(amt * 100), tipCents = Math.round(tip * 100);
     const back = new URLSearchParams({ amount: amt.toFixed(2), ...(inv ? { inv } : {}), ...(name ? { name } : {}) });
@@ -44,7 +45,10 @@ export default async (req) => {
       "metadata[source]": "pay-page",
       "metadata[invoice]": inv,
       "metadata[client]": name,
-      "payment_intent_data[description]": `${label}${name ? " · " + name : ""}`,
+      "metadata[phone]": phone,
+      "payment_intent_data[description]": `${label}${name ? " · " + name : ""}${phone ? " · " + phone : ""}`,
+      "payment_intent_data[metadata][client]": name,
+      "payment_intent_data[metadata][phone]": phone,
       "payment_intent_data[metadata][source]": "pay-page",
       "payment_intent_data[metadata][invoice]": inv,
     });

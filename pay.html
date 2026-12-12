@@ -21,6 +21,8 @@ a.btn,button.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;
 .pp .badge,.pp .btn{background:#0070e0}
 .card-pay .badge,.card-pay .btn{background:#635bff}
 .fl{display:block;font-size:14px;font-weight:700;color:#6b5670;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .fl{margin-top:10px}
+.card.info{background:#fff}
 .fl input[readonly]{background:#fff0f7;font-weight:800;color:#c2187a}
 .fl input{display:block;width:100%;margin-top:4px;font:17px Nunito;min-height:46px;padding:8px 10px;border:2px solid #f6d3e6;border-radius:12px;background:#fff;color:#3a2340}
 .tips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
@@ -43,6 +45,10 @@ details summary{cursor:pointer;color:#6d1ed4;font-weight:700;margin-top:12px}
 <div class="top"><img src="images/logo.png?v=paw4" alt="Oh Wau, Patitas! logo" style="width:180px;height:180px;display:block;margin:0 auto 4px"><p class="sub">Thank you! Pick how you'd like to pay.<br><i>¡Gracias! Elija cómo desea pagar.</i></p><div class="due" id="due" hidden></div></div>
 <div class="wrap">
 <div class="paidok" id="paidOk" hidden>Payment received! Thank you 💖<br><i>¡Pago recibido! ¡Gracias!</i></div>
+<div class="card info" id="infoBox"><h2 style="color:#c2187a">Your info / Su información</h2><p class="small">So we know who paid. / Para saber quién pagó.</p>
+<div class="two"><label class="fl">First name / Nombre<input id="cFirst" maxlength="40" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"></label>
+<label class="fl">Last name / Apellido<input id="cLast" maxlength="40" autocomplete="family-name" autocapitalize="words" enterkeyhint="next"></label></div>
+<label class="fl">Phone / Teléfono<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(772) 555-1234" enterkeyhint="done"></label></div>
 
 <div class="card zelle"><div class="row"><div class="badge">Z</div><div><h2>Zelle</h2><p class="small">Open your bank app → Zelle → send to:<br><i>Abra su banco → Zelle → envíe a:</i></p></div></div>
 <div class="email">ohwaupatitas@hotmail.com<br><span class="small">OH WAU PATITAS LLC</span></div>
@@ -58,7 +64,6 @@ details summary{cursor:pointer;color:#6d1ed4;font-weight:700;margin-top:12px}
 <div class="card card-pay" id="cardBox"><div class="row"><div class="badge">💳</div><div><h2>Card / Tarjeta</h2><p class="small">Visa, Mastercard, Amex and more. Secure checkout by Stripe.<br><i>Visa, Mastercard, Amex y más. Pago seguro con Stripe.</i></p></div></div>
 <label class="fl">Amount to pay / Monto a pagar ($)<input id="cAmt" type="number" min="1" max="5000" step="0.01" inputmode="decimal" placeholder="0.00"></label>
 <label class="fl">Invoice or quote # (optional) / Factura # (opcional)<input id="cInv" maxlength="40" autocomplete="off"></label>
-<label class="fl">Your name (optional) / Su nombre (opcional)<input id="cName" maxlength="60" autocomplete="name"></label>
 <div class="fl">Add a tip? / ¿Agregar propina?</div>
 <div class="tips" id="tips"><button type="button" class="tip on" data-p="0">No tip</button><button type="button" class="tip" data-p="15">15%</button><button type="button" class="tip" data-p="20">20%</button><button type="button" class="tip" data-p="25">25%</button></div>
 <p class="ctot">Total: <b id="cTot">$0.00</b></p>
@@ -78,24 +83,31 @@ document.getElementById('cz').addEventListener('click',async e=>{
  const q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
  const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
  const r2=n=>Math.round(n*100)/100,STATIC="https://buy.stripe.com/3cIbJ0bnVdCYf5UaIyfMA00";
- const a0=Number(q.get("amount")),inv0=(q.get("inv")||"").slice(0,40),nm0=(q.get("name")||"").slice(0,60);
+ const a0=Number(q.get("amount")),inv0=(q.get("inv")||"").slice(0,40),nm0=(q.get("name")||"").slice(0,60),ln0=(q.get("last")||"").slice(0,40),ph0=(q.get("phone")||"").slice(0,20);
  if(a0>0){$("cAmt").value=r2(a0).toFixed(2);$("cAmt").readOnly=true;const w=document.querySelector(".wrap"),cb=$("cardBox");w.insertBefore(cb,$("paidOk").nextSibling);$("cashBtn").href="https://cash.app/$ilorita/"+r2(a0).toFixed(2);
   const d=$("due");d.hidden=false;d.innerHTML="Amount due / Monto a pagar<br><b></b>"+(inv0?"<br><span class=small></span>":"");
   d.querySelector("b").textContent=money(a0);if(inv0)d.querySelector("span").textContent="Invoice / Factura "+inv0}
- if(inv0)$("cInv").value=inv0;if(nm0)$("cName").value=nm0;
+ if(inv0)$("cInv").value=inv0;if(nm0)$("cFirst").value=nm0;if(ln0)$("cLast").value=ln0;if(ph0)$("cPhone").value=ph0;
+ const fullName=()=>($("cFirst").value.trim()+" "+$("cLast").value.trim()).trim(),digits=()=>$("cPhone").value.replace(/\D/g,"");
+ $("cPhone").addEventListener("input",e=>{const d=digits().replace(/^1(?=\d{10})/,"").slice(0,10);if(d.length===10)e.target.value=`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`});
+ try{const sv=JSON.parse(localStorage.getItem("owp-payer")||"{}");if(!$("cFirst").value&&sv.f)$("cFirst").value=sv.f;if(!$("cLast").value&&sv.l)$("cLast").value=sv.l;if(!$("cPhone").value&&sv.p)$("cPhone").value=sv.p}catch(e){}
+ const remember=()=>{try{localStorage.setItem("owp-payer",JSON.stringify({f:$("cFirst").value.trim(),l:$("cLast").value.trim(),p:$("cPhone").value.trim()}))}catch(e){}};
  if(q.get("paid")==="1")$("paidOk").hidden=false;
  let pct=0;const amt=()=>r2(Number($("cAmt").value)||0),tip=()=>r2(amt()*pct/100),tot=()=>r2(amt()+tip());
  const upd=()=>{$("cTot").textContent=money(tot())};
  $("cAmt").addEventListener("input",upd);
  document.querySelectorAll(".tip").forEach(b=>b.onclick=()=>{pct=+b.dataset.p;document.querySelectorAll(".tip").forEach(x=>x.classList.toggle("on",x===b));upd()});
- const log=(m,extra)=>{try{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:"pay-page",client:$("cName").value.trim(),invoice:$("cInv").value.trim(),method:m,total:money(tot()),tip:money(tip()),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
- document.querySelectorAll(".zelle .btn,#cashBtn,.pp .btn").forEach(b=>b.addEventListener("click",()=>log(b.closest(".card").classList[1],{step:"opened",total:amt()?money(amt()):""})));
+ const log=(m,extra)=>{try{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:"pay-page",client:fullName(),phone:$("cPhone").value.trim(),invoice:$("cInv").value.trim(),method:m,total:money(tot()),tip:money(tip()),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
+ document.querySelectorAll(".zelle .btn,#cashBtn,.pp .btn").forEach(b=>b.addEventListener("click",()=>{remember();log(b.closest(".card").classList[1],{step:"opened",total:amt()?money(amt()):""})}));
  $("cPay").onclick=async()=>{
   const a=amt(),err=$("cErr"),btn=$("cPay");err.textContent="";
   if(!(a>=1&&a<=5000)){err.textContent="Please enter the amount to pay. / Escriba el monto a pagar.";$("cAmt").focus();return}
+  const miss=[["cFirst",!$("cFirst").value.trim()],["cLast",!$("cLast").value.trim()],["cPhone",!/^1?\d{10}$/.test(digits())]].find(x=>x[1]);
+  if(miss){err.textContent="Please add your first name, last name and a 10-digit phone at the top. / Agregue su nombre, apellido y teléfono de 10 dígitos arriba.";$(miss[0]).scrollIntoView({behavior:"smooth",block:"center"});$(miss[0]).focus();return}
+  remember();
   btn.disabled=true;btn.textContent="Opening secure checkout… / Abriendo pago…";
   const p=new URLSearchParams({amount:a.toFixed(2)});if(tip()>=0.5)p.set("tip",tip().toFixed(2));
-  const iv=$("cInv").value.trim(),nm=$("cName").value.trim();if(iv)p.set("inv",iv);if(nm)p.set("name",nm);
+  const iv=$("cInv").value.trim();if(iv)p.set("inv",iv);p.set("name",fullName());p.set("phone",digits());
   try{const r=await fetch("/.netlify/functions/checkout?"+p,{method:"POST"}),d=await r.json();
    if(r.ok&&/^https:\/\/checkout\.stripe\.com\//.test(d.url)){log("card",{step:"opened"});location.href=d.url;return}throw 0}
   catch(e){log("card",{step:"backup-link"});location.href=STATIC}
