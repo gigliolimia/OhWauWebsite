@@ -81,7 +81,8 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
 <label class="fl">Last name / Apellido<input id="cLast" maxlength="40" autocomplete="family-name" autocapitalize="words" enterkeyhint="next"></label></div>
 <label class="fl">Phone / Teléfono<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(772) 555-1234" enterkeyhint="done"></label></div>
 
-<p id="payStep" hidden style="margin:4px 4px 10px"><span class="step">Step 3 · Paso 3</span> <b>Pick how to pay / Elija cómo pagar</b></p>
+<p id="payingAs" hidden style="margin:4px 4px 12px;text-align:center;font-weight:700">Paying as <b id="payingName"></b> 💕 · <a href="#" id="notMe" style="color:#c2187a">Not you? / ¿No es usted?</a></p>
+<p id="payStep" hidden style="margin:4px 4px 10px"><span class="step" id="payStepNo">Step 3 · Paso 3</span> <b>Pick how to pay / Elija cómo pagar</b></p>
 
 <div class="card card-pay" id="cardBox"><div class="row"><div class="badge">💳</div><div><h2>Card / Tarjeta</h2><p class="small">Visa, Mastercard, Amex, Apple Pay. Secure checkout by Stripe.<br><i>Pago seguro con tarjeta por Stripe.</i></p></div></div>
 <div id="freeAmt">
@@ -122,7 +123,7 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
  let items=(q.get("items")||"").split("~").map(x=>{const i=x.lastIndexOf("|");return i<1?null:{n:clean(x.slice(0,i),60),p:r2(Number(x.slice(i+1)))}}).filter(x=>x&&x.n&&Number.isFinite(x.p)).slice(0,12);
  const inv0=clean(q.get("inv"),40),nm0=clean(q.get("name"),40),ln0=clean(q.get("last"),40),ph0=clean(q.get("phone"),20),dt0=clean(q.get("date"),10),a0=r2(Number(q.get("amount"))||0);
  if(!items.length&&a0>0)items=[{n:inv0?"Pet care · invoice "+inv0:"Pet care",p:a0}];
- const BASE=r2(items.reduce((s,x)=>s+x.p,0)),INV=items.length>0&&BASE>=1&&BASE<=5000,PAID=q.get("paid")==="1";
+ const BASE=r2(items.reduce((s,x)=>s+x.p,0)),INV=items.length>0&&BASE>=1&&BASE<=5000,PAID=q.get("paid")==="1",KNOWN=INV&&!!nm0&&!!ln0;
  const fullName=()=>($("cFirst").value.trim()+" "+$("cLast").value.trim()).trim(),digits=()=>$("cPhone").value.replace(/\D/g,"");
  // payer info: link first, then what this phone remembers
  if(nm0)$("cFirst").value=nm0;if(ln0)$("cLast").value=ln0;if(ph0)$("cPhone").value=ph0;
@@ -158,11 +159,15 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
   $("tipIn").addEventListener("input",()=>{custom=Math.min(BASE,Math.max(0,Number($("tipIn").value)||0));upd()});
   // card first among payment options
   $("payStep").after($("cardBox"));
+  // Existing client (link has first + last name): skip the info box, no phone needed.
+  if(KNOWN){$("infoBox").hidden=true;$("payingAs").hidden=false;$("payingName").textContent=nm0+" "+ln0;$("payStepNo").textContent="Step 2 · Paso 2";
+   $("hello").innerHTML="Here's your invoice! Take a peek, then pay in 2 easy steps.<br><i>¡Aquí está su factura! Revísela y pague en 2 pasos.</i>";
+   $("notMe").onclick=e=>{e.preventDefault();$("infoBox").hidden=false;$("payingAs").hidden=true;$("payStepNo").textContent="Step 3 · Paso 3";$("cFirst").focus()}}
  }else{
   pick($("tips2"),p=>{pct=+p});$("cAmt").addEventListener("input",upd);
   if(inv0)$("cInv").value=inv0;
  }
- if(PAID){const th=$("thanksTop");th.hidden=false;th.innerHTML=thanksHTML(true);$("hello").hidden=true;["tipBox","infoBox","payStep","cardBox"].forEach(id=>$(id).hidden=true);document.querySelectorAll(".zelle,.cash,.pp").forEach(el=>el.hidden=true)}
+ if(PAID){const th=$("thanksTop");th.hidden=false;th.innerHTML=thanksHTML(true);$("hello").hidden=true;["tipBox","infoBox","payStep","payingAs","cardBox"].forEach(id=>$(id).hidden=true);document.querySelectorAll(".zelle,.cash,.pp").forEach(el=>el.hidden=true)}
  const log=(m,extra)=>{try{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:INV?"invoice-link":"pay-page",client:fullName(),phone:$("cPhone").value.trim(),invoice:INV?inv0:$("cInv").value.trim(),method:m,total:tot()?money(tot()):"",tip:money(tip()),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
  const thankBelow=()=>{if(PAID)return;const th=$("thanksBottom");th.hidden=false;th.innerHTML=thanksHTML(false)};
  $("cz").addEventListener("click",async e=>{remember();log("zelle",{step:"opened"});thankBelow();
@@ -172,10 +177,10 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
  $("cPay").onclick=async()=>{
   const a=baseAmt(),err=$("cErr"),btn=$("cPay");err.textContent="";
   if(!(a>=1&&a<=5000)){err.textContent="Please enter the amount to pay. / Escriba el monto a pagar.";$("cAmt").focus();return}
-  const miss=[["cFirst",!$("cFirst").value.trim()],["cLast",!$("cLast").value.trim()],["cPhone",!/^1?\d{10}$/.test(digits())]].find(x=>x[1]);
+  const miss=[["cFirst",!$("cFirst").value.trim()],["cLast",!$("cLast").value.trim()],["cPhone",!$("infoBox").hidden&&!/^1?\d{10}$/.test(digits())]].find(x=>x[1]);
   if(miss){err.textContent="Please add your first name, last name and a 10-digit phone above. / Agregue su nombre, apellido y teléfono de 10 dígitos arriba.";$(miss[0]).scrollIntoView({behavior:"smooth",block:"center"});$(miss[0]).focus();return}
   remember();btn.disabled=true;btn.textContent="Opening secure checkout… / Abriendo pago…";
-  const p=new URLSearchParams({amount:a.toFixed(2),name:fullName(),phone:digits(),first:$("cFirst").value.trim()});
+  const p=new URLSearchParams({amount:a.toFixed(2),name:fullName(),phone:digits(),first:$("cFirst").value.trim(),last:$("cLast").value.trim()});
   if(tip()>=0.5)p.set("tip",tip().toFixed(2));
   const iv=INV?inv0:$("cInv").value.trim();if(iv)p.set("inv",iv);if(INV&&dt0)p.set("date",dt0);
   if(INV)p.set("items",items.map(x=>x.n.replace(/[|~]/g," ")+"|"+x.p.toFixed(2)).join("~"));

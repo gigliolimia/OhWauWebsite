@@ -31,6 +31,8 @@ h2{font-family:Fredoka;font-size:20px;margin:0 0 8px;color:#c2187a}
 <p class="sub">Add what they're paying for. They get one link: invoice, tip, pay. 💕</p>
 <div class="card">
 <label>Client first name<input id="nm" autocomplete="off" placeholder="Rose"></label>
+<label>Last name (existing clients)<input id="ln" autocomplete="off" placeholder="Casmer"></label>
+<p class="hint">With first and last name, they skip typing their info and phone. Leave it blank for new clients.</p>
 <label>Invoice #<input id="inv" autocomplete="off" placeholder="023-G1"></label>
 <label>Date<input id="dt" type="date"></label>
 </div>
@@ -63,17 +65,17 @@ h2{font-family:Fredoka;font-size:20px;margin:0 0 8px;color:#c2187a}
   row.querySelectorAll("input").forEach(i=>i.addEventListener("input",make));$("items").appendChild(row);return row};
  const lines=()=>[...$("items").children].map(r=>({n:clean(r.querySelector(".n").value).slice(0,60),p:r2(Number(r.querySelector(".p").value)||0)})).filter(x=>x.n&&x.p);
  const make=()=>{
-  const L=lines(),a=r2(L.reduce((t,x)=>t+x.p,0)),inv=clean($("inv").value).slice(0,40),nm=clean($("nm").value).slice(0,40);
+  const L=lines(),a=r2(L.reduce((t,x)=>t+x.p,0)),inv=clean($("inv").value).slice(0,40),nm=clean($("nm").value).slice(0,40),ln=clean($("ln").value).slice(0,40);
   $("total").textContent=money(a);
   const ok=L.length>0&&a>=1&&a<=5000;["copy","sms","open"].forEach(id=>$(id).setAttribute("aria-disabled",String(!ok)));
   if(!ok){$("out").textContent=L.length&&a>5000?"Total is over $5,000. Split it into two invoices.":"Add a line above 👆";$("msg").hidden=true;return null}
-  const p=new URLSearchParams();if(inv)p.set("inv",inv);if(nm)p.set("name",nm);if($("dt").value)p.set("date",$("dt").value);
+  const p=new URLSearchParams();if(inv)p.set("inv",inv);if(nm)p.set("name",nm);if(nm&&ln)p.set("last",ln);if($("dt").value)p.set("date",$("dt").value);
   p.set("items",L.map(x=>x.n.replace(/[|~]/g," ")+"|"+x.p.toFixed(2)).join("~"));p.set("amount",a.toFixed(2));
   const url=location.origin+"/pay.html?"+p.toString();
   const text=`Hi${nm?" "+nm:""}! 🐾 Here's your Oh Wau, Patitas! invoice${inv?" "+inv:""} for ${money(a)}. Tap to see what it's for, add a tip if you'd like 💕, and pay by card, Zelle, Cash App or PayPal. Thank you for trusting us! ${url}`;
   $("out").textContent=url;$("open").href=url;$("sms").href="sms:?&body="+encodeURIComponent(text);
   $("msg").hidden=false;$("msg").textContent=text;return url};
- ["inv","nm","dt"].forEach(id=>$(id).addEventListener("input",make));
+ ["inv","nm","ln","dt"].forEach(id=>$(id).addEventListener("input",make));
  $("addLine").onclick=()=>{addLine().querySelector(".n").focus()};
  addLine();
  $("copy").onclick=async()=>{const u=make();if(!u)return;try{await navigator.clipboard.writeText(u);$("copy").textContent="Copied! ✓"}catch(e){$("copy").textContent="Press and hold the link to copy"}setTimeout(()=>$("copy").textContent="Copy link",2000)};
