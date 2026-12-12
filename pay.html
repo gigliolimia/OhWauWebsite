@@ -84,7 +84,7 @@ document.getElementById('cz').addEventListener('click',async e=>{
  const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
  const r2=n=>Math.round(n*100)/100,STATIC="https://buy.stripe.com/3cIbJ0bnVdCYf5UaIyfMA00";
  const a0=Number(q.get("amount")),inv0=(q.get("inv")||"").slice(0,40),nm0=(q.get("name")||"").slice(0,60),ln0=(q.get("last")||"").slice(0,40),ph0=(q.get("phone")||"").slice(0,20);
- if(a0>0){$("cAmt").value=r2(a0).toFixed(2);$("cAmt").readOnly=true;const w=document.querySelector(".wrap"),cb=$("cardBox");w.insertBefore(cb,$("paidOk").nextSibling);$("cashBtn").href="https://cash.app/$ilorita/"+r2(a0).toFixed(2);
+ if(a0>0){$("cAmt").value=r2(a0).toFixed(2);$("cAmt").readOnly=true;const w=document.querySelector(".wrap"),cb=$("cardBox");w.insertBefore(cb,$("infoBox").nextSibling);$("cashBtn").href="https://cash.app/$ilorita/"+r2(a0).toFixed(2);
   const d=$("due");d.hidden=false;d.innerHTML="Amount due / Monto a pagar<br><b></b>"+(inv0?"<br><span class=small></span>":"");
   d.querySelector("b").textContent=money(a0);if(inv0)d.querySelector("span").textContent="Invoice / Factura "+inv0}
  if(inv0)$("cInv").value=inv0;if(nm0)$("cFirst").value=nm0;if(ln0)$("cLast").value=ln0;if(ph0)$("cPhone").value=ph0;
