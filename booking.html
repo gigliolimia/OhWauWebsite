@@ -401,7 +401,7 @@ function wire(){
  if(!/board/i.test(B.service||"")){const sb=$("#secBring");if(sb)sb.remove()}/* packing list is for boarding only */
  const cz=$("#cz");if(cz)cz.onclick=async()=>{try{await navigator.clipboard.writeText(ZELLE);cz.textContent=t("copied")}catch(e){cz.textContent=ZELLE}};
  $("#magic").onclick=()=>fx&&fx.play();
- const logPay=(m,extra)=>{try{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:B.code,client:B.client,invoice:B.invoiceNumber,method:m,total:money(DUE()),tip:money(TIP),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
+ const logPay=(m,extra)=>{try{fetch("/",{method:"POST",keepalive:true,headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:B.code,client:B.client,invoice:B.invoiceNumber,method:m,total:money(DUE()),tip:money(TIP),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
  document.querySelectorAll("[data-pm]").forEach(btn=>btn.onclick=()=>{const k=btn.dataset.pm;
   document.querySelectorAll("[data-pm]").forEach(x=>{const on=x===btn;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});
   $("#pmBox").hidden=false;document.querySelectorAll("[data-box]").forEach(x=>x.hidden=x.dataset.box!==k);
@@ -477,7 +477,7 @@ function sigPad(){
    phone:v("#fPhone"),email:$("#fEmail")?v("#fEmail"):"",address:$("#fAddr")?v("#fAddr"):"",emergency_contact:v("#fEmergName")+" – "+v("#fEmergPhone"),vet:v("#fVet"),food:v("#fFood"),meds:v("#fMeds"),behavior:v("#fBeh"),
    vet_limit:"not asked",photo_optout:$("#fPhoto").checked?"YES, do not share photos or comments":"no",client_notes:v("#fNotes"),extra_care:$("#fExtra")&&$("#fExtra").checked?"YES, add Extra Care $10/night":"no",agreed_sections:"Checked box: read and agreed to full Service Agreement (version "+(TERMS===window.OWP_TERMS_GROOM?"grooming "+window.OWP_GROOM_VERSION:window.OWP_AGREEMENT_VERSION)+", "+L+"). Sections: "+TERMS.en.map(x=>x[0]).join(" | "),signed_name:B.client,signed_at:at,signature:sig};
   try{
-   const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()});
+   const r=await fetch("/",{method:"POST",keepalive:true,headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()});
    if(!r.ok)throw new Error(r.status);
    saved={name:data.signed_name,at,sig};try{localStorage.setItem(KEY(),JSON.stringify(saved))}catch(e){}
    window.__pg="secPay";render();
