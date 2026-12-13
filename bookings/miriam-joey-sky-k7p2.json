@@ -9,25 +9,25 @@
   "invoiceNumber": "013-B1",
   "sentOn": "2026-12-04T21:20-05:00",
   "stayStart": "2026-12-13",
-  "stayEnd": "2026-12-15",
+  "stayEnd": "2026-12-16",
   "dueText": "Sun, Dec 13, 2026 at 12 PM (at drop-off)",
   "items": [
     {
-      "name": "Joey 12/13–15",
-      "n": 2,
-      "qty": "2 nights",
+      "name": "Joey 12/13–16",
+      "n": 3,
+      "qty": "3 nights",
       "unit": 20,
-      "total": 40
+      "total": 60
     },
     {
-      "name": "Sky 12/13–15",
-      "n": 2,
-      "qty": "2 nights",
+      "name": "Sky 12/13–16",
+      "n": 3,
+      "qty": "3 nights",
       "unit": 20,
-      "total": 40
+      "total": 60
     },
     {
-      "name": "🚐 Ride 12/15",
+      "name": "Ride home 12/16",
       "n": 1,
       "qty": "1",
       "unit": 30,
@@ -35,9 +35,8 @@
     }
   ],
   "discount": 0,
-  "total": 110,
+  "total": 150,
   "note": "",
-  "cardLink": "https://buy.stripe.com/7sY8wOeA77eA7Ds17YfMA03",
   "pawsEarned": 2,
   "paws": [
     {
@@ -46,7 +45,7 @@
     },
     {
       "label": "Boarding for Joey & Sky",
-      "date": "Dec 13–15, 2026"
+      "date": "Dec 13–16, 2026"
     }
   ],
   "prefill": {
@@ -63,7 +62,7 @@
   "transport": true,
   "schedule": [
     {
-      "icon": "🐾",
+      "icon": "",
       "label": {
         "en": "Drop-off",
         "es": "Entrega"
@@ -78,7 +77,7 @@
       }
     },
     {
-      "icon": "💳",
+      "icon": "",
       "label": {
         "en": "Payment due",
         "es": "Pago"
@@ -93,14 +92,14 @@
       }
     },
     {
-      "icon": "🚐",
+      "icon": "",
       "label": {
         "en": "Ride home",
         "es": "Regreso a casa"
       },
       "when": {
-        "en": "Tue 12/15 · 12 PM",
-        "es": "mar 15/12 · 12 PM"
+        "en": "Wed 12/16 · 12 PM",
+        "es": "mié 16/12 · 12 PM"
       },
       "detail": {
         "en": "We bring them to your house in Palm City",
