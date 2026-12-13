@@ -1,0 +1,81 @@
+{
+  "code": "amanda-ducksauce-5141",
+  "status": "pending",
+  "client": "Amanda",
+  "firstName": "Amanda",
+  "pets": "Duck Sauce",
+  "petType": "cat",
+  "service": "Cat check-in visit",
+  "invoiceNumber": "025-V3",
+  "internalNumber": "OWP-2026-1213",
+  "sentOn": "2026-12-13",
+  "serviceDate": "2026-12-15",
+  "stayStart": "2026-12-15",
+  "stayEnd": "2026-12-15",
+  "stayText": "Tue, Dec 15, 2026",
+  "dueText": "Before the visit, Tue 12/15",
+  "items": [
+    {
+      "name": "20-min cat check-in (Tue 12/15, 4:30 – 5 PM)",
+      "n": 1,
+      "qty": "1",
+      "unit": 9.0,
+      "total": 9.0
+    }
+  ],
+  "discount": 0,
+  "total": 9.0,
+  "note": "",
+  "pawsEarned": 1,
+  "paws": [
+    {
+      "label": "Check-in for Duck Sauce",
+      "date": "Dec 15, 2026"
+    }
+  ],
+  "prefill": {
+    "phone": "",
+    "address": "",
+    "emergency": "",
+    "vet": "",
+    "food": "",
+    "meds": "",
+    "behavior": "",
+    "vetLimit": "",
+    "email": ""
+  },
+  "transport": false,
+  "schedule": [
+    {
+      "icon": "",
+      "label": {
+        "en": "Tue 12/15",
+        "es": "mar 15/12"
+      },
+      "when": {
+        "en": "Arrive 4:30 – 5 PM",
+        "es": "Llegada 4:30 – 5 PM"
+      },
+      "detail": {
+        "en": "20-min check-in for Duck Sauce",
+        "es": "Visita de 20 min para Duck Sauce"
+      }
+    },
+    {
+      "icon": "",
+      "label": {
+        "en": "Pay by",
+        "es": "Pagar antes de"
+      },
+      "when": {
+        "en": "Tue 12/15",
+        "es": "mar 15/12"
+      },
+      "detail": {
+        "en": "Before the visit",
+        "es": "Antes de la visita"
+      }
+    }
+  ],
+  "locked": false
+}

@@ -243,6 +243,8 @@ label.f{font-size:16px}
 </style>
 <script src="js/agreement.js?v=4"></script>
 <script src="js/agreement-groom.js?v=1"></script>
+<script src="js/agreement-walk.js?v=1"></script>
+<script src="js/agreement-visit.js?v=1"></script>
 <!-- Netlify Forms: this hidden copy lets Netlify find the form at deploy time -->
 <form name="payment-choice" data-netlify="true" hidden><input name="booking"><input name="client"><input name="invoice"><input name="method"><input name="total"><input name="at"><input name="step"><input name="cash_total"><input name="tip"><input name="phone"></form>
 <form name="booking-agreement" data-netlify="true" netlify-honeypot="bot-field" hidden>
@@ -272,7 +274,7 @@ const T={
  payLead:"Once your payment is confirmed, we'll text you all the details!",howPay:"How would you like to pay?",cashName:"Cash",save5:"Save 5%",cashTotal:"Your cash total:",cashSub:"We'll send you a deposit invoice. Pay the rest in cash when we see you.",cashPick:"I'll pay cash",cashOk:"Got it! We'll text you your deposit invoice soon.",
  card:"Credit or debit card",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pay by card",cardSoon:"Card link coming soon: text us",
  zelleSub:"Send to "+ZELLE,copy:"Copy Zelle email",copied:"Copied!",cashSend:"Send",cashTo:"to",cashCopied:"We copy the amount for you. If Cash App doesn't fill it in, tap the amount and paste it.",cashBtn:"Pay with Cash App",ppBtn:"Pay with PayPal",
- signLead:"4 quick steps, about 2 minutes.",signLeadG:"2 quick steps, about 1 minute.",agreeTick:"I have read and agree to this part",wsteps:["Emergency contact","Your pet","Your choices","Read & sign"],next:"Next",back:"Back",needStep:"Please fill in the starred boxes.",payFirst:"Please pay to finish your booking. Once you pay, you can move on.",phoneBad:"Please enter a 10-digit phone number, like (772) 775-5227.",docLead:"Please scroll through and read our Service Agreement.",docTitle:"Oh Wau, Patitas! Service Agreement",docOpen:"Open the full agreement on our website",consentNote:"By tapping \"I agree & sign\", you agree to all 7 parts of our Service Agreement. This tap is your electronic signature.",agreeAll:"By checking this box and tapping \"I agree & sign\", I confirm that I have read, understand and agree to the Oh Wau, Patitas! Service Agreement, and that this is my electronic signature.",
+ signLead:"4 quick steps, about 2 minutes.",signLeadG:"2 quick steps, about 1 minute.",signLead1:"1 quick step: read and sign.",againLead:"Welcome back! You already signed our {doc} on {date}. Just tick the box to keep going.",againTick:"I agree to the Paw Promise I signed on {date}, and that it covers this booking too.",reread:"Read it again",docW:"Oh Wau, Patitas! Dog Walking Agreement",docV:"Oh Wau, Patitas! Pet Visit Agreement",cashSubS:"Pay in cash when we see you, before or at the first visit.",cashOkS:"Got it! Please have the cash ready when we see you.",paidOkS:"Payment received! Thank you, see you soon.",agreeTick:"I have read and agree to this part",wsteps:["Emergency contact","Your pet","Your choices","Read & sign"],next:"Next",back:"Back",needStep:"Please fill in the starred boxes.",payFirst:"Please pay to finish your booking. Once you pay, you can move on.",phoneBad:"Please enter a 10-digit phone number, like (772) 775-5227.",docLead:"Please scroll through and read our Service Agreement.",docTitle:"Oh Wau, Patitas! Service Agreement",docOpen:"Open the full agreement on our website",consentNote:"By tapping \"I agree & sign\", you agree to all 7 parts of our Service Agreement. This tap is your electronic signature.",agreeAll:"By checking this box and tapping \"I agree & sign\", I confirm that I have read, understand and agree to the Oh Wau, Patitas! Service Agreement, and that this is my electronic signature.",
  info:"Your pet's info",phone:"Phone",email:"Email",addr:"Home address (for drop-off)",emerg:"Emergency contact (name and phone)",emName:"Name",emPhone:"Phone",vet:"Your vet (name and phone)",noVet:"I don't have a vet",food:"Food: brand, amount, times",meds:"Medicines: name, dose, times (or none)",beh:"Anything we should know? Fears, habits, ever bitten?",
  vetlim:"If we can't reach you, OK to spend on vet care up to $",photo:"Please don't share photos of my pets or my comments online",notes:"Notes for us (optional)",notesPh:"Anything else we should know? Routines, nicknames, favorite spots for belly rubs...",extra:"Add Extra Care: +$10/night for more one-on-one time, extra potty breaks and cuddles (we'll add it to your invoice)",
  signName:"Type your full name",sigHere:"Sign here with your finger or mouse",clear:"Clear",submit:"I agree & sign",submitG:"I agree",sending:"Sending…",
@@ -287,7 +289,7 @@ const T={
   payLead:"Cuando confirmemos su pago, le enviaremos todos los detalles.",howPay:"¿Cómo le gustaría pagar?",cashName:"Efectivo",save5:"Ahorre 5%",cashTotal:"Su total en efectivo:",cashSub:"Le enviaremos una factura de depósito. Pague el resto en efectivo cuando nos veamos.",cashPick:"Pagaré en efectivo",cashOk:"¡Listo! Pronto le enviaremos su factura de depósito.",
   card:"Tarjeta de crédito o débito",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pagar con tarjeta",cardSoon:"Enlace de tarjeta pronto: escríbanos",
   zelleSub:"Envíe a "+ZELLE,copy:"Copiar correo de Zelle",copied:"¡Copiado! ✓",cashSend:"Envíe",cashTo:"a",cashCopied:"Copiamos el monto por usted. Si Cash App no lo llena, toque el monto y péguelo.",cashBtn:"Pagar con Cash App",ppBtn:"Pagar con PayPal",
-  signLead:"4 pasos rápidos, unos 2 minutos.",signLeadG:"2 pasos rápidos, como 1 minuto.",agreeTick:"Leí y acepto esta parte",wsteps:["Contacto de emergencia","Su mascota","Sus opciones","Leer y firmar"],next:"Siguiente",back:"Atrás",needStep:"Complete las casillas con estrella.",payFirst:"Por favor pague para terminar su reserva. Después de pagar, puede seguir.",phoneBad:"Escriba un número de teléfono de 10 dígitos, como (772) 775-5227.",docLead:"Por favor deslice y lea nuestro Acuerdo de servicio.",docTitle:"Acuerdo de servicio de Oh Wau, Patitas!",docOpen:"Abrir el acuerdo completo en nuestra página web",consentNote:"Al tocar \"Acepto y firmo\", acepta las 7 partes de nuestro Acuerdo de servicio. Este toque es su firma electrónica.",agreeAll:"Al marcar esta casilla y tocar \"Acepto y firmo\", confirmo que leí, entiendo y acepto el Acuerdo de servicio de Oh Wau, Patitas!, y que esta es mi firma electrónica.",
+  signLead:"4 pasos rápidos, unos 2 minutos.",signLeadG:"2 pasos rápidos, como 1 minuto.",signLead1:"1 paso rápido: leer y firmar.",againLead:"¡Qué gusto verle otra vez! Ya firmó nuestro {doc} el {date}. Solo marque la casilla para seguir.",againTick:"Acepto la Promesa de patitas que firmé el {date}, y que también cubre esta reserva.",reread:"Leerlo otra vez",docW:"Acuerdo de paseos de Oh Wau, Patitas!",docV:"Acuerdo de visitas de Oh Wau, Patitas!",cashSubS:"Pague en efectivo cuando nos veamos, antes o en la primera visita.",cashOkS:"¡Listo! Por favor tenga el efectivo listo cuando nos veamos.",paidOkS:"¡Pago recibido! Gracias, nos vemos pronto.",agreeTick:"Leí y acepto esta parte",wsteps:["Contacto de emergencia","Su mascota","Sus opciones","Leer y firmar"],next:"Siguiente",back:"Atrás",needStep:"Complete las casillas con estrella.",payFirst:"Por favor pague para terminar su reserva. Después de pagar, puede seguir.",phoneBad:"Escriba un número de teléfono de 10 dígitos, como (772) 775-5227.",docLead:"Por favor deslice y lea nuestro Acuerdo de servicio.",docTitle:"Acuerdo de servicio de Oh Wau, Patitas!",docOpen:"Abrir el acuerdo completo en nuestra página web",consentNote:"Al tocar \"Acepto y firmo\", acepta las 7 partes de nuestro Acuerdo de servicio. Este toque es su firma electrónica.",agreeAll:"Al marcar esta casilla y tocar \"Acepto y firmo\", confirmo que leí, entiendo y acepto el Acuerdo de servicio de Oh Wau, Patitas!, y que esta es mi firma electrónica.",
   info:"Información de su mascota",phone:"Teléfono",email:"Correo",addr:"Dirección (para la entrega)",emerg:"Contacto de emergencia (nombre y teléfono)",emName:"Nombre",emPhone:"Teléfono",vet:"Su veterinario (nombre y teléfono)",noVet:"No tengo veterinario",food:"Comida: marca, cantidad, horario",meds:"Medicinas: nombre, dosis, horario (o ninguna)",beh:"¿Algo que debamos saber? Miedos, hábitos, ¿ha mordido?",
   vetlim:"Si no le encontramos, puede gastar en veterinario hasta $",photo:"Por favor no compartan fotos de mis mascotas ni mis comentarios",notes:"Notas para nosotros (opcional)",notesPh:"¿Algo más que debamos saber? Rutinas, apodos, dónde le gustan los cariños...",extra:"Agregar Cuidado Extra: +$10/noche por más tiempo uno a uno, más salidas al baño y mimos (lo agregamos a su factura)",
   signName:"Escriba su nombre completo",sigHere:"Firme aquí con su dedo o el mouse",clear:"Borrar",submit:"Acepto y firmo",submitG:"Acepto",sending:"Enviando…",
@@ -296,7 +298,12 @@ const T={
   pawLead:"Cada visita gana una patita. ¡Su 4ª visita tiene 15% de descuento y la 6ª es GRATIS!",magic:"Ver la magia otra vez",paws:"¡patitas selladas!",paw1:"¡patita sellada!",
   revLead:"¿Le encantó? Una reseña rápida en Google ayuda muchísimo a nuestro pequeño negocio de mujeres.",revBtn:"Escribir reseña en Google",
   q:"¿Preguntas? Escriba o llame al",lockedIn:"Firmado",bring:"Qué traer",bringLocked:"Su lista para empacar se abre en cuanto confirmemos su pago.",bringLead:"Empaque esto para {pets} y márquelo al ir terminando. Por favor ponga su nombre en todo.",bringItems:["Algo que huela a casa: una cobija, su camita o una camiseta usada por usted","Su comida para cada día de la estadía, más 1 día extra, en bolsitas diarias con su nombre","Medicinas en su frasco original, con instrucciones por escrito (si toma alguna)","Collar o arnés con placa de identificación y una correa normal (no retráctil)","Sus platos de comida y agua. ¿Se le olvidaron? Se los damos por $5 por estadía.","Su camita. ¿Se le olvidó? Le damos una por $10 por estadía.","Registros de vacunas de rabia, DHPP y Bordetella, si aún no nos los envió","Sus premios favoritos. ¿Se le olvidaron? Se los damos por $3 al día.","Su juguete favorito para morder","Algo que le ayude a relajarse, como premios calmantes o su juguete favorito"],bringDone:"¡Todo listo! ¡Nos vemos pronto!",tipQ:"¿Un premio para sus groomers?",noTip:"Sin propina",otherTip:"Otra",yourTotal:"Su total:",paidOkG:"¡Pago recibido! Gracias. ¡{pets} le agradece su día de spa!",cashSubG:"Pague en efectivo a Laura o Sandra antes de que nos vayamos",cashOkG:"¡Listo! Solo entréguenoslo antes de irnos.",paidOk:"¡Pago recibido! Gracias. Pronto le enviaremos los detalles del hospedaje.",opening:"Abriendo pago seguro…"}};
-let TERMS=window.OWP_TERMS;
+let TERMS=window.OWP_TERMS,MODE={};
+/* Which policy this booking uses, and whether the client already signed this same policy version before (sign-once). */
+function mode(){const sv=B.service||"",G=/groom/i.test(sv)&&!!window.OWP_TERMS_GROOM,WK=!G&&/walk/i.test(sv)&&!!window.OWP_TERMS_WALK,VS=!G&&!WK&&/visit|check-?in|drop-?in/i.test(sv)&&!!window.OWP_TERMS_VISIT;
+ const key=WK?"walk":VS?"visit":G?"groom":"general",ver=WK?window.OWP_WALK_VERSION:VS?window.OWP_VISIT_VERSION:G?window.OWP_GROOM_VERSION:window.OWP_AGREEMENT_VERSION,sb=B.signedBefore||null;
+ MODE={G,WK,VS,ONE:WK||VS,key,ver,again:!!(sb&&sb.policy===key&&sb.version===ver),sb};
+ TERMS=WK?window.OWP_TERMS_WALK:VS?window.OWP_TERMS_VISIT:G?window.OWP_TERMS_GROOM:window.OWP_TERMS;return MODE}
 const t=k=>T[L][k];
 const KEY=()=>"owp-signed-"+(B&&B.code)+(B&&B.signVer?"-v"+B.signVer:"");
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY()))}catch(e){}
@@ -311,8 +318,10 @@ function steps(){
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-opt]");if(!b||!B||!B.options)return;try{localStorage.setItem("owp-opt-"+B.code,b.dataset.opt)}catch(x){}window.__pg="secQuote";applyOpt();render()});
 function applyOpt(){if(!B.options)return;let i=0;try{i=+localStorage.getItem("owp-opt-"+B.code)||0}catch(e){}if(!B.options[i])i=0;B.optIdx=i;const o=B.options[i];["items","total","stayEnd","note","paws","dueText"].forEach(k=>{if(o[k]!==undefined)B[k]=o[k]})}
 function render(){
- const G=/groom/i.test(B.service||"");
- TERMS=G&&window.OWP_TERMS_GROOM?window.OWP_TERMS_GROOM:window.OWP_TERMS;
+ const {G,ONE,WK,VS}=mode(),AG=MODE.again;
+ const DOCT=WK?t("docW"):VS?t("docV"):t("docTitle");
+ const sbDate=AG?new Date(MODE.sb.on+"T12:00:00").toLocaleDateString(L==="es"?"es-US":"en-US",{month:"short",day:"numeric",year:"numeric"}):"";
+ const DOC=`<div class="docbox" tabindex="0" aria-label="${esc(DOCT)}"><h4>${esc(DOCT)}</h4>${TERMS[L].map((s,i)=>`<h5>${i+1}. ${esc(s[0])}</h5><ul>${s[1].filter(x=>B.transport||!/^(Pet transportation|El transporte)/.test(x)).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("")}</div>`;
  document.documentElement.lang=L;
  $("#title").textContent=t("title");$("#biz").textContent=L==="es"?"OH WAU, PATITAS! · CUIDADO DE MASCOTAS DE MUJERES":"OH WAU, PATITAS! · WOMEN-OWNED PET CARE";$("#lead").textContent=t("lead");$("#lang").textContent=t("lang");
  $("#who").textContent=B.client+" · "+B.pets;
@@ -330,24 +339,28 @@ ${B.options?(saved?`<div class="opt on" style="cursor:default"><span class="dot"
 ${B.schedule?`<p class="qno">${esc(t("invn"))} ${esc(B.invoiceNumber)}</p>`:""}${B.note?`<div class="note">${esc(B.note).replace(/\n/g,"<br>")}</div>`:""}</div></details>
 
 <details class="sec${saved?" done":""}" open id="secSign"><summary><span class="num">2</span><h2>${esc(t("sign"))}</h2>${saved?`<span class="tag">✓ ${esc(t("lockedIn"))}</span>`:""}<span class="chev">›</span></summary><div class="body">
-${saved?signedBlock:`<p style="margin-top:0">${esc(t(G?"signLeadG":"signLead"))}</p>
+${saved?signedBlock:AG?`<p style="margin-top:0">${esc(t("againLead").replace("{doc}",DOCT).replace("{date}",sbDate))}</p>
+<details class="reread"><summary style="cursor:pointer;color:var(--pink-d);font-weight:800;margin:6px 0">${esc(t("reread"))}</summary>${DOC}</details>
+<label class="agree big"><input type="checkbox" id="agAll"> <span>${esc(t("againTick").replace("{date}",sbDate))}</span></label>
+<div class="err" id="err" role="alert"></div>
+<div class="wnav"><button class="btn ghost" type="button" id="wBack">${esc(t("back"))}</button><button class="btn" type="button" id="send">${esc(t("submitG"))}</button></div>`:`<p style="margin-top:0">${esc(t(ONE?"signLead1":G?"signLeadG":"signLead"))}</p>
 <div class="wbar" aria-hidden="true"><div class="wfill" id="wfill"></div></div>
-<div class="wdots" id="wdots">${(G?t("wsteps").slice(2):t("wsteps")).map((n,i)=>`<span data-i="${i}">${i+1}. ${esc(n)}</span>`).join("")}</div>
-<section class="wstep" data-w="0"${G?" data-skip hidden":""}><h3>${esc(t("wsteps")[0])}</h3><div class="fields">
+<div class="wdots" id="wdots">${(ONE?t("wsteps").slice(3):G?t("wsteps").slice(2):t("wsteps")).map((n,i)=>`<span data-i="${i}">${i+1}. ${esc(n)}</span>`).join("")}</div>
+<section class="wstep" data-w="0"${G||ONE?" data-skip hidden":""}><h3>${esc(t("wsteps")[0])}</h3><div class="fields">
 ${(B.prefill||{}).phone?`<input id="fPhone" type="hidden">`:`<label class="f">${esc(t("phone"))} <span class="req">*</span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" data-req data-phone></label>`}
 ${(B.prefill||{}).email?`<input id="fEmail" type="hidden">`:""}
 ${B.transport||/groom|walk|visit/i.test(B.service||"")?((B.prefill||{}).address?`<input id="fAddr" type="hidden">`:`<label class="f full">${esc(t("addr"))} <span class="req">*</span><input id="fAddr" autocomplete="street-address" data-req></label>`):""}
-<label class="f">${esc(t("emName"))} <span class="req">*</span><input id="fEmergName" autocomplete="off" data-req></label>
-<label class="f">${esc(t("emPhone"))} <span class="req">*</span><input id="fEmergPhone" type="tel" inputmode="tel" autocomplete="off" data-req data-phone></label>
+${(B.prefill||{}).emergencyName&&(B.prefill||{}).emergencyPhone?`<input id="fEmergName" type="hidden" value="${esc(B.prefill.emergencyName)}"><input id="fEmergPhone" type="hidden" value="${esc(B.prefill.emergencyPhone)}">`:`<label class="f">${esc(t("emName"))} <span class="req">*</span><input id="fEmergName" autocomplete="off" data-req></label>
+<label class="f">${esc(t("emPhone"))} <span class="req">*</span><input id="fEmergPhone" type="tel" inputmode="tel" autocomplete="off" data-req data-phone></label>`}
 </div></section>
-<section class="wstep" data-w="1"${G?" data-skip":""} hidden><h3>${esc(t("wsteps")[1])}</h3><div class="fields">
+<section class="wstep" data-w="1"${G||ONE?" data-skip":""} hidden><h3>${esc(t("wsteps")[1])}</h3><div class="fields">
 <label class="f full">${esc(t("vet"))} <span class="req">*</span><input id="fVet" data-req></label>
 <label class="agree full noVet"><input type="checkbox" id="fNoVet"> <span>${esc(t("noVet"))}</span></label>
 <label class="f full">${esc(t("food"))}<textarea id="fFood"></textarea></label>
 <label class="f full">${esc(t("meds"))}<textarea id="fMeds"></textarea></label>
 <label class="f full">${esc(t("beh"))}<textarea id="fBeh"></textarea></label>
 </div></section>
-<section class="wstep" data-w="2" hidden><h3>${esc(t("wsteps")[2])}</h3><div class="fields">
+<section class="wstep" data-w="2"${ONE?" data-skip":""} hidden><h3>${esc(t("wsteps")[2])}</h3><div class="fields">
 
 </div>
 <label class="f full" style="display:block;margin:10px 0">${esc(t("notes"))}<textarea id="fNotes" placeholder="${esc(t("notesPh"))}"></textarea></label>
@@ -355,8 +368,8 @@ ${B.transport||/groom|walk|visit/i.test(B.service||"")?((B.prefill||{}).address?
 </section>
 <section class="wstep" data-w="3" hidden><h3>${esc(t("wsteps")[3])}</h3>
 <p style="margin:4px 0 8px">${esc(t("docLead"))}</p>
-<div class="docbox" tabindex="0" aria-label="${esc(t("docTitle"))}"><h4>${esc(t("docTitle"))}</h4>${TERMS[L].map((s,i)=>`<h5>${i+1}. ${esc(s[0])}</h5><ul>${s[1].filter(x=>B.transport||!/^(Pet transportation|El transporte)/.test(x)).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("")}</div>
-${G?"":`<p style="margin:10px 0"><a href="policy.html${L==="es"?"?lang=es":""}" target="_blank" rel="noopener" style="color:var(--pink-d);font-weight:800">${esc(t("docOpen"))}</a></p>`}
+${DOC}
+${G||ONE?"":`<p style="margin:10px 0"><a href="policy.html${L==="es"?"?lang=es":""}" target="_blank" rel="noopener" style="color:var(--pink-d);font-weight:800">${esc(t("docOpen"))}</a></p>`}
 <label class="agree big"><input type="checkbox" id="agAll"> <span>${esc(t("agreeAll").split(t("submit")).join(t("submitG")))}</span></label>
 </section>
 <div class="err" id="err" role="alert"></div>
@@ -364,7 +377,7 @@ ${G?"":`<p style="margin:10px 0"><a href="policy.html${L==="es"?"?lang=es":""}" 
 </div></details>
 
 <details class="sec" open id="secPay"><summary><span class="num">3</span><h2>${esc(t("pay"))} <span class="paytot">${money(DUE())}</span></h2><span class="chev">›</span></summary><div class="body">
-${PAID||B.status==="paid"?`<div class="signed" style="margin-bottom:12px">${esc(G?t("paidOkG").replace("{pets}",B.pets):t("paidOk"))}</div>`:""}${G?"":`<p style="margin-top:0">${esc(t("payLead"))}</p>`}
+${PAID||B.status==="paid"?`<div class="signed" style="margin-bottom:12px">${esc(G?t("paidOkG").replace("{pets}",B.pets):t(/board/i.test(B.service||"")?"paidOk":"paidOkS"))}</div>`:""}${G?"":`<p style="margin-top:0">${esc(t("payLead"))}</p>`}
 ${G&&!(PAID||B.status==="paid")?(()=>{const base=r2(B.total+(B.depositPaid||0));const pc=[15,20,25].map(p=>[String(p),p+"%",r2(base*p/100)]);return `<div class="tipbox"><h3>${esc(t("tipQ").replace("{pets}",B.pets))}</h3><div class="tips">${pc.map(([k,l,a])=>`<button type="button" class="tipb${TIPSEL===k?" on":""}" data-tip="${k}" data-amt="${a}">${l}<small>${money(a)}</small></button>`).join("")}<button type="button" class="tipb${TIPSEL==="custom"?" on":""}" data-tip="custom" style="font-size:22px">${esc(t("otherTip"))}</button><button type="button" class="tipb no${TIPSEL==="0"?" on":""}" data-tip="0" data-amt="0">${esc(t("noTip"))}</button></div><label class="tipc" id="tipC"${TIPSEL==="custom"?"":" hidden"}>$<input id="tipIn" type="number" min="0" step="1" inputmode="decimal" value="${TIPSEL==="custom"&&TIP?TIP:""}"></label><p class="tiptot">${esc(t("yourTotal"))} <b class="paytot">${money(DUE())}</b></p></div>`})():""}
 <p class="optlead">${esc(t("howPay"))}</p>
 <div class="pms" role="radiogroup">
@@ -375,7 +388,7 @@ ${[["card",'<svg width="22" height="15" viewBox="0 0 26 18" aria-hidden="true"><
 <div data-box="zelle" hidden><p>${esc(t("zelleSub"))}<br><b>OH WAU PATITAS LLC</b></p><button class="btn" type="button" id="cz">${esc(t("copy"))}</button></div>
 <div data-box="cashapp" hidden><p>${esc(t("cashSend"))} <b class="paytot">${money(DUE())}</b> ${esc(t("cashTo"))} <b>$ilorita</b><br><small>${esc(t("cashCopied"))}</small></p><a class="btn" id="cashAppBtn" href="https://cash.app/$ilorita/${DUE().toFixed(2)}" rel="noopener">${esc(t("cashBtn"))} <span class="paytot">${money(DUE())}</span></a></div>
 <div data-box="paypal" hidden><p>Oh Wau, Patitas!</p><a class="btn" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2" target="_blank" rel="noopener">${esc(t("ppBtn"))}</a></div>
-<div data-box="cash" hidden><p class="cashtot">${esc(t("cashTotal"))} <b id="cashDue">${money(CASHDUE())}</b> <s class="paytot">${money(DUE())}</s></p><p>${esc(t(G&&B.depositPaid?"cashSubG":"cashSub"))}</p><button class="btn" type="button" id="payCash">${esc(t("cashPick"))}</button><p class="cashok" id="cashOk" hidden>${esc(t(G&&B.depositPaid?"cashOkG":"cashOk"))}</p></div>
+<div data-box="cash" hidden><p class="cashtot">${esc(t("cashTotal"))} <b id="cashDue">${money(CASHDUE())}</b> <s class="paytot">${money(DUE())}</s></p><p>${esc(t(G&&B.depositPaid?"cashSubG":ONE?"cashSubS":"cashSub"))}</p><button class="btn" type="button" id="payCash">${esc(t("cashPick"))}</button><p class="cashok" id="cashOk" hidden>${esc(t(G&&B.depositPaid?"cashOkG":ONE?"cashOkS":"cashOk"))}</p></div>
 </div><p class="payhint" id="payFirst" style="font-weight:800;color:var(--pink-d)">${esc(t("payFirst"))}</p><p class="payhint">${esc(t("q"))} (772) 775-5227</p></div></details>
 
 <details class="sec${PAID||B.status==="paid"?"":" locked"}" open id="secBring"><summary><span class="num">4</span><h2>${esc(t("bring"))}</h2><span class="chev">›</span></summary><div class="body">
@@ -457,6 +470,7 @@ function pages(){
 }
 
 function sigPad(){
+ if(MODE.again){$("#wBack").onclick=()=>{const pb=$("#pBack");pb.hidden=false;pb.click()};$("#send").onclick=sendSign;return}
  let W=0;const steps=[...document.querySelectorAll(".wstep:not([data-skip])")],dots=[...document.querySelectorAll("#wdots span")];
  const show=(n,sc)=>{W=n;steps.forEach((el,i)=>el.hidden=i!==n);dots.forEach((d,i)=>{d.className=i===n?"on":i<n?"ok":"";d.hidden=i>n});
   $("#wfill").style.width=((n+1)/steps.length*100)+"%";
@@ -468,21 +482,22 @@ function sigPad(){
   if(miss.length){$("#err").textContent=miss.some(i=>i.value.trim()&&badPh(i))?t("phoneBad"):t("needStep");miss[0].focus();return}show(W+1,1)};
  $("#wBack").onclick=()=>{if(W===0){const pb=$("#pBack");pb.hidden=false;pb.click();return}show(W-1,1)};
  show(window.__wStep||0);window.__wStep=0;
- $("#send").onclick=async()=>{
-  const v=id=>$(id).value.trim();
+ $("#send").onclick=sendSign;
+}
+async function sendSign(){
+  const v=id=>{const e=$(id);return e?e.value.trim():""};const AG=MODE.again,sb=MODE.sb||{};
   if(!$("#agAll").checked){$("#err").textContent=t("needAll");return}
   $("#err").textContent="";const btn=$("#send");btn.disabled=true;btn.textContent=t("sending");
-  const at=new Date().toISOString(),sig="Consent button tapped ("+L+") · "+navigator.userAgent;
+  const at=new Date().toISOString(),sig=(AG?"Returning-client consent box checked (":"Consent button tapped (")+L+") · "+navigator.userAgent;
   const data={"form-name":"booking-agreement","bot-field":"",booking:B.code,invoice:B.invoiceNumber,client:B.client,pets:B.pets,total:money(B.total),chosen_option:B.options?(B.options[B.optIdx].label.en+" – "+money(B.total)):"",
    phone:v("#fPhone"),email:$("#fEmail")?v("#fEmail"):"",address:$("#fAddr")?v("#fAddr"):"",emergency_contact:v("#fEmergName")+" – "+v("#fEmergPhone"),vet:v("#fVet"),food:v("#fFood"),meds:v("#fMeds"),behavior:v("#fBeh"),
-   vet_limit:"not asked",photo_optout:$("#fPhoto").checked?"YES, do not share photos or comments":"no",client_notes:v("#fNotes"),extra_care:$("#fExtra")&&$("#fExtra").checked?"YES, add Extra Care $10/night":"no",agreed_sections:"Checked box: read and agreed to full Service Agreement (version "+(TERMS===window.OWP_TERMS_GROOM?"grooming "+window.OWP_GROOM_VERSION:window.OWP_AGREEMENT_VERSION)+", "+L+"). Sections: "+TERMS.en.map(x=>x[0]).join(" | "),signed_name:B.client,signed_at:at,signature:sig};
+   vet_limit:"not asked",photo_optout:$("#fPhoto")&&$("#fPhoto").checked?"YES, do not share photos or comments":"no",client_notes:v("#fNotes"),extra_care:$("#fExtra")&&$("#fExtra").checked?"YES, add Extra Care $10/night":"no",agreed_sections:(AG?"RETURNING CLIENT: checked box \"I agree to the Paw Promise I signed\" (first signed "+(sb.on||"?")+(sb.code?", booking "+sb.code:"")+"); "+MODE.key+" policy version "+MODE.ver+", "+L+". Same agreement now covers this booking. Sections: ":"Checked box: read and agreed to full "+MODE.key+" agreement (version "+MODE.ver+", "+L+"). Sections: ")+TERMS.en.map(x=>x[0]).join(" | "),signed_name:B.client,signed_at:at,signature:sig};
   try{
    const r=await fetch("/",{method:"POST",keepalive:true,headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(data).toString()});
    if(!r.ok)throw new Error(r.status);
    saved={name:data.signed_name,at,sig};try{localStorage.setItem(KEY(),JSON.stringify(saved))}catch(e){}
    window.__pg="secPay";render();
   }catch(e){$("#err").textContent=t("fail");btn.disabled=false;btn.textContent=t("submitG")}
- };
 }
 
 function pawFx(){
