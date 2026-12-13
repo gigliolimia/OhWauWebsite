@@ -1,33 +1,34 @@
 {
   "code": "miriam-joey-sky-k7p2",
   "status": "pending",
+  "lang": "es",
   "client": "Myriam Harter",
   "firstName": "Myriam",
-  "pets": "Joey & Sky",
+  "pets": "Joey y Sky",
   "petType": "dogs",
   "service": "Boarding",
   "invoiceNumber": "013-B1",
   "sentOn": "2026-12-04T21:20-05:00",
   "stayStart": "2026-12-13",
   "stayEnd": "2026-12-16",
-  "dueText": "Sun, Dec 13, 2026 at 12 PM (at drop-off)",
+  "dueText": "dom 13 dic 2026 a las 12 PM (en la entrega)",
   "items": [
     {
-      "name": "Joey 12/13–16",
+      "name": "Joey 13/12–16/12",
       "n": 3,
-      "qty": "3 nights",
+      "qty": "3 noches",
       "unit": 20,
       "total": 60
     },
     {
-      "name": "Sky 12/13–16",
+      "name": "Sky 13/12–16/12",
       "n": 3,
-      "qty": "3 nights",
+      "qty": "3 noches",
       "unit": 20,
       "total": 60
     },
     {
-      "name": "Ride home 12/16",
+      "name": "Regreso a casa 16/12",
       "n": 1,
       "qty": "1",
       "unit": 30,
@@ -40,12 +41,12 @@
   "pawsEarned": 2,
   "paws": [
     {
-      "label": "Full groom for Joey & Sky",
-      "date": "Nov 19, 2026"
+      "label": "Arreglo completo para Joey y Sky",
+      "date": "19 nov 2026"
     },
     {
-      "label": "Boarding for Joey & Sky",
-      "date": "Dec 13–16, 2026"
+      "label": "Hospedaje para Joey y Sky",
+      "date": "13–16 dic 2026"
     }
   ],
   "prefill": {
