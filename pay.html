@@ -64,7 +64,7 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
 <div class="inv" id="invBox" hidden>
  <div class="invhead"><div><h2>Invoice</h2><div class="biz">OH WAU, PATITAS! · WOMEN-OWNED PET CARE</div></div><div class="no" id="invNo"></div></div>
  <div class="invbody"><p class="billto" id="billTo"></p><table><tbody id="invRows"></tbody></table>
- <p class="gracias">¡Gracias por confiar en nosotros! 💖</p></div>
+ <p class="gracias">Thank you for trusting us! 💖<br>¡Gracias por confiar en nosotros! 💖</p></div>
 </div>
 
 <!-- 2. Tip -->
@@ -75,24 +75,7 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
  <div class="grand"><span>Total to pay<br><small class="small">Total a pagar</small></span><b id="grand">$0.00</b></div>
 </div>
 
-<!-- Your info -->
-<div class="card white" id="infoBox"><span class="step" id="infoStep" hidden>Step 2 · Paso 2</span><h2 class="pink">Your info / Su información</h2><p class="small">So we know who paid. / Para saber quién pagó.</p>
-<div class="two"><label class="fl">First name / Nombre<input id="cFirst" maxlength="40" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"></label>
-<label class="fl">Last name / Apellido<input id="cLast" maxlength="40" autocomplete="family-name" autocapitalize="words" enterkeyhint="next"></label></div>
-<label class="fl">Phone / Teléfono<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(772) 555-1234" enterkeyhint="done"></label></div>
-
-<p id="payingAs" hidden style="margin:4px 4px 12px;text-align:center;font-weight:700">Paying as <b id="payingName"></b> 💕 · <a href="#" id="notMe" style="color:#c2187a">Not you? / ¿No es usted?</a></p>
-<p id="payStep" hidden style="margin:4px 4px 10px"><span class="step" id="payStepNo">Step 3 · Paso 3</span> <b>Pick how to pay / Elija cómo pagar</b></p>
-
-<div class="card card-pay" id="cardBox"><div class="row"><div class="badge">💳</div><div><h2>Card / Tarjeta</h2><p class="small">Visa, Mastercard, Amex, Apple Pay. Secure checkout by Stripe.<br><i>Pago seguro con tarjeta por Stripe.</i></p></div></div>
-<div id="freeAmt">
-<label class="fl">Amount to pay / Monto a pagar ($)<input id="cAmt" type="number" min="1" max="5000" step="0.01" inputmode="decimal" placeholder="0.00"></label>
-<label class="fl">Invoice or quote # (optional) / Factura # (opcional)<input id="cInv" maxlength="40" autocomplete="off"></label>
-<div class="fl">Add a tip? / ¿Agregar propina?</div>
-<div class="tips" id="tips2"><button type="button" class="tip on" data-p="0">No tip</button><button type="button" class="tip" data-p="15">15%</button><button type="button" class="tip" data-p="20">20%</button><button type="button" class="tip" data-p="25">25%</button></div>
-</div>
-<button class="btn" type="button" id="cPay">Pay by card / Pagar con tarjeta</button>
-<p class="cerr" id="cErr" role="alert"></p></div>
+<p id="payStep" hidden style="margin:4px 4px 10px"><span class="step" id="payStepNo">Step 2 · Paso 2</span> <b>Pick how to pay / Elija cómo pagar</b></p>
 
 <div class="card zelle"><div class="row"><div class="badge">Z</div><div><h2>Zelle</h2><p class="small">Open your bank app → Zelle → send to:<br><i>Abra su banco → Zelle → envíe a:</i></p></div></div>
 <div class="email">ohwaupatitas@hotmail.com<br><span class="small">OH WAU PATITAS LLC</span></div>
@@ -106,6 +89,16 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
 <div class="card pp"><div class="row"><div class="badge">P</div><div><h2>PayPal</h2><p class="small">Tap below / Toque abajo</p></div></div>
 <p class="amtline" data-amt hidden>Send / Envíe <b></b></p>
 <a class="btn" id="ppBtn" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2">Pay with PayPal</a></div>
+
+<div class="card card-pay" id="cardBox"><div class="row"><div class="badge">💳</div><div><h2>Card / Tarjeta</h2><p class="small">Visa, Mastercard, Amex, Apple Pay. Secure checkout by Stripe.<br><i>Pago seguro con tarjeta por Stripe.</i></p></div></div>
+<div id="freeAmt">
+<label class="fl">Amount to pay / Monto a pagar ($)<input id="cAmt" type="number" min="1" max="5000" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+<label class="fl">Invoice or quote # (optional) / Factura # (opcional)<input id="cInv" maxlength="40" autocomplete="off"></label>
+<div class="fl">Add a tip? / ¿Agregar propina?</div>
+<div class="tips" id="tips2"><button type="button" class="tip on" data-p="0">No tip</button><button type="button" class="tip" data-p="15">15%</button><button type="button" class="tip" data-p="20">20%</button><button type="button" class="tip" data-p="25">25%</button></div>
+</div>
+<button class="btn" type="button" id="cPay">Pay by card / Pagar con tarjeta</button>
+<p class="cerr" id="cErr" role="alert"></p></div>
 
 <div class="thanks" id="thanksBottom" hidden></div>
 
@@ -123,13 +116,8 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
  let items=(q.get("items")||"").split("~").map(x=>{const i=x.lastIndexOf("|");return i<1?null:{n:clean(x.slice(0,i),60),p:r2(Number(x.slice(i+1)))}}).filter(x=>x&&x.n&&Number.isFinite(x.p)).slice(0,12);
  const inv0=clean(q.get("inv"),40),nm0=clean(q.get("name"),40),ln0=clean(q.get("last"),40),ph0=clean(q.get("phone"),20),dt0=clean(q.get("date"),10),a0=r2(Number(q.get("amount"))||0);
  if(!items.length&&a0>0)items=[{n:inv0?"Pet care · invoice "+inv0:"Pet care",p:a0}];
- const BASE=r2(items.reduce((s,x)=>s+x.p,0)),INV=items.length>0&&BASE>=1&&BASE<=5000,PAID=q.get("paid")==="1",KNOWN=INV&&!!nm0&&!!ln0;
- const fullName=()=>($("cFirst").value.trim()+" "+$("cLast").value.trim()).trim(),digits=()=>$("cPhone").value.replace(/\D/g,"");
- // payer info: link first, then what this phone remembers
- if(nm0)$("cFirst").value=nm0;if(ln0)$("cLast").value=ln0;if(ph0)$("cPhone").value=ph0;
- try{const sv=JSON.parse(localStorage.getItem("owp-payer")||"{}");if(!$("cFirst").value&&sv.f)$("cFirst").value=sv.f;if(!$("cLast").value&&sv.l)$("cLast").value=sv.l;if(!$("cPhone").value&&sv.p)$("cPhone").value=sv.p}catch(e){}
- const remember=()=>{try{localStorage.setItem("owp-payer",JSON.stringify({f:$("cFirst").value.trim(),l:$("cLast").value.trim(),p:$("cPhone").value.trim()}))}catch(e){}};
- $("cPhone").addEventListener("input",e=>{const d=digits().replace(/^1(?=\d{10})/,"").slice(0,10);if(d.length===10)e.target.value=`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`});
+ const BASE=r2(items.reduce((s,x)=>s+x.p,0)),INV=items.length>0&&BASE>=1&&BASE<=5000,PAID=q.get("paid")==="1";
+ const fullName=()=>(nm0+" "+ln0).trim();
  // tip
  let pct=0,custom=0;
  const baseAmt=()=>INV?BASE:r2(Number($("cAmt").value)||0);
@@ -147,8 +135,8 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
  const pick=(wrap,onPick)=>wrap.querySelectorAll(".tip").forEach(b=>b.onclick=()=>{wrap.querySelectorAll(".tip").forEach(x=>x.classList.toggle("on",x===b));onPick(b.dataset.p);upd()});
  if(INV){
   // invoice
-  $("invBox").hidden=false;$("tipBox").hidden=false;$("freeAmt").hidden=true;$("infoStep").hidden=false;$("payStep").hidden=false;
-  $("hello").innerHTML="Here's your invoice! Take a peek, then pay in 3 easy steps.<br><i>¡Aquí está su factura! Revísela y pague en 3 pasos.</i>";
+  $("invBox").hidden=false;$("tipBox").hidden=false;$("freeAmt").hidden=true;$("payStep").hidden=false;
+  $("hello").innerHTML="Here's your invoice! Take a peek, then pay in 2 easy steps.<br><i>¡Aquí está su factura! Revísela y pague en 2 pasos.</i>";
   $("invNo").innerHTML=(inv0?"# "+inv0.replace(/&/g,"&amp;"):"")+(dt0?"<br>"+(/^\d{4}-\d{2}-\d{2}$/.test(dt0)?new Date(dt0+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):dt0.replace(/&/g,"")):"");
   $("billTo").innerHTML=nm0?"For / Para: <b></b>":"";if(nm0)$("billTo").querySelector("b").textContent=(nm0+" "+ln0).trim();
   const tb=$("invRows");items.forEach(x=>{const tr=document.createElement("tr");if(x.p<0)tr.className="neg";tr.innerHTML="<td></td><td class=r></td>";tr.children[0].textContent=x.n;tr.children[1].textContent=money(x.p);tb.appendChild(tr)});
@@ -157,30 +145,22 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
   $("tips").querySelectorAll(".tip").forEach(b=>{const p=+b.dataset.p;if(p>0)b.querySelector("small").textContent=money(r2(BASE*p/100))});
   pick($("tips"),p=>{if(p==="custom"){pct="custom";$("tipC").hidden=false;$("tipIn").focus()}else{pct=+p;$("tipC").hidden=true}});
   $("tipIn").addEventListener("input",()=>{custom=Math.min(BASE,Math.max(0,Number($("tipIn").value)||0));upd()});
-  // card first among payment options
-  $("payStep").after($("cardBox"));
-  // Existing client (link has first + last name): skip the info box, no phone needed.
-  if(KNOWN){$("infoBox").hidden=true;$("payingAs").hidden=false;$("payingName").textContent=nm0+" "+ln0;$("payStepNo").textContent="Step 2 · Paso 2";
-   $("hello").innerHTML="Here's your invoice! Take a peek, then pay in 2 easy steps.<br><i>¡Aquí está su factura! Revísela y pague en 2 pasos.</i>";
-   $("notMe").onclick=e=>{e.preventDefault();$("infoBox").hidden=false;$("payingAs").hidden=true;$("payStepNo").textContent="Step 3 · Paso 3";$("cFirst").focus()}}
  }else{
   pick($("tips2"),p=>{pct=+p});$("cAmt").addEventListener("input",upd);
   if(inv0)$("cInv").value=inv0;
  }
- if(PAID){const th=$("thanksTop");th.hidden=false;th.innerHTML=thanksHTML(true);$("hello").hidden=true;["tipBox","infoBox","payStep","payingAs","cardBox"].forEach(id=>$(id).hidden=true);document.querySelectorAll(".zelle,.cash,.pp").forEach(el=>el.hidden=true)}
- const log=(m,extra)=>{try{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:INV?"invoice-link":"pay-page",client:fullName(),phone:$("cPhone").value.trim(),invoice:INV?inv0:$("cInv").value.trim(),method:m,total:tot()?money(tot()):"",tip:money(tip()),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
+ if(PAID){const th=$("thanksTop");th.hidden=false;th.innerHTML=thanksHTML(true);$("hello").hidden=true;["tipBox","payStep","cardBox"].forEach(id=>$(id).hidden=true);document.querySelectorAll(".zelle,.cash,.pp").forEach(el=>el.hidden=true)}
+ const log=(m,extra)=>{try{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:INV?"invoice-link":"pay-page",client:fullName(),invoice:INV?inv0:$("cInv").value.trim(),method:m,total:tot()?money(tot()):"",tip:money(tip()),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
  const thankBelow=()=>{if(PAID)return;const th=$("thanksBottom");th.hidden=false;th.innerHTML=thanksHTML(false)};
- $("cz").addEventListener("click",async e=>{remember();log("zelle",{step:"opened"});thankBelow();
+ $("cz").addEventListener("click",async e=>{log("zelle",{step:"opened"});thankBelow();
   try{await navigator.clipboard.writeText("ohwaupatitas@hotmail.com");e.target.textContent="Copied! ✓ / ¡Copiado!"}catch(_){e.target.textContent="Press and hold the email to copy"}});
- $("cashBtn").addEventListener("click",()=>{remember();log("cashapp",{step:"opened"});thankBelow()});
- $("ppBtn").addEventListener("click",()=>{remember();log("paypal",{step:"opened"});thankBelow()});
+ $("cashBtn").addEventListener("click",()=>{log("cashapp",{step:"opened"});thankBelow()});
+ $("ppBtn").addEventListener("click",()=>{log("paypal",{step:"opened"});thankBelow()});
  $("cPay").onclick=async()=>{
   const a=baseAmt(),err=$("cErr"),btn=$("cPay");err.textContent="";
   if(!(a>=1&&a<=5000)){err.textContent="Please enter the amount to pay. / Escriba el monto a pagar.";$("cAmt").focus();return}
-  const miss=[["cFirst",!$("cFirst").value.trim()],["cLast",!$("cLast").value.trim()],["cPhone",!$("infoBox").hidden&&!/^1?\d{10}$/.test(digits())]].find(x=>x[1]);
-  if(miss){err.textContent="Please add your first name, last name and a 10-digit phone above. / Agregue su nombre, apellido y teléfono de 10 dígitos arriba.";$(miss[0]).scrollIntoView({behavior:"smooth",block:"center"});$(miss[0]).focus();return}
-  remember();btn.disabled=true;btn.textContent="Opening secure checkout… / Abriendo pago…";
-  const p=new URLSearchParams({amount:a.toFixed(2),name:fullName(),phone:digits(),first:$("cFirst").value.trim(),last:$("cLast").value.trim()});
+  btn.disabled=true;btn.textContent="Opening secure checkout… / Abriendo pago…";
+  const p=new URLSearchParams({amount:a.toFixed(2)});if(nm0){p.set("name",fullName());p.set("first",nm0)}if(ln0)p.set("last",ln0);
   if(tip()>=0.5)p.set("tip",tip().toFixed(2));
   const iv=INV?inv0:$("cInv").value.trim();if(iv)p.set("inv",iv);if(INV&&dt0)p.set("date",dt0);
   if(INV)p.set("items",items.map(x=>x.n.replace(/[|~]/g," ")+"|"+x.p.toFixed(2)).join("~"));
