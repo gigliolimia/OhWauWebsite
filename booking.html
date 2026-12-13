@@ -40,7 +40,7 @@ h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
 <span class="pill" id="pill">Pending</span>
 <button class="lang" id="lang" type="button" hidden>Español</button>
 <img class="logo" src="images/logo.png?v=paw4" alt="Oh Wau, Patitas! logo">
-<div class="biz">OH WAU, PATITAS! · WOMEN-OWNED PET CARE</div>
+<div class="biz" id="biz">OH WAU, PATITAS! · WOMEN-OWNED PET CARE</div>
 <h1 id="title">Your booking</h1>
 <div class="who" id="who"></div>
 <p class="lead" id="lead">All your pet care support, wrapped up in one cozy place</p>
@@ -314,7 +314,7 @@ function render(){
  const G=/groom/i.test(B.service||"");
  TERMS=G&&window.OWP_TERMS_GROOM?window.OWP_TERMS_GROOM:window.OWP_TERMS;
  document.documentElement.lang=L;
- $("#title").textContent=t("title");$("#lead").textContent=t("lead");$("#lang").textContent=t("lang");
+ $("#title").textContent=t("title");$("#biz").textContent=L==="es"?"OH WAU, PATITAS! · CUIDADO DE MASCOTAS DE MUJERES":"OH WAU, PATITAS! · WOMEN-OWNED PET CARE";$("#lead").textContent=t("lead");$("#lang").textContent=t("lang");
  $("#who").textContent=B.client+" · "+B.pets;
  steps();
  const rows=B.items.map(i=>!i.n&&!i.qty?`<tr><td colspan="2">${esc(i.name)}</td><td class="r">${money(i.total)}</td></tr>`:`<tr><td>${esc(i.name)}</td><td class="c qx">${i.n&&i.unit>0?`${i.n} × $${Number(i.unit)%1?Number(i.unit).toFixed(2):i.unit}`:esc(i.qty||"")}</td><td class="r">${money(i.total)}</td></tr>`).join("");
