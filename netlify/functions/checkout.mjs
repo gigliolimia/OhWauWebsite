@@ -33,7 +33,7 @@ export default async (req) => {
     }).filter((x) => x && x.n && Number.isFinite(x.c));
     const itemize = rawItems.length > 1 && rawItems.every((x) => x.c >= 1) && rawItems.reduce((t, x) => t + x.c, 0) === amtCents;
     const lines = itemize ? [...rawItems] : [{ n: label, c: amtCents, d: name ? `For ${name}` : "" }];
-    if (tipCents >= 50) lines.push({ n: "Tip for your pet's care team 💕", c: tipCents });
+    if (tipCents >= 50) lines.push({ n: "Tip for your pet's care team", c: tipCents });
     const li = {};
     lines.forEach((x, i) => {
       li[`line_items[${i}][quantity]`] = "1";

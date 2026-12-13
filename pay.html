@@ -55,7 +55,7 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
 .foot b{color:#c2187a}
 [hidden]{display:none!important}
 </style></head><body>
-<div class="top"><img src="images/logo.png?v=paw4" alt="Oh Wau, Patitas! logo" style="width:160px;height:160px;display:block;margin:0 auto 4px"><p class="sub" id="hello">Thank you! Pick how you'd like to pay.<br><i>¡Gracias! Elija cómo desea pagar.</i></p></div>
+<div class="top"><img src="images/logo.png?v=paw4" alt="Oh Wau, Patitas! logo" style="width:160px;height:160px;display:block;margin:0 auto 4px"><p class="sub" id="hello">Thank you! Pick how you'd like to pay.</p></div>
 <div class="wrap">
 
 <div class="thanks" id="thanksTop" hidden></div>
@@ -64,46 +64,46 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
 <div class="inv" id="invBox" hidden>
  <div class="invhead"><div><h2>Invoice</h2><div class="biz">OH WAU, PATITAS! · WOMEN-OWNED PET CARE</div></div><div class="no" id="invNo"></div></div>
  <div class="invbody"><p class="billto" id="billTo"></p><table><tbody id="invRows"></tbody></table>
- <p class="gracias">Thank you for trusting us! 💖<br>¡Gracias por confiar en nosotros! 💖</p></div>
+ <p class="gracias">Thank you for trusting us!</p></div>
 </div>
 
 <!-- 2. Tip -->
-<div class="card white" id="tipBox" hidden><span class="step">Step 1 · Paso 1</span>
- <h2 class="pink">Treat your pet's care team? 🦴💕</h2><p class="small">Totally optional. / Totalmente opcional.</p>
- <div class="tips" id="tips"><button type="button" class="tip on" data-p="0">No tip<small>Sin propina</small></button><button type="button" class="tip" data-p="15">15%<small></small></button><button type="button" class="tip" data-p="20">20%<small></small></button><button type="button" class="tip" data-p="custom">Other<small>Otra</small></button></div>
- <label class="tipc" id="tipC" hidden>Tip / Propina $<input id="tipIn" type="number" min="0" step="1" inputmode="decimal"></label>
- <div class="grand"><span>Total to pay<br><small class="small">Total a pagar</small></span><b id="grand">$0.00</b></div>
+<div class="card white" id="tipBox" hidden><span class="step">Step 1</span>
+ <h2 class="pink">Treat your pet's care team?</h2><p class="small">Totally optional.</p>
+ <div class="tips" id="tips"><button type="button" class="tip on" data-p="0">No tip<small>&nbsp;</small></button><button type="button" class="tip" data-p="15">15%<small></small></button><button type="button" class="tip" data-p="20">20%<small></small></button><button type="button" class="tip" data-p="custom">Other<small>&nbsp;</small></button></div>
+ <label class="tipc" id="tipC" hidden>Tip $<input id="tipIn" type="number" min="0" step="1" inputmode="decimal"></label>
+ <div class="grand"><span>Total to pay</span><b id="grand">$0.00</b></div>
 </div>
 
-<p id="payStep" hidden style="margin:4px 4px 10px"><span class="step" id="payStepNo">Step 2 · Paso 2</span> <b>Pick how to pay / Elija cómo pagar</b></p>
+<p id="payStep" hidden style="margin:4px 4px 10px"><span class="step" id="payStepNo">Step 2</span> <b>Pick how to pay</b></p>
 
-<div class="card zelle"><div class="row"><div class="badge">Z</div><div><h2>Zelle</h2><p class="small">Open your bank app → Zelle → send to:<br><i>Abra su banco → Zelle → envíe a:</i></p></div></div>
+<div class="card zelle"><div class="row"><div class="badge">Z</div><div><h2>Zelle</h2><p class="small">Open your bank app, go to Zelle, and send to:</p></div></div>
 <div class="email">ohwaupatitas@hotmail.com<br><span class="small">OH WAU PATITAS LLC</span></div>
-<p class="amtline" data-amt hidden>Send / Envíe <b></b></p>
-<button class="btn" id="cz">Copy email / Copiar</button>
+<p class="amtline" data-amt hidden>Send <b></b></p>
+<button class="btn" id="cz">Copy email</button>
 </div>
 
 <div class="card cash"><div class="row"><div class="badge">$</div><div><h2>Cash App</h2><p class="small">$ilorita</p></div></div>
 <a class="btn" id="cashBtn" href="https://cash.app/$ilorita">Pay with Cash App</a></div>
 
-<div class="card pp"><div class="row"><div class="badge">P</div><div><h2>PayPal</h2><p class="small">Tap below / Toque abajo</p></div></div>
-<p class="amtline" data-amt hidden>Send / Envíe <b></b></p>
+<div class="card pp"><div class="row"><div class="badge">P</div><div><h2>PayPal</h2><p class="small">Tap below</p></div></div>
+<p class="amtline" data-amt hidden>Send <b></b></p>
 <a class="btn" id="ppBtn" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2">Pay with PayPal</a></div>
 
-<div class="card card-pay" id="cardBox"><div class="row"><div class="badge">💳</div><div><h2>Card / Tarjeta</h2><p class="small">Visa, Mastercard, Amex, Apple Pay. Secure checkout by Stripe.<br><i>Pago seguro con tarjeta por Stripe.</i></p></div></div>
+<div class="card card-pay" id="cardBox"><div class="row"><div class="badge"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect x="1" y="1" width="24" height="16" rx="3" fill="none" stroke="#fff" stroke-width="2"/><rect x="1" y="5" width="24" height="3" fill="#fff"/></svg></div><div><h2>Card</h2><p class="small">Visa, Mastercard, Amex, Apple Pay. Secure checkout by Stripe.</p></div></div>
 <div id="freeAmt">
-<label class="fl">Amount to pay / Monto a pagar ($)<input id="cAmt" type="number" min="1" max="5000" step="0.01" inputmode="decimal" placeholder="0.00"></label>
-<label class="fl">Invoice or quote # (optional) / Factura # (opcional)<input id="cInv" maxlength="40" autocomplete="off"></label>
-<div class="fl">Add a tip? / ¿Agregar propina?</div>
+<label class="fl">Amount to pay ($)<input id="cAmt" type="number" min="1" max="5000" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+<label class="fl">Invoice or quote # (optional)<input id="cInv" maxlength="40" autocomplete="off"></label>
+<div class="fl">Add a tip?</div>
 <div class="tips" id="tips2"><button type="button" class="tip on" data-p="0">No tip</button><button type="button" class="tip" data-p="15">15%</button><button type="button" class="tip" data-p="20">20%</button><button type="button" class="tip" data-p="25">25%</button></div>
 </div>
-<button class="btn" type="button" id="cPay">Pay by card / Pagar con tarjeta</button>
+<button class="btn" type="button" id="cPay">Pay by card</button>
 <p class="cerr" id="cErr" role="alert"></p></div>
 
 <div class="thanks" id="thanksBottom" hidden></div>
 
 </div>
-<div class="foot">© 2026 OH WAU PATITAS LLC<br>Questions? <b>(772) 775-5227</b><br>Hablamos español 💖
+<div class="foot">© 2026 OH WAU PATITAS LLC<br>Questions? <b>(772) 775-5227</b><br>We speak Spanish
 <div class="social"><a class="wa" href="https://wa.me/17727755227">WhatsApp</a><a class="ig" href="https://instagram.com/ohwaupatitas">Instagram @ohwaupatitas</a></div></div>
 <script>
 // One invoice link: pay.html?inv=023-G1&name=Rose&date=2026-12-12&items=Full%20groom|85~Travel%20fee|10
@@ -123,22 +123,22 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
  const baseAmt=()=>INV?BASE:r2(Number($("cAmt").value)||0);
  const tip=()=>pct==="custom"?r2(custom):r2(baseAmt()*pct/100);
  const tot=()=>r2(baseAmt()+tip());
- const pets=["Your pup is doing a happy dance! 🐶💃","Tails are officially wagging! 🐾","You're pawsitively the best! 🐾","That was fur-tastic! 🐕✨"];
- const thanksHTML=(paid)=>`<h2>${paid?"Payment received! 🎉":"Thank you! 💖"}</h2><p>${pets[Math.floor(Math.random()*pets.length)]}</p><p>We pride ourselves in specialized care, and we're so glad you trusted us with your fur baby. 💕<br><i>¡Gracias por confiar en este negocio de mujeres! Nos vemos pronto. 🐾</i></p>`;
+ const pets=["Your pup is doing a happy dance!","Tails are officially wagging!","You're pawsitively the best!","That was fur-tastic!"];
+ const thanksHTML=(paid)=>`<h2>${paid?"Payment received!":"Thank you!"}</h2><p>${pets[Math.floor(Math.random()*pets.length)]}</p><p>We pride ourselves in specialized care, and we're so glad you trusted us with your fur baby. Thank you for supporting a women-owned business. See you soon!</p>`;
  const upd=()=>{
   const t=tot(),show=INV||t>0;
   if(INV)$("grand").textContent=money(t);
   document.querySelectorAll("[data-amt]").forEach(el=>{el.hidden=!show;el.querySelector("b").textContent=money(t)});
   $("cashBtn").href="https://cash.app/$ilorita"+(t>0?"/"+t.toFixed(2):"");
-  $("cPay").textContent="Pay by card / Pagar con tarjeta"+(INV?" · "+money(t):"");
+  $("cPay").textContent="Pay by card"+(INV?" · "+money(t):"");
  };
  const pick=(wrap,onPick)=>wrap.querySelectorAll(".tip").forEach(b=>b.onclick=()=>{wrap.querySelectorAll(".tip").forEach(x=>x.classList.toggle("on",x===b));onPick(b.dataset.p);upd()});
  if(INV){
   // invoice
   $("invBox").hidden=false;$("tipBox").hidden=false;$("freeAmt").hidden=true;$("payStep").hidden=false;
-  $("hello").innerHTML="Here's your invoice! Take a peek, then pay in 2 easy steps.<br><i>¡Aquí está su factura! Revísela y pague en 2 pasos.</i>";
+  $("hello").innerHTML="Here's your invoice! Take a peek, then pay in 2 easy steps.";
   $("invNo").innerHTML=(inv0?"# "+inv0.replace(/&/g,"&amp;"):"")+(dt0?"<br>"+(/^\d{4}-\d{2}-\d{2}$/.test(dt0)?new Date(dt0+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):dt0.replace(/&/g,"")):"");
-  $("billTo").innerHTML=nm0?"For / Para: <b></b>":"";if(nm0)$("billTo").querySelector("b").textContent=(nm0+" "+ln0).trim();
+  $("billTo").innerHTML=nm0?"For: <b></b>":"";if(nm0)$("billTo").querySelector("b").textContent=(nm0+" "+ln0).trim();
   const tb=$("invRows");items.forEach(x=>{const tr=document.createElement("tr");if(x.p<0)tr.className="neg";tr.innerHTML="<td></td><td class=r></td>";tr.children[0].textContent=x.n;tr.children[1].textContent=money(x.p);tb.appendChild(tr)});
   const tr=document.createElement("tr");tr.className="tot";tr.innerHTML="<td>Total</td><td class=r></td>";tr.children[1].textContent=money(BASE);tb.appendChild(tr);
   // tip amounts on the buttons
@@ -153,13 +153,13 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
  const log=(m,extra)=>{try{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:INV?"invoice-link":"pay-page",client:fullName(),invoice:INV?inv0:$("cInv").value.trim(),method:m,total:tot()?money(tot()):"",tip:money(tip()),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
  const thankBelow=()=>{if(PAID)return;const th=$("thanksBottom");th.hidden=false;th.innerHTML=thanksHTML(false)};
  $("cz").addEventListener("click",async e=>{log("zelle",{step:"opened"});thankBelow();
-  try{await navigator.clipboard.writeText("ohwaupatitas@hotmail.com");e.target.textContent="Copied! ✓ / ¡Copiado!"}catch(_){e.target.textContent="Press and hold the email to copy"}});
+  try{await navigator.clipboard.writeText("ohwaupatitas@hotmail.com");e.target.textContent="Copied!"}catch(_){e.target.textContent="Press and hold the email to copy"}});
  $("cashBtn").addEventListener("click",()=>{log("cashapp",{step:"opened"});thankBelow()});
  $("ppBtn").addEventListener("click",()=>{log("paypal",{step:"opened"});thankBelow()});
  $("cPay").onclick=async()=>{
   const a=baseAmt(),err=$("cErr"),btn=$("cPay");err.textContent="";
-  if(!(a>=1&&a<=5000)){err.textContent="Please enter the amount to pay. / Escriba el monto a pagar.";$("cAmt").focus();return}
-  btn.disabled=true;btn.textContent="Opening secure checkout… / Abriendo pago…";
+  if(!(a>=1&&a<=5000)){err.textContent="Please enter the amount to pay.";$("cAmt").focus();return}
+  btn.disabled=true;btn.textContent="Opening secure checkout...";
   const p=new URLSearchParams({amount:a.toFixed(2)});if(nm0){p.set("name",fullName());p.set("first",nm0)}if(ln0)p.set("last",ln0);
   if(tip()>=0.5)p.set("tip",tip().toFixed(2));
   const iv=INV?inv0:$("cInv").value.trim();if(iv)p.set("inv",iv);if(INV&&dt0)p.set("date",dt0);
