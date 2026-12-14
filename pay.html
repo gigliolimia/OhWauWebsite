@@ -117,14 +117,16 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
  const inv0=clean(q.get("inv"),40),nm0=clean(q.get("name"),40),ln0=clean(q.get("last"),40),ph0=clean(q.get("phone"),20),dt0=clean(q.get("date"),10),a0=r2(Number(q.get("amount"))||0);
  if(!items.length&&a0>0)items=[{n:inv0?"Pet care · invoice "+inv0:"Pet care",p:a0}];
  const BASE=r2(items.reduce((s,x)=>s+x.p,0)),INV=items.length>0&&BASE>=1&&BASE<=5000,PAID=q.get("paid")==="1";
+ // Deposit invoice (dep=50 from invoice-link.html): pay the deposit now, no tip yet; the rest is paid after the service.
+ const DEPP=INV?Math.round(Number(q.get("dep"))||0):0,DEP=DEPP>0&&DEPP<100,DEPAMT=DEP?r2(BASE*DEPP/100):0,REST=r2(BASE-DEPAMT);
  const fullName=()=>(nm0+" "+ln0).trim();
  // tip
  let pct=0,custom=0;
- const baseAmt=()=>INV?BASE:r2(Number($("cAmt").value)||0);
+ const baseAmt=()=>DEP?DEPAMT:INV?BASE:r2(Number($("cAmt").value)||0);
  const tip=()=>pct==="custom"?r2(custom):r2(baseAmt()*pct/100);
  const tot=()=>r2(baseAmt()+tip());
  const pets=["Your pup is doing a happy dance!","Tails are officially wagging!","You're pawsitively the best!","That was fur-tastic!"];
- const thanksHTML=(paid)=>`<h2>${paid?"Payment received!":"Thank you!"}</h2><p>${pets[Math.floor(Math.random()*pets.length)]}</p><p>We pride ourselves in specialized care, and we're so glad you trusted us with your fur baby. Thank you for supporting a women-owned business. See you soon!</p>`;
+ const thanksHTML=(paid)=>DEP?`<h2>${paid?"Deposit received!":"Thank you!"}</h2><p>Your spot is held. The rest, ${money(REST)}, is paid after the service.</p><p>Thank you for supporting a women-owned business. See you soon!</p>`:`<h2>${paid?"Payment received!":"Thank you!"}</h2><p>${pets[Math.floor(Math.random()*pets.length)]}</p><p>We pride ourselves in specialized care, and we're so glad you trusted us with your fur baby. Thank you for supporting a women-owned business. See you soon!</p>`;
  const upd=()=>{
   const t=tot(),show=INV||t>0;
   if(INV)$("grand").textContent=money(t);
@@ -141,6 +143,8 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
   $("billTo").innerHTML=nm0?"For: <b></b>":"";if(nm0)$("billTo").querySelector("b").textContent=(nm0+" "+ln0).trim();
   const tb=$("invRows");items.forEach(x=>{const tr=document.createElement("tr");if(x.p<0)tr.className="neg";tr.innerHTML="<td></td><td class=r></td>";tr.children[0].textContent=x.n;tr.children[1].textContent=money(x.p);tb.appendChild(tr)});
   const tr=document.createElement("tr");tr.className="tot";tr.innerHTML="<td>Total</td><td class=r></td>";tr.children[1].textContent=money(BASE);tb.appendChild(tr);
+  if(DEP){[["Deposit due now ("+DEPP+"%)",DEPAMT,"tot"],["Rest, after the service",REST,""]].forEach(([n,a,c])=>{const r=document.createElement("tr");r.className=c;r.innerHTML="<td></td><td class=r></td>";r.children[0].textContent=n;r.children[1].textContent=money(a);tb.appendChild(r)});
+   $("tipBox").hidden=true;$("payStepNo").hidden=true;$("hello").textContent="Here's your invoice! Pay your "+money(DEPAMT)+" deposit to hold your spot.";}
   // tip amounts on the buttons
   $("tips").querySelectorAll(".tip").forEach(b=>{const p=+b.dataset.p;if(p>0)b.querySelector("small").textContent=money(r2(BASE*p/100))});
   pick($("tips"),p=>{if(p==="custom"){pct="custom";$("tipC").hidden=false;$("tipIn").focus()}else{pct=+p;$("tipC").hidden=true}});
@@ -163,6 +167,7 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
   const p=new URLSearchParams({amount:a.toFixed(2)});if(nm0){p.set("name",fullName());p.set("first",nm0)}if(ln0)p.set("last",ln0);
   if(tip()>=0.5)p.set("tip",tip().toFixed(2));
   const iv=INV?inv0:$("cInv").value.trim();if(iv)p.set("inv",iv);if(INV&&dt0)p.set("date",dt0);
+  if(DEP)p.set("dep",String(DEPP));
   if(INV)p.set("items",items.map(x=>x.n.replace(/[|~]/g," ")+"|"+x.p.toFixed(2)).join("~"));
   try{const r=await fetch("/.netlify/functions/checkout?"+p,{method:"POST"}),d=await r.json();
    if(r.ok&&/^https:\/\/checkout\.stripe\.com\//.test(d.url)){log("card",{step:"opened"});location.href=d.url;return}throw 0}

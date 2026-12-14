@@ -24,6 +24,7 @@ h2{font-family:Fredoka;font-size:20px;margin:0 0 8px;color:#c2187a}
 .it input{margin-top:0}.x{min-height:50px;border:2px solid #f6d3e6;border-radius:12px;background:#fff;color:#c2187a;font:800 20px Nunito;cursor:pointer}
 .add{margin-top:10px;background:#fff;color:#c2187a;border:2px dashed #f3a6cd;border-radius:12px;padding:10px;width:100%;font:800 16px Nunito;cursor:pointer}
 .tot{display:flex;justify-content:space-between;margin-top:14px;font:700 22px Fredoka;color:#c2187a}
+.dep{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:16px;color:#3a2340}.dep input{width:26px;min-height:26px;margin:0;accent-color:#c2187a}
 .hint{font-size:13px;color:#6b5670;margin:6px 0 0}
 </style></head><body><main class="wrap">
 <img src="images/logo.png?v=paw4" alt="Oh Wau, Patitas! logo" style="width:110px;height:110px;display:block;margin:0 auto">
@@ -42,6 +43,8 @@ h2{font-family:Fredoka;font-size:20px;margin:0 0 8px;color:#c2187a}
 <button type="button" class="add" id="addLine">+ Add line</button>
 <p class="hint">For a discount, type a minus price, like -10.</p>
 <div class="tot"><span>Total</span><span id="total">$0.00</span></div>
+<label class="dep"><input type="checkbox" id="dep"> Take a 50% deposit now <span id="depAmt"></span></label>
+<p class="hint">On by itself for grooming and boarding (your Paw Promise). Walks, visits, daycare and rides are paid in full.</p>
 </div>
 <div class="card">
 <h2>Their invoice link</h2>
@@ -64,18 +67,23 @@ h2{font-family:Fredoka;font-size:20px;margin:0 0 8px;color:#c2187a}
   row.querySelector(".x").onclick=()=>{row.remove();if(!$("items").children.length)addLine();make()};
   row.querySelectorAll("input").forEach(i=>i.addEventListener("input",make));$("items").appendChild(row);return row};
  const lines=()=>[...$("items").children].map(r=>({n:clean(r.querySelector(".n").value).slice(0,60),p:r2(Number(r.querySelector(".p").value)||0)})).filter(x=>x.n&&x.p);
+ let depTouched=false;
  const make=()=>{
-  const L=lines(),a=r2(L.reduce((t,x)=>t+x.p,0)),inv=clean($("inv").value).slice(0,40),nm=clean($("nm").value).slice(0,40),ln=clean($("ln").value).slice(0,40);
+  const L0=lines();if(!depTouched)$("dep").checked=L0.some(x=>/groom|board|bath|haircut|spa/i.test(x.n));
+  const L=L0,a=r2(L.reduce((t,x)=>t+x.p,0)),inv=clean($("inv").value).slice(0,40),nm=clean($("nm").value).slice(0,40),ln=clean($("ln").value).slice(0,40);
   $("total").textContent=money(a);
   const ok=L.length>0&&a>=1&&a<=5000;["copy","sms","open"].forEach(id=>$(id).setAttribute("aria-disabled",String(!ok)));
   if(!ok){$("out").textContent=L.length&&a>5000?"Total is over $5,000. Split it into two invoices.":"Add a line above 👆";$("msg").hidden=true;return null}
   const p=new URLSearchParams();if(inv)p.set("inv",inv);if(nm)p.set("name",nm);if(nm&&ln)p.set("last",ln);if($("dt").value)p.set("date",$("dt").value);
   p.set("items",L.map(x=>x.n.replace(/[|~]/g," ")+"|"+x.p.toFixed(2)).join("~"));p.set("amount",a.toFixed(2));
+  const dp=$("dep").checked,da=r2(a*0.5);if(dp)p.set("dep","50");$("depAmt").textContent=dp?"("+money(da)+")":"";
   const url=location.origin+"/pay.html?"+p.toString();
-  const text=`Hi${nm?" "+nm:""}! 🐾 Here's your Oh Wau, Patitas! invoice${inv?" "+inv:""} for ${money(a)}. Tap to see what it's for, add a tip if you'd like 💕, and pay by card, Zelle, Cash App or PayPal. Thank you for trusting us! ${url}`;
+  const text=dp?`Hi${nm?" "+nm:""}! 🐾 Here's your Oh Wau, Patitas! invoice${inv?" "+inv:""} for ${money(a)}. Tap to see what it's for and pay the ${money(da)} deposit to hold your spot 💕 by card, Zelle, Cash App or PayPal. The rest is paid after the service. Thank you for trusting us! ${url}`
+   :`Hi${nm?" "+nm:""}! 🐾 Here's your Oh Wau, Patitas! invoice${inv?" "+inv:""} for ${money(a)}. Tap to see what it's for, add a tip if you'd like 💕, and pay by card, Zelle, Cash App or PayPal. Thank you for trusting us! ${url}`;
   $("out").textContent=url;$("open").href=url;$("sms").href="sms:?&body="+encodeURIComponent(text);
   $("msg").hidden=false;$("msg").textContent=text;return url};
  ["inv","nm","ln","dt"].forEach(id=>$(id).addEventListener("input",make));
+ $("dep").addEventListener("change",()=>{depTouched=true;make()});
  $("addLine").onclick=()=>{addLine().querySelector(".n").focus()};
  addLine();
  $("copy").onclick=async()=>{const u=make();if(!u)return;try{await navigator.clipboard.writeText(u);$("copy").textContent="Copied! ✓"}catch(e){$("copy").textContent="Press and hold the link to copy"}setTimeout(()=>$("copy").textContent="Copy link",2000)};

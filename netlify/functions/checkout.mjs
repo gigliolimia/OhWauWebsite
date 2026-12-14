@@ -24,16 +24,19 @@ export default async (req) => {
     const phone = (url.searchParams.get("phone") || "").replace(/\D/g, "").slice(0, 15);
     const tip = Math.min(Math.max(Number(url.searchParams.get("tip")) || 0, 0), amt);
     const amtCents = Math.round(amt * 100), tipCents = Math.round(tip * 100);
-    const label = inv ? `Oh Wau, Patitas! invoice ${inv}` : "Oh Wau, Patitas! pet care";
+    // Deposit links from invoice-link.html: dep=50 means amount is the deposit and items are the full invoice.
+    const depP = Math.round(Number(url.searchParams.get("dep")) || 0);
+    const isDep = depP > 0 && depP < 100;
+    const label = (isDep ? `${depP}% deposit · ` : "") + (inv ? `Oh Wau, Patitas! invoice ${inv}` : "Oh Wau, Patitas! pet care");
     // Optional invoice lines "Full groom|85~Travel fee|10". Shown one by one at checkout only when
     // every line is positive and they add up to the amount; otherwise one line with the total.
     const rawItems = (url.searchParams.get("items") || "").split("~").slice(0, 12).map((x) => {
       const i = x.lastIndexOf("|");
       return i < 1 ? null : { n: x.slice(0, i).replace(/[^\p{L}\p{N} .,#'&()+\/-]/gu, "").trim().slice(0, 60), c: Math.round(Number(x.slice(i + 1)) * 100) };
     }).filter((x) => x && x.n && Number.isFinite(x.c));
-    const itemize = rawItems.length > 1 && rawItems.every((x) => x.c >= 1) && rawItems.reduce((t, x) => t + x.c, 0) === amtCents;
+    const itemize = !isDep && rawItems.length > 1 && rawItems.every((x) => x.c >= 1) && rawItems.reduce((t, x) => t + x.c, 0) === amtCents;
     const lines = itemize ? [...rawItems] : [{ n: label, c: amtCents, d: name ? `For ${name}` : "" }];
-    if (tipCents >= 50) lines.push({ n: "Tip for your pet's care team", c: tipCents });
+    if (tipCents >= 50 && !isDep) lines.push({ n: "Tip for your pet's care team", c: tipCents });
     const li = {};
     lines.forEach((x, i) => {
       li[`line_items[${i}][quantity]`] = "1";
@@ -47,11 +50,13 @@ export default async (req) => {
     const first = clean("first", 40) || name;
     const last = clean("last", 40);
     const back = new URLSearchParams({ amount: amt.toFixed(2), ...(inv ? { inv } : {}), ...(first ? { name: first } : {}), ...(last && first !== name ? { last } : {}), ...(date ? { date } : {}),
+      ...(isDep ? { dep: String(depP) } : {}),
       ...(rawItems.length ? { items: rawItems.map((x) => `${x.n}|${(x.c / 100).toFixed(2)}`).join("~") } : {}) });
     const form = new URLSearchParams({
       mode: "payment",
       ...li,
-      ...(tipCents >= 50 ? { "metadata[tip]": (tipCents / 100).toFixed(2) } : {}),
+      ...(tipCents >= 50 && !isDep ? { "metadata[tip]": (tipCents / 100).toFixed(2) } : {}),
+      ...(isDep ? { "metadata[deposit]": `${depP}%` } : {}),
       success_url: `${site}/pay.html?paid=1&${back}`,
       cancel_url: `${site}/pay.html?${back}`,
       "metadata[source]": "pay-page",
@@ -80,19 +85,27 @@ export default async (req) => {
   if (!res.ok) return json({ error: "booking not found" }, 404);
   const b = await res.json();
 
-  const cents = Math.round(Number(b.total) * 100);
+  // Deposits (Paw Promise 2026-12-14), same rule as booking.html: grooming and boarding charge a 50% deposit now,
+  // unless the booking says "deposit": false (full amount) or a number (that percent), or a deposit was already paid.
+  const dep = b.status !== "paid" && !b.depositPaid && b.deposit !== false && b.deposit !== 0 &&
+    (typeof b.deposit === "number" || b.deposit === true || /groom|board/i.test(b.service || ""));
+  const pct = typeof b.deposit === "number" && b.deposit > 0 && b.deposit < 100 ? b.deposit : 50;
+  const r2 = (n) => Math.round(n * 100) / 100;
+  const amount = dep ? r2(Number(b.total) * pct / 100) : Number(b.total);
+  const cents = Math.round(amount * 100);
   if (!Number.isFinite(cents) || cents < 50) return json({ error: "bad amount" }, 400);
 
-  // Optional tip (dollars) chosen on the page; capped so a typo can't overcharge.
-  const tipCents = Math.round(Math.min(Math.max(Number(url.searchParams.get("tip")) || 0, 0), Math.max(Number(b.total) * 2, 100)) * 100);
+  // Optional tip (dollars) chosen on the page; capped so a typo can't overcharge. No tip on a deposit (it comes after the service).
+  const tipCents = dep ? 0 : Math.round(Math.min(Math.max(Number(url.searchParams.get("tip")) || 0, 0), Math.max(Number(b.total) * 2, 100)) * 100);
 
   const form = new URLSearchParams({
     mode: "payment",
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "usd",
     "line_items[0][price_data][unit_amount]": String(cents),
-    "line_items[0][price_data][product_data][name]": `${b.service || "Pet care"} for ${b.pets} (${b.invoiceNumber})`,
-    "line_items[0][price_data][product_data][description]": `Oh Wau, Patitas! invoice ${b.invoiceNumber} for ${b.client}`,
+    "line_items[0][price_data][product_data][name]": `${dep ? pct + "% deposit: " : ""}${b.service || "Pet care"} for ${b.pets} (${b.invoiceNumber})`,
+    "line_items[0][price_data][product_data][description]": `Oh Wau, Patitas! invoice ${b.invoiceNumber} for ${b.client}` +
+      (dep ? `. Total $${Number(b.total).toFixed(2)}; the rest, $${r2(Number(b.total) - amount).toFixed(2)}, is paid later.` : ""),
     ...(tipCents >= 50 ? {
       "line_items[1][quantity]": "1",
       "line_items[1][price_data][currency]": "usd",
@@ -100,13 +113,14 @@ export default async (req) => {
       "line_items[1][price_data][product_data][name]": `Tip for ${b.pets}'s care team 💕`,
       "metadata[tip]": (tipCents / 100).toFixed(2),
     } : {}),
-    success_url: `${site}/booking.html?b=${code}&paid=1`,
+    success_url: `${site}/booking.html?b=${code}&paid=${dep ? "dep" : "1"}`,
     cancel_url: `${site}/booking.html?b=${code}`,
     client_reference_id: code,
     "metadata[booking]": code,
     "metadata[invoice]": b.invoiceNumber || "",
     "metadata[client]": b.client || "",
-    "payment_intent_data[description]": `Oh Wau, Patitas! ${b.invoiceNumber} · ${b.client} · ${b.pets}`,
+    ...(dep ? { "metadata[deposit]": `${pct}% of $${Number(b.total).toFixed(2)}` } : {}),
+    "payment_intent_data[description]": `Oh Wau, Patitas! ${dep ? pct + "% deposit · " : ""}${b.invoiceNumber} · ${b.client} · ${b.pets}`,
     "payment_intent_data[metadata][booking]": code,
   });
 
