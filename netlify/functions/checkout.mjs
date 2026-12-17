@@ -52,10 +52,7 @@ export default async (req) => {
     const back = new URLSearchParams({ amount: amt.toFixed(2), ...(inv ? { inv } : {}), ...(first ? { name: first } : {}), ...(last && first !== name ? { last } : {}), ...(date ? { date } : {}),
       ...(isDep ? { dep: String(depP) } : {}),
       ...(rawItems.length ? { items: rawItems.map((x) => `${x.n}|${(x.c / 100).toFixed(2)}`).join("~") } : {}) });
-    // Optional gift for Paws Fur Recovery: Oh Wau, Patitas! collects it and donates it all at year end. Capped at $500.
-  const giftCents = Math.round(Math.min(Math.max(Number(url.searchParams.get("gift")) || 0, 0), 500) * 100);
-  const gi = tipCents >= 50 ? 2 : 1;
-  const form = new URLSearchParams({
+    const form = new URLSearchParams({
       mode: "payment",
       ...li,
       ...(tipCents >= 50 && !isDep ? { "metadata[tip]": (tipCents / 100).toFixed(2) } : {}),
@@ -102,6 +99,9 @@ export default async (req) => {
   // Optional tip (dollars) chosen on the page; capped so a typo can't overcharge. No tip on a deposit (it comes after the service).
   const tipCents = dep ? 0 : Math.round(Math.min(Math.max(Number(url.searchParams.get("tip")) || 0, 0), Math.max(Number(b.total) * 2, 100)) * 100);
 
+  // Optional gift for Paws Fur Recovery added on the booking page. Capped at $500.
+  const giftCents = Math.round(Math.min(Math.max(Number(url.searchParams.get("gift")) || 0, 0), 500) * 100);
+  const gi = tipCents >= 50 ? 2 : 1;
   const form = new URLSearchParams({
     mode: "payment",
     "line_items[0][quantity]": "1",
