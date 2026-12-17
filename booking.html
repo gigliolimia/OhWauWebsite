@@ -246,7 +246,7 @@ label.f{font-size:16px}
 <script src="js/agreement-walk.js?v=2"></script>
 <script src="js/agreement-visit.js?v=2"></script>
 <!-- Netlify Forms: this hidden copy lets Netlify find the form at deploy time -->
-<form name="payment-choice" data-netlify="true" hidden><input name="booking"><input name="client"><input name="invoice"><input name="method"><input name="total"><input name="at"><input name="step"><input name="cash_total"><input name="tip"><input name="phone"></form>
+<form name="payment-choice" data-netlify="true" hidden><input name="booking"><input name="client"><input name="invoice"><input name="method"><input name="total"><input name="at"><input name="step"><input name="cash_total"><input name="tip"><input name="phone"><input name="plan"><input name="gift_pfr"></form>
 <form name="booking-agreement" data-netlify="true" netlify-honeypot="bot-field" hidden>
 <input name="bot-field"><input name="booking"><input name="invoice"><input name="client"><input name="pets"><input name="total"><input name="chosen_option">
 <input name="phone"><input name="email"><input name="address"><input name="emergency_contact"><input name="vet">
@@ -320,7 +320,7 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY()))}catch(e){}
 
 function steps(){
  const signed=!!saved||B.status==="signed",paid=PAID||B.status==="paid";
- const st=[1,signed?1:0,paid?1:0,0];
+ const pd=paid||payOk();const st=[1,signed?1:0,pd?1:0,pd&&window.__seenEnd?1:0];
  $("#steps").innerHTML=t("steps").map((s,i)=>`<div class="step${st[i]?" done":""}"><b>${st[i]?"✓":i+1}</b>${esc(s)}</div>`).join("");
  $("#pill").textContent=signed?t("lockedIn"):(L==="es"?"Pendiente":"Pending");$("#pill").className="pill"+(signed?" ok":"");
 }
@@ -428,7 +428,7 @@ function wire(){
  const cz=$("#cz");if(cz)cz.onclick=async()=>{try{await navigator.clipboard.writeText(ZELLE);cz.textContent=t("copied")}catch(e){cz.textContent=ZELLE}};
  $("#magic").onclick=()=>fx&&fx.play();
  const logPay=(m,extra)=>{try{fetch("/",{method:"POST",keepalive:true,headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:B.code,client:B.client,invoice:B.invoiceNumber,method:m,total:money(DUE()),gift_pfr:money(GIFT),plan:DEPELIG?(FULL?"full":"deposit"):"",tip:money(TIP),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
- document.querySelectorAll("[data-pm]").forEach(btn=>btn.onclick=()=>{const k=btn.dataset.pm;
+ document.querySelectorAll("[data-pm]").forEach(btn=>btn.onclick=()=>{const k=btn.dataset.pm;window.__picked=1;{const pn=$("#pNext");if(pn)pn.hidden=false;const pf=$("#payFirst");if(pf)pf.hidden=true}
   document.querySelectorAll("[data-pm]").forEach(x=>{const on=x===btn;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});
   $("#pmBox").hidden=false;document.querySelectorAll("[data-box]").forEach(x=>x.hidden=x.dataset.box!==k);
   $("#pmBox").scrollIntoView({behavior:"smooth",block:"nearest"});logPay(k,{step:"picked"})});
@@ -475,10 +475,10 @@ function pages(){
  window.__payNav=()=>go(i);
  let start=window.__pg||(PAID||B.status==="paid"?"secBring":signed()?"secPay":"secQuote");
  let i=Math.max(0,secs.findIndex(d=>d.id===start));
- const go=n=>{i=n;window.__pg=secs[i].id;secs.forEach((d,j)=>d.hidden=j!==i);
+ const go=n=>{i=n;window.__pg=secs[i].id;secs.forEach((d,j)=>d.hidden=j!==i);if(i===secs.length-1)window.__seenEnd=1;
   $("#pBack").hidden=i===0||(secs[i].id==="secSign"&&!signed());
-  $("#pNext").hidden=i===secs.length-1||(secs[i].id==="secSign"&&!signed())||(secs[i].id==="secPay"&&!payOk());
-  const pf=$("#payFirst");if(pf)pf.hidden=payOk();
+  $("#pNext").hidden=i===secs.length-1||(secs[i].id==="secSign"&&!signed())||(secs[i].id==="secPay"&&!(payOk()||window.__picked));
+  const pf=$("#payFirst");if(pf)pf.hidden=payOk()||!!window.__picked;steps();
   [...document.querySelectorAll("#steps .step")].forEach((el,k)=>el.classList.toggle("cur",k===stepOf(secs[i].id)));
   if(secs[i].id==="secPaw"&&fx)setTimeout(()=>fx.play(),300);
   window.scrollTo({top:0,behavior:"smooth"})};
