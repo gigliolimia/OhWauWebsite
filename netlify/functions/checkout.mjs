@@ -122,7 +122,7 @@ export default async (req) => {
       [`line_items[${gi}][price_data][currency]`]: "usd",
       [`line_items[${gi}][price_data][unit_amount]`]: String(giftCents),
       [`line_items[${gi}][price_data][product_data][name]`]: "Gift for Paws Fur Recovery rescue pups 💕",
-      [`line_items[${gi}][price_data][product_data][description]`]: "Collected by Oh Wau, Patitas! and donated to Paws Fur Recovery at the end of the year",
+      [`line_items[${gi}][price_data][product_data][description]`]: "100% goes to Paws Fur Recovery",
       "metadata[gift_pfr]": (giftCents / 100).toFixed(2),
     } : {}),
     success_url: `${site}/booking.html?b=${code}&paid=${dep ? "dep" : "1"}`,
