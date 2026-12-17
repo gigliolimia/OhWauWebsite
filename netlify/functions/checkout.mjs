@@ -87,7 +87,8 @@ export default async (req) => {
 
   // Deposits (Paw Promise 2026-12-14), same rule as booking.html: grooming and boarding charge a 50% deposit now,
   // unless the booking says "deposit": false (full amount) or a number (that percent), or a deposit was already paid.
-  const dep = b.status !== "paid" && !b.depositPaid && b.deposit !== false && b.deposit !== 0 &&
+  // ?full=1: the client chose to pay the whole amount now instead of the deposit.
+  const dep = url.searchParams.get("full") !== "1" && b.status !== "paid" && !b.depositPaid && b.deposit !== false && b.deposit !== 0 &&
     (typeof b.deposit === "number" || b.deposit === true || /groom|board/i.test(b.service || ""));
   const pct = typeof b.deposit === "number" && b.deposit > 0 && b.deposit < 100 ? b.deposit : 50;
   const r2 = (n) => Math.round(n * 100) / 100;
