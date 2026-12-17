@@ -52,7 +52,10 @@ export default async (req) => {
     const back = new URLSearchParams({ amount: amt.toFixed(2), ...(inv ? { inv } : {}), ...(first ? { name: first } : {}), ...(last && first !== name ? { last } : {}), ...(date ? { date } : {}),
       ...(isDep ? { dep: String(depP) } : {}),
       ...(rawItems.length ? { items: rawItems.map((x) => `${x.n}|${(x.c / 100).toFixed(2)}`).join("~") } : {}) });
-    const form = new URLSearchParams({
+    // Optional gift for Paws Fur Recovery: Oh Wau, Patitas! collects it and donates it all at year end. Capped at $500.
+  const giftCents = Math.round(Math.min(Math.max(Number(url.searchParams.get("gift")) || 0, 0), 500) * 100);
+  const gi = tipCents >= 50 ? 2 : 1;
+  const form = new URLSearchParams({
       mode: "payment",
       ...li,
       ...(tipCents >= 50 && !isDep ? { "metadata[tip]": (tipCents / 100).toFixed(2) } : {}),
@@ -113,6 +116,14 @@ export default async (req) => {
       "line_items[1][price_data][unit_amount]": String(tipCents),
       "line_items[1][price_data][product_data][name]": `Tip for ${b.pets}'s care team 💕`,
       "metadata[tip]": (tipCents / 100).toFixed(2),
+    } : {}),
+    ...(giftCents >= 100 ? {
+      [`line_items[${gi}][quantity]`]: "1",
+      [`line_items[${gi}][price_data][currency]`]: "usd",
+      [`line_items[${gi}][price_data][unit_amount]`]: String(giftCents),
+      [`line_items[${gi}][price_data][product_data][name]`]: "Gift for Paws Fur Recovery rescue pups 💕",
+      [`line_items[${gi}][price_data][product_data][description]`]: "Collected by Oh Wau, Patitas! and donated to Paws Fur Recovery at the end of the year",
+      "metadata[gift_pfr]": (giftCents / 100).toFixed(2),
     } : {}),
     success_url: `${site}/booking.html?b=${code}&paid=${dep ? "dep" : "1"}`,
     cancel_url: `${site}/booking.html?b=${code}`,
