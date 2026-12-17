@@ -415,8 +415,7 @@ ${PAID||B.status==="paid"?`<p style="margin-top:0">${esc(t("bringLead").replace(
 <ul class="visits">${B.paws.map((p,i)=>`<li><span>${L==="es"?"Patita":"Paw"} ${i+1} · ${esc(p.label)}</span><b>${esc(p.date)}</b></li>`).join("")}</ul>
 <details class="pawfine" style="font-size:13px;color:#6b5b55;margin:10px 0;text-align:left"><summary style="cursor:pointer;color:var(--pink-d);font-weight:800;text-align:center">${esc(t("pawMore"))}</summary><p style="margin:6px 0 0">${esc(t("pawFine"))}</p></details><button class="btn ghost block" type="button" id="magic">${esc(t("magic"))}</button></div></details>
 
-<details class="sec done" open id="secRev"><summary><span class="num">6</span><h2>${esc(t("rev"))}</h2><span class="chev">›</span></summary><div class="body review">
-<div class="stars">★★★★★</div><p>${esc(t("revLead"))}</p><a class="btn block" href="${REVIEW}">${esc(t("revBtn"))}</a></div></details>
+
 <div class="pnav"><button class="btn ghost" type="button" id="pBack">${esc(t("back"))}</button><button class="btn" type="button" id="pNext">${esc(t("next"))} →</button></div>
 <p class="foot">${esc(t("q"))} <a href="sms:+17727755227">(772) 775-5227</a> · <a href="https://wa.me/17727755227">WhatsApp</a><br>© 2026 OH WAU PATITAS LLC · ${L==="es"?"Hablamos español":"We speak Spanish"}</p>`;
  wire();
