@@ -2,7 +2,7 @@
 // Generated text. Used by booking.html and policy.html. Each service's terms = core + its add-on(s).
 // Boarding, daycare and pet rides use OWP_TERMS; grooming OWP_TERMS_GROOM; walks OWP_TERMS_WALK; visits/check-ins OWP_TERMS_VISIT.
 // One version for all; changing any wording means a new version (repeat clients re-sign).
-window.OWP_AGREEMENT_VERSION=window.OWP_GROOM_VERSION=window.OWP_WALK_VERSION=window.OWP_VISIT_VERSION="2026-12-14";
+window.OWP_AGREEMENT_VERSION=window.OWP_GROOM_VERSION=window.OWP_WALK_VERSION=window.OWP_VISIT_VERSION="2026-12-18";
 window.OWP_TERMS={
  "en": [
   [
@@ -10,6 +10,7 @@ window.OWP_TERMS={
    [
     "Your booking is confirmed once we receive your deposit, or your full payment for services paid up front. Grooming and boarding: 50% deposit at booking. Daycare, dog walks, pet visits and pet rides: paid in full before the service.",
     "Your deposit goes toward your total. Any balance must be paid before your pet goes home, or by the date on your booking.",
+    "Payments not received by the due date get a $25 late fee, added the day after it was due.",
     "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 5% off the service.",
     "Quotes are estimates. The final price depends on size, coat, behavior and time. We always tell you before adding anything.",
     "Tips are always optional and appreciated.",
@@ -144,6 +145,7 @@ window.OWP_TERMS={
    [
     "Su reserva queda confirmada cuando recibimos su depósito, o el pago completo en los servicios que se pagan por adelantado. Grooming y hospedaje: depósito del 50% al reservar. Guardería, paseos, visitas y transporte: se pagan completos antes del servicio.",
     "Su depósito se descuenta del total. Cualquier saldo se paga antes de que su mascota regrese a casa, o en la fecha de su reserva.",
+    "Los pagos que no recibimos en la fecha indicada tienen un cargo por atraso de $25, que se agrega al día siguiente.",
     "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 5% de descuento en el servicio.",
     "Las cotizaciones son estimados. El precio final depende del tamaño, pelaje, comportamiento y tiempo. Siempre le avisamos antes de agregar algo.",
     "Las propinas siempre son opcionales y se agradecen.",
@@ -280,6 +282,7 @@ window.OWP_TERMS_GROOM={
    [
     "Your booking is confirmed once we receive your deposit, or your full payment for services paid up front. Grooming and boarding: 50% deposit at booking. Daycare, dog walks, pet visits and pet rides: paid in full before the service.",
     "Your deposit goes toward your total. Any balance must be paid before your pet goes home, or by the date on your booking.",
+    "Payments not received by the due date get a $25 late fee, added the day after it was due.",
     "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 5% off the service.",
     "Quotes are estimates. The final price depends on size, coat, behavior and time. We always tell you before adding anything.",
     "Tips are always optional and appreciated.",
@@ -401,6 +404,7 @@ window.OWP_TERMS_GROOM={
    [
     "Su reserva queda confirmada cuando recibimos su depósito, o el pago completo en los servicios que se pagan por adelantado. Grooming y hospedaje: depósito del 50% al reservar. Guardería, paseos, visitas y transporte: se pagan completos antes del servicio.",
     "Su depósito se descuenta del total. Cualquier saldo se paga antes de que su mascota regrese a casa, o en la fecha de su reserva.",
+    "Los pagos que no recibimos en la fecha indicada tienen un cargo por atraso de $25, que se agrega al día siguiente.",
     "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 5% de descuento en el servicio.",
     "Las cotizaciones son estimados. El precio final depende del tamaño, pelaje, comportamiento y tiempo. Siempre le avisamos antes de agregar algo.",
     "Las propinas siempre son opcionales y se agradecen.",
@@ -524,6 +528,7 @@ window.OWP_TERMS_WALK={
    [
     "Your booking is confirmed once we receive your deposit, or your full payment for services paid up front. Grooming and boarding: 50% deposit at booking. Daycare, dog walks, pet visits and pet rides: paid in full before the service.",
     "Your deposit goes toward your total. Any balance must be paid before your pet goes home, or by the date on your booking.",
+    "Payments not received by the due date get a $25 late fee, added the day after it was due.",
     "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 5% off the service.",
     "Quotes are estimates. The final price depends on size, coat, behavior and time. We always tell you before adding anything.",
     "Tips are always optional and appreciated.",
@@ -641,6 +646,7 @@ window.OWP_TERMS_WALK={
    [
     "Su reserva queda confirmada cuando recibimos su depósito, o el pago completo en los servicios que se pagan por adelantado. Grooming y hospedaje: depósito del 50% al reservar. Guardería, paseos, visitas y transporte: se pagan completos antes del servicio.",
     "Su depósito se descuenta del total. Cualquier saldo se paga antes de que su mascota regrese a casa, o en la fecha de su reserva.",
+    "Los pagos que no recibimos en la fecha indicada tienen un cargo por atraso de $25, que se agrega al día siguiente.",
     "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 5% de descuento en el servicio.",
     "Las cotizaciones son estimados. El precio final depende del tamaño, pelaje, comportamiento y tiempo. Siempre le avisamos antes de agregar algo.",
     "Las propinas siempre son opcionales y se agradecen.",
@@ -760,6 +766,7 @@ window.OWP_TERMS_VISIT={
    [
     "Your booking is confirmed once we receive your deposit, or your full payment for services paid up front. Grooming and boarding: 50% deposit at booking. Daycare, dog walks, pet visits and pet rides: paid in full before the service.",
     "Your deposit goes toward your total. Any balance must be paid before your pet goes home, or by the date on your booking.",
+    "Payments not received by the due date get a $25 late fee, added the day after it was due.",
     "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 5% off the service.",
     "Quotes are estimates. The final price depends on size, coat, behavior and time. We always tell you before adding anything.",
     "Tips are always optional and appreciated.",
@@ -876,6 +883,7 @@ window.OWP_TERMS_VISIT={
    [
     "Su reserva queda confirmada cuando recibimos su depósito, o el pago completo en los servicios que se pagan por adelantado. Grooming y hospedaje: depósito del 50% al reservar. Guardería, paseos, visitas y transporte: se pagan completos antes del servicio.",
     "Su depósito se descuenta del total. Cualquier saldo se paga antes de que su mascota regrese a casa, o en la fecha de su reserva.",
+    "Los pagos que no recibimos en la fecha indicada tienen un cargo por atraso de $25, que se agrega al día siguiente.",
     "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 5% de descuento en el servicio.",
     "Las cotizaciones son estimados. El precio final depende del tamaño, pelaje, comportamiento y tiempo. Siempre le avisamos antes de agregar algo.",
     "Las propinas siempre son opcionales y se agradecen.",
@@ -994,6 +1002,7 @@ window.OWP_TERMS_ALL={
    [
     "Your booking is confirmed once we receive your deposit, or your full payment for services paid up front. Grooming and boarding: 50% deposit at booking. Daycare, dog walks, pet visits and pet rides: paid in full before the service.",
     "Your deposit goes toward your total. Any balance must be paid before your pet goes home, or by the date on your booking.",
+    "Payments not received by the due date get a $25 late fee, added the day after it was due.",
     "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 5% off the service.",
     "Quotes are estimates. The final price depends on size, coat, behavior and time. We always tell you before adding anything.",
     "Tips are always optional and appreciated.",
@@ -1164,6 +1173,7 @@ window.OWP_TERMS_ALL={
    [
     "Su reserva queda confirmada cuando recibimos su depósito, o el pago completo en los servicios que se pagan por adelantado. Grooming y hospedaje: depósito del 50% al reservar. Guardería, paseos, visitas y transporte: se pagan completos antes del servicio.",
     "Su depósito se descuenta del total. Cualquier saldo se paga antes de que su mascota regrese a casa, o en la fecha de su reserva.",
+    "Los pagos que no recibimos en la fecha indicada tienen un cargo por atraso de $25, que se agrega al día siguiente.",
     "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 5% de descuento en el servicio.",
     "Las cotizaciones son estimados. El precio final depende del tamaño, pelaje, comportamiento y tiempo. Siempre le avisamos antes de agregar algo.",
     "Las propinas siempre son opcionales y se agradecen.",
