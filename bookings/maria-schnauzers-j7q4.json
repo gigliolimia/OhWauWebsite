@@ -16,21 +16,91 @@
   "dueText": "50% deposit now to lock it in, rest after the groom Sat 12/19",
   "deposit": 50,
   "items": [
-    {"name": "Mini Schnauzer #1 – mobile groom, de-shedding + gland expression (travel included)", "n": 1, "qty": "1", "unit": 110, "total": 110},
-    {"name": "Mini Schnauzer #2 – mobile groom, de-shedding + gland expression (travel included)", "n": 1, "qty": "1", "unit": 110, "total": 110},
-    {"name": "10% off (1st visit)", "qty": "", "unit": -22, "total": -22}
+    {
+      "name": "Mini Schnauzer #1 – mobile groom, de-shedding + gland expression",
+      "n": 1,
+      "qty": "1",
+      "unit": 110,
+      "total": 110
+    },
+    {
+      "name": "Mini Schnauzer #2 – mobile groom, de-shedding + gland expression",
+      "n": 1,
+      "qty": "1",
+      "unit": 110,
+      "total": 110
+    },
+    {
+      "name": "10% off (1st visit)",
+      "qty": "",
+      "unit": -22,
+      "total": -22
+    }
   ],
   "discount": 22,
   "total": 198,
   "note": "",
   "pawsEarned": 1,
-  "paws": [{"label": "Groom for 2 Schnauzers", "date": "Dec 19, 2026"}],
-  "prefill": {"phone": "", "address": "", "emergency": "", "vet": "", "food": "", "meds": "", "behavior": "Anxiety and some aggression (told us at request)", "vetLimit": "", "email": ""},
+  "paws": [
+    {
+      "label": "Groom for 2 Schnauzers",
+      "date": "Dec 19, 2026"
+    }
+  ],
+  "prefill": {
+    "phone": "(561) 602-4496",
+    "address": "3231 Hemingway Dr, Jupiter, FL 33458",
+    "emergency": "",
+    "vet": "",
+    "food": "",
+    "meds": "",
+    "behavior": "Anxiety and some aggression (told us at request)",
+    "vetLimit": "",
+    "email": ""
+  },
   "transport": false,
   "schedule": [
-    {"icon": "🛁", "label": {"en": "Groom", "es": "Baño"}, "when": {"en": "Sat 12/19 · 10:30 AM", "es": "sáb 19/12 · 10:30 AM"}, "detail": {"en": "We come to you in Jupiter", "es": "Vamos a su casa en Jupiter"}},
-    {"icon": "🔒", "label": {"en": "Deposit", "es": "Depósito"}, "when": {"en": "$99 now", "es": "$99 ahora"}, "detail": {"en": "Locks in your spot", "es": "Asegura su cita"}},
-    {"icon": "💳", "label": {"en": "Rest due", "es": "Resto"}, "when": {"en": "$99 after the groom", "es": "$99 después del baño"}}
+    {
+      "icon": "🛁",
+      "label": {
+        "en": "Groom",
+        "es": "Baño"
+      },
+      "when": {
+        "en": "Sat 12/19 · 10:30 AM",
+        "es": "sáb 19/12 · 10:30 AM"
+      },
+      "detail": {
+        "en": "We come to you in Jupiter",
+        "es": "Vamos a su casa en Jupiter"
+      }
+    },
+    {
+      "icon": "🔒",
+      "label": {
+        "en": "Deposit",
+        "es": "Depósito"
+      },
+      "when": {
+        "en": "$99 now",
+        "es": "$99 ahora"
+      },
+      "detail": {
+        "en": "Locks in your spot",
+        "es": "Asegura su cita"
+      }
+    },
+    {
+      "icon": "💳",
+      "label": {
+        "en": "Rest due",
+        "es": "Resto"
+      },
+      "when": {
+        "en": "$99 after the groom",
+        "es": "$99 después del baño"
+      }
+    }
   ],
   "locked": false
 }
