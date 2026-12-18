@@ -1,6 +1,6 @@
 {
   "_note": "Paws Fur Recovery gifts. Update 'raised' with the REAL total of gifts collected (Netlify form payment-choice, field gift_pfr, plus Stripe metadata gift_pfr). Never put a made-up number here.",
   "goal": 500,
-  "raised": 0,
+  "raised": 100,
   "updated": "2026-12-17"
 }
