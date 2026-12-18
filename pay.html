@@ -54,7 +54,7 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
 .social{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}.social a{padding:10px 16px;border-radius:999px;color:#fff;font-weight:700;text-decoration:none}.wa{background:#25d366}.ig{background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4)}
 .foot b{color:#c2187a}
 [hidden]{display:none!important}
-.give{background:#fff}.give .gtop{display:flex;gap:12px;align-items:center}.give img{width:74px;height:74px;object-fit:cover;border-radius:14px;flex:none}
+.give{background:#fff}.gvid{width:100%;height:300px;object-fit:cover;object-position:center 60%;border-radius:14px;display:block;background:#fff}.give .gtop{display:flex;gap:12px;align-items:center}.give img{width:74px;height:74px;object-fit:cover;border-radius:14px;flex:none}
 .gbar{position:relative;height:16px;border-radius:999px;background:#ffe6f2;border:2px solid #f6d3e6;overflow:hidden;margin:12px 0 4px}
 .gbar i{position:absolute;left:0;top:0;bottom:0;background:#e8378f;border-radius:999px;transition:width .4s}.gbar i.you{background:repeating-linear-gradient(45deg,#f9a8cf 0 6px,#fcd1e6 6px 12px)}
 .gnum{display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:#6b5670}.gnum b{color:#c2187a}
@@ -82,7 +82,8 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#c2187a;padding-top:12px}
 
 <!-- 2b. Optional gift for Paws Fur Recovery (like Petco/PetSmart round-up). "raised" comes from rescue.json. -->
 <div class="card give" id="giveBox" hidden>
- <div class="gtop"><img src="images/rescue-pups.jpg" alt="Rescue pups from Paws Fur Recovery"><div><h2 class="pink">Help a rescue pup find home 🐶</h2><p class="small">Add a little gift for Paws Fur Recovery, a local nonprofit dog rescue. Totally optional!</p></div></div>
+ <video class="gvid" src="images/rescue-pups.mp4" poster="images/rescue-pups.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Rescue pups from Paws Fur Recovery"></video>
+ <h2 class="pink" style="margin-top:12px">Help a rescue pup find home 🐶</h2><p class="small">Add a little gift for Paws Fur Recovery, a local nonprofit dog rescue. Totally optional!</p>
  <div class="gbar" aria-hidden="true"><i class="you" id="gYou" style="width:0"></i><i id="gFill" style="width:0"></i></div>
  <div class="gnum"><span><b id="gRaised">$0</b> raised</span><span>Goal <b id="gGoal">$500</b></span></div>
  <div class="tips" id="gifts"><button type="button" class="tip on" data-g="0">No thanks</button><button type="button" class="tip" data-g="5">$5</button><button type="button" class="tip" data-g="15">$15</button><button type="button" class="tip" data-g="custom">Other</button></div>
