@@ -132,22 +132,22 @@ label.f span.req{color:var(--pink)}
 </style>
 
 <style>
-.paw{position:relative;text-align:center;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#ffd3e8,#fff 70%);padding:16px 10px}
+.paw{position:relative;text-align:center;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#ffd3e8,#fff 75%);padding:16px 6px}
 .paw h3{color:var(--pink-d);font-size:20px}
 .paw p{margin:2px 0 14px;font-size:14px;color:var(--mut)}
-.dots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;justify-items:center;max-width:380px;margin:0 auto}
+.dots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;justify-items:center;align-items:center;max-width:330px;margin:0 auto;padding:12px 10px}
 .dot{width:min(100%,92px);aspect-ratio:1;border-radius:50%;border:3px dashed #ff9ccc;display:grid;place-items:center;font:600 14px/1.1 Fredoka;color:var(--brown);transition:transform .4s,box-shadow .6s,background .6s;background:#fff}
 .dot small{display:block;font:500 11px Nunito;color:var(--mut)}
 .dot svg{width:46%;height:46%;fill:#ff9ccc;opacity:.55}
 .dot.prize{border-style:solid;border-color:var(--brown);background:#fff7ef}
-.dot.on{border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#ffb3d6,#ff4fa3 70%);color:#fff;box-shadow:0 0 0 4px #ff9ccc,0 0 30px 8px rgba(255,79,163,.7);transform:scale(1.06)}
+.dot.on{border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#ffb3d6,#ff4fa3 70%);color:#fff;box-shadow:0 0 0 4px #ff9ccc,0 0 14px 3px rgba(255,79,163,.55);transform:scale(1.04)}
 .dot.on svg{fill:#fff;opacity:1}
 .dot .pawi{width:60%;height:auto;opacity:.28}
 .dot.on .pawi{opacity:1}
-.dot.prize span{font:700 26px/1.05 Fredoka,sans-serif;color:var(--brown)}
-.dot.prize small{font:800 15px/1.2 Nunito,sans-serif;color:var(--brown);margin-top:4px}
+.dot.prize span{font:700 22px/1.05 Fredoka,sans-serif;color:var(--brown);text-align:center}
+.dot.prize small{font:800 11px/1.15 Nunito,sans-serif;color:var(--brown);margin-top:3px;letter-spacing:.2px}
 .dot.gold{position:relative;overflow:hidden;border:3px solid #d4a017;background:radial-gradient(circle at 35% 30%,#fff6c2,#f7d25c 45%,#d9a520 80%);box-shadow:0 0 0 4px #ffe9a3,0 0 18px 4px rgba(247,196,52,.55);animation:goldPulse 2.4s ease-in-out infinite}
-.dot.gold span{font-size:22px;color:#7a4b00;text-shadow:0 1px 0 #fff7d6}
+.dot.gold span{font-size:20px;color:#7a4b00;text-shadow:0 1px 0 #fff7d6}
 .dot.gold small{color:#7a4b00}
 .dot.gold::before,.dot.gold::after{content:"✦";position:absolute;color:#fff;font-size:14px;text-shadow:0 0 6px #fff;animation:twinkle 1.8s ease-in-out infinite}
 .dot.gold::before{top:16%;left:22%}
@@ -170,7 +170,7 @@ th.c,td.c{text-align:center}
 #fVet:disabled{background:#fff7ef;color:var(--mut)}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .visits{list-style:none;padding:0;margin:14px 0 0;text-align:left;font-size:14px}
-.visits li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #ff9ccc}.visits b{color:var(--pink-d);white-space:nowrap}
+.visits li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 2px;border-bottom:1px dashed #ff9ccc}.visits li span{flex:1;min-width:0}.visits b{color:var(--pink-d);white-space:nowrap;font-size:14px;text-align:right}
 .bring{list-style:none;padding:0;margin:0}
 .bring li{margin:8px 0}
 .bring label{display:flex;gap:12px;align-items:flex-start;background:var(--pink-xs);border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:700;transition:background .2s,border-color .2s}
@@ -365,8 +365,8 @@ ${saved?signedBlock:AG?`<p style="margin-top:0">${esc(t("againLead").replace("{d
 <div class="err" id="err" role="alert"></div>
 <div class="wnav"><button class="btn ghost" type="button" id="wBack">${esc(t("back"))}</button><button class="btn" type="button" id="send">${esc(t("submitG"))}</button></div>`:`<p style="margin-top:0">${esc(t(ONE?"signLead1":G?"signLeadG":"signLead"))}</p>
 <div class="wbar" aria-hidden="true"><div class="wfill" id="wfill"></div></div>
-<div class="wdots" id="wdots">${(ONE?t("wsteps").slice(3):G?t("wsteps").slice(2):t("wsteps")).map((n,i)=>`<span data-i="${i}">${i+1}. ${esc(n)}</span>`).join("")}</div>
-<section class="wstep" data-w="0"${G||ONE?" data-skip hidden":""}><h3>${esc(t("wsteps")[0])}</h3><div class="fields">
+<div class="wdots" id="wdots">${(ONE?t("wsteps").slice(3):G?t("wsteps").filter((x,i)=>i!==1):t("wsteps")).map((n,i)=>`<span data-i="${i}">${i+1}. ${esc(n)}</span>`).join("")}</div>
+<section class="wstep" data-w="0"${ONE?" data-skip hidden":""}><h3>${esc(t("wsteps")[0])}</h3><div class="fields">
 <input id="fPhone" type="hidden">
 ${(B.prefill||{}).email?`<input id="fEmail" type="hidden">`:""}
 ${B.transport||/groom|walk|visit/i.test(B.service||"")?((B.prefill||{}).address?`<input id="fAddr" type="hidden">`:`<label class="f full">${esc(t("addr"))} <span class="req">*</span><input id="fAddr" autocomplete="street-address" data-req></label>`):""}
