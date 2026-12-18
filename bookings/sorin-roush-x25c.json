@@ -1,5 +1,5 @@
 {
-  "code": "sorin-roush-n8w5",
+  "code": "sorin-roush-x25c",
   "status": "pending",
   "client": "Sorin C.",
   "firstName": "Sorin",
@@ -9,13 +9,13 @@
   "invoiceNumber": "026-B2",
   "internalNumber": "OWP-2026-1216",
   "sentOn": "2026-12-17",
-  "stayStart": "2026-12-26",
-  "stayEnd": "2026-12-27",
-  "stayText": "Sat, Dec 26 – Sun, Dec 27, 2026",
-  "dueText": "Deposit now, rest at drop-off Sat 12/26",
+  "stayStart": "2026-12-25",
+  "stayEnd": "2026-12-26",
+  "stayText": "Fri, Dec 25 – Sat, Dec 26, 2026",
+  "dueText": "Deposit now, rest at drop-off Fri 12/25",
   "items": [
     {
-      "name": "Roush 12/26–27",
+      "name": "Roush 12/25–26",
       "n": 1,
       "qty": "1 night",
       "unit": 50,
@@ -33,7 +33,7 @@
     },
     {
       "label": "Boarding for Roush",
-      "date": "Dec 26–27, 2026"
+      "date": "Dec 25–26, 2026"
     }
   ],
   "prefill": {
@@ -56,8 +56,8 @@
         "es": "Entrega"
       },
       "when": {
-        "en": "Sat 12/26 · around 12 PM",
-        "es": "sáb 26/12 · alrededor de las 12 PM"
+        "en": "Fri 12/25 · around 12 PM",
+        "es": "vie 25/12 · alrededor de las 12 PM"
       },
       "detail": {
         "en": "You bring Roush to us",
@@ -71,8 +71,8 @@
         "es": "Recogida"
       },
       "when": {
-        "en": "Sun 12/27 · morning",
-        "es": "dom 27/12 · en la mañana"
+        "en": "Sat 12/26 · morning",
+        "es": "sáb 26/12 · en la mañana"
       },
       "detail": {
         "en": "Roush goes home",
