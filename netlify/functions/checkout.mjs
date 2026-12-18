@@ -96,6 +96,18 @@ export default async (req) => {
     (typeof b.deposit === "number" || b.deposit === true || /groom|board/i.test(b.service || ""));
   const pct = typeof b.deposit === "number" && b.deposit > 0 && b.deposit < 100 ? b.deposit : 50;
   const r2 = (n) => Math.round(n * 100) / 100;
+
+  // Stop double charges (María 12/18 paid her deposit 3 times): if Stripe already has a successful payment
+  // of the same kind (deposit or full) for this booking, don't open another checkout.
+  const kind = dep ? "dep" : "full";
+  try {
+    const q = new URLSearchParams({ query: `metadata['booking']:'${code}' AND status:'succeeded'`, limit: "20" });
+    const ps = await fetch(`https://api.stripe.com/v1/payment_intents/search?${q}`, { headers: { Authorization: `Bearer ${key}` } });
+    const pj = await ps.json();
+    const hit = (pj.data || []).find((p) => (p.metadata?.kind || (/deposit/i.test(p.description || "") ? "dep" : "full")) === kind);
+    if (hit) return json({ already: true, error: "already paid" }, 409);
+  } catch (e) { /* if the check fails, still let the client pay */ }
+
   const amount = dep ? r2(Number(b.total) * pct / 100) : Number(b.total);
   const cents = Math.round(amount * 100);
   if (!Number.isFinite(cents) || cents < 50) return json({ error: "bad amount" }, 400);
@@ -138,6 +150,11 @@ export default async (req) => {
     ...(dep ? { "metadata[deposit]": `${pct}% of $${Number(b.total).toFixed(2)}` } : {}),
     "payment_intent_data[description]": `Oh Wau, Patitas! ${dep ? pct + "% deposit · " : ""}${b.invoiceNumber} · ${b.client} · ${b.pets}`,
     "payment_intent_data[metadata][booking]": code,
+    "payment_intent_data[metadata][kind]": kind,
+    // Card on file: save the card so the rest of the bill, add-ons, tip or Paw Promise fees can be charged later.
+    customer_creation: "always",
+    "payment_intent_data[setup_future_usage]": "off_session",
+    "custom_text[submit][message]": "Your card will be saved securely with Stripe. By paying, you allow Oh Wau, Patitas! to charge this card for the rest of your balance, add-ons, tip, and any fees in the Paw Promise you signed.",
   });
 
   const s = await fetch("https://api.stripe.com/v1/checkout/sessions", {

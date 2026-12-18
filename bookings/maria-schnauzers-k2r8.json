@@ -13,7 +13,7 @@
   "stayStart": "2026-12-19",
   "stayEnd": "2026-12-19",
   "stayText": "Sat, Dec 19, 2026",
-  "dueText": "50% deposit now to lock it in, rest after the groom Sat 12/19",
+  "dueText": "Sat 12/19, after the groom",
   "deposit": 50,
   "items": [
     {
@@ -35,10 +35,16 @@
       "qty": "",
       "unit": -22,
       "total": -22
+    },
+    {
+      "name": "Deposit paid",
+      "qty": "",
+      "unit": -99,
+      "total": -99
     }
   ],
   "discount": 22,
-  "total": 198,
+  "total": 99,
   "note": "",
   "pawsEarned": 1,
   "paws": [
@@ -76,31 +82,32 @@
       }
     },
     {
-      "icon": "🔒",
+      "icon": "✅",
       "label": {
         "en": "Deposit",
         "es": "Depósito"
       },
       "when": {
-        "en": "$99 now",
-        "es": "$99 ahora"
+        "en": "$99 paid",
+        "es": "$99 pagado"
       },
       "detail": {
-        "en": "Locks in your spot",
-        "es": "Asegura su cita"
+        "en": "Already taken off your total",
+        "es": "Ya se descontó de su total"
       }
     },
     {
       "icon": "💳",
       "label": {
-        "en": "Rest due",
-        "es": "Resto"
+        "en": "Payment due",
+        "es": "Pago"
       },
       "when": {
-        "en": "$99 after the groom",
-        "es": "$99 después del baño"
+        "en": "Sat 12/19, after the groom",
+        "es": "sáb 19/12, después del baño"
       }
     }
   ],
-  "locked": false
+  "locked": true,
+  "depositPaid": 99
 }

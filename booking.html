@@ -475,6 +475,7 @@ function wire(){
   // 1) Automatic: Stripe checkout for this booking's exact total + the tip they picked (no per-client links needed).
   pc.disabled=true;const old=pc.innerHTML;pc.textContent=t("opening");
   try{const r=await fetch("/.netlify/functions/checkout?b="+encodeURIComponent(B.code)+(DEPELIG&&FULL?"&full=1":"")+(GIFT?"&gift="+GIFT.toFixed(2):"")+(TIP&&!DEPON?"&tip="+TIP.toFixed(2):""),{method:"POST"});const d=await r.json();
+   if(d&&d.already){pc.textContent=L==="es"?"✓ Ya recibimos este pago":"✓ We already got this payment, thank you!";payMark("card");return}
    if(r.ok&&/^https:\/\/checkout\.stripe\.com\//.test(d.url)){logPay("card",{step:"opened",tip:money(TIP)});location.href=d.url;return}throw 0}
   catch(e){pc.disabled=false;pc.innerHTML=old;
    // 2) Backup only: old per-client Stripe links, used when they match the exact amount picked.
