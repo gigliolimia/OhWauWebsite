@@ -37,6 +37,9 @@ export default async (req) => {
     const itemize = !isDep && rawItems.length > 1 && rawItems.every((x) => x.c >= 1) && rawItems.reduce((t, x) => t + x.c, 0) === amtCents;
     const lines = itemize ? [...rawItems] : [{ n: label, c: amtCents, d: name ? `For ${name}` : "" }];
     if (tipCents >= 50 && !isDep) lines.push({ n: "Tip for your pet's care team", c: tipCents });
+    // Optional gift for Paws Fur Recovery chosen on the pay page. Capped at $500.
+    const giftCents = Math.round(Math.min(Math.max(Number(url.searchParams.get("gift")) || 0, 0), 500) * 100);
+    if (giftCents >= 100) lines.push({ n: "Gift for Paws Fur Recovery rescue pups 💕", c: giftCents, d: "100% goes to Paws Fur Recovery" });
     const li = {};
     lines.forEach((x, i) => {
       li[`line_items[${i}][quantity]`] = "1";
@@ -57,6 +60,7 @@ export default async (req) => {
       ...li,
       ...(tipCents >= 50 && !isDep ? { "metadata[tip]": (tipCents / 100).toFixed(2) } : {}),
       ...(isDep ? { "metadata[deposit]": `${depP}%` } : {}),
+      ...(giftCents >= 100 ? { "metadata[gift_pfr]": (giftCents / 100).toFixed(2), "payment_intent_data[metadata][gift_pfr]": (giftCents / 100).toFixed(2) } : {}),
       success_url: `${site}/pay.html?paid=1&${back}`,
       cancel_url: `${site}/pay.html?${back}`,
       "metadata[source]": "pay-page",
