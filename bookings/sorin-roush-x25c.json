@@ -15,15 +15,15 @@
   "dueText": "Deposit now, rest at drop-off Fri 12/25",
   "items": [
     {
-      "name": "Roush 12/25–26",
+      "name": "Roush 12/25–26 (holiday rate)",
       "n": 1,
       "qty": "1 night",
-      "unit": 50,
-      "total": 50
+      "unit": 53,
+      "total": 53
     }
   ],
   "discount": 0,
-  "total": 50,
+  "total": 53,
   "note": "",
   "pawsEarned": 2,
   "paws": [
