@@ -47,6 +47,18 @@
       "qty": "",
       "unit": -99,
       "total": -99
+    },
+    {
+      "name": "Propina, ¡gracias! (Zelle, 19/12)",
+      "qty": "",
+      "unit": 49.5,
+      "total": 49.5
+    },
+    {
+      "name": "Propina pagada (Zelle)",
+      "qty": "",
+      "unit": -49.5,
+      "total": -49.5
     }
   ],
   "discount": 22,
@@ -118,5 +130,7 @@
   "depositPaid": 99,
   "lang": "es",
   "balancePaid": 99,
-  "paidOn": "2026-12-19"
+  "paidOn": "2026-12-19",
+  "tipPaid": 49.5,
+  "lastPayMethod": "zelle"
 }
