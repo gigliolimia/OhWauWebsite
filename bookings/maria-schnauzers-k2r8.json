@@ -1,9 +1,9 @@
 {
   "code": "maria-schnauzers-k2r8",
-  "status": "pending",
+  "status": "paid",
   "client": "María F. Hernández",
   "firstName": "María",
-  "pets": "your 2 Schnauzers",
+  "pets": "sus 2 Schnauzers",
   "petType": "dog",
   "service": "Grooming",
   "invoiceNumber": "027-G1",
@@ -13,38 +13,44 @@
   "stayStart": "2026-12-19",
   "stayEnd": "2026-12-19",
   "stayText": "Sat, Dec 19, 2026",
-  "dueText": "Sat 12/19, after the groom",
+  "dueText": "Paid in full ✅",
   "deposit": 50,
   "items": [
     {
-      "name": "Mini Schnauzer #1 – mobile groom, de-shedding + gland expression",
+      "name": "Schnauzer mini #1 – grooming móvil, deslanado + vaciado de glándulas",
       "n": 1,
       "qty": "1",
       "unit": 110,
       "total": 110
     },
     {
-      "name": "Mini Schnauzer #2 – mobile groom, de-shedding + gland expression",
+      "name": "Schnauzer mini #2 – grooming móvil, deslanado + vaciado de glándulas",
       "n": 1,
       "qty": "1",
       "unit": 110,
       "total": 110
     },
     {
-      "name": "10% off (1st visit)",
+      "name": "10% de descuento (1ra visita)",
       "qty": "",
       "unit": -22,
       "total": -22
     },
     {
-      "name": "Deposit paid",
+      "name": "Depósito pagado",
+      "qty": "",
+      "unit": -99,
+      "total": -99
+    },
+    {
+      "name": "Saldo pagado (tarjeta, 19/12)",
       "qty": "",
       "unit": -99,
       "total": -99
     }
   ],
   "discount": 22,
-  "total": 99,
+  "total": 0,
   "note": "",
   "pawsEarned": 1,
   "paws": [
@@ -97,18 +103,20 @@
       }
     },
     {
-      "icon": "💳",
+      "icon": "✅",
       "label": {
-        "en": "Payment due",
-        "es": "Pago"
+        "en": "Paid",
+        "es": "Pagado"
       },
       "when": {
-        "en": "Sat 12/19, after the groom",
-        "es": "sáb 19/12, después del baño"
+        "en": "In full, 12/19 💛",
+        "es": "Completo, 19/12 💛"
       }
     }
   ],
   "locked": true,
   "depositPaid": 99,
-  "lang": "es"
+  "lang": "es",
+  "balancePaid": 99,
+  "paidOn": "2026-12-19"
 }

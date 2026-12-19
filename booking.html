@@ -329,10 +329,10 @@ const KEY=()=>"owp-signed-"+(B&&B.code)+(B&&B.signVer?"-v"+B.signVer:"");
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY()))}catch(e){}
 
 function steps(){
- const signed=!!saved||B.status==="signed",paid=PAID||B.status==="paid";
+ const paid=PAID||B.status==="paid",signed=!!saved||B.status==="signed"||B.status==="paid";
  const pd=paid||payOk();const st=[1,signed?1:0,pd?1:0,pd&&window.__seenEnd?1:0];
  $("#steps").innerHTML=t("steps").map((s,i)=>`<div class="step${st[i]?" done":""}"><b>${st[i]?"✓":i+1}</b>${esc(s)}</div>`).join("");
- $("#pill").textContent=signed?t("lockedIn"):(L==="es"?"Pendiente":"Pending");$("#pill").className="pill"+(signed?" ok":"");
+ $("#pill").textContent=B.status==="paid"?(L==="es"?"Pagado ✓":"Paid ✓"):signed?t("lockedIn"):(L==="es"?"Pendiente":"Pending");$("#pill").className="pill"+(signed?" ok":"");
 }
 
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-opt]");if(!b||!B||!B.options)return;try{localStorage.setItem("owp-opt-"+B.code,b.dataset.opt)}catch(x){}window.__pg="secQuote";applyOpt();render()});
