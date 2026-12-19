@@ -420,18 +420,27 @@ ${PAID||B.status==="paid"?`<p style="margin-top:0">${esc(t("bringLead").replace(
 </div></details>
 
 <details class="sec done" open id="secPaw"><summary><span class="num">5</span><h2>${esc(t("paw"))}</h2><span class="chev">›</span></summary><div class="body">
-${B.status==="paid"?`<div class="review" style="margin-bottom:16px">
-<p style="font-size:20px;font-weight:800;color:var(--pink-d);margin:4px 0">${L==="es"?"✅ ¡Pago recibido, todo listo!":"✅ Payment received, you're all set!"}</p>
-<p>${L==="es"?"Nos enorgullecemos de dar un cuidado especializado. ¡Gracias por confiar en nosotras con "+esc(B.pets)+"!":"We pride ourselves in specialized care. Thank you for trusting us with "+esc(B.pets)+"!"}</p>
-<a class="btn block" href="${REVIEW}" target="_blank" rel="noopener">⭐ ${esc(t("rev"))}</a>
-<p style="margin:14px 0 6px">${L==="es"?"🐶💖 ¿Quiere ayudar a perritos rescatados? Todo lo recaudado se dona a Paws Fur Recovery.":"🐶💖 Want to help rescue pups? Every gift goes to Paws Fur Recovery."}</p>
-<a class="btn ghost block" href="https://buy.stripe.com/cNi3cu77F1Ug6zoeYOfMA0h" target="_blank" rel="noopener">${L==="es"?"Donar a Paws Fur Recovery":"Give to Paws Fur Recovery"}</a>
-</div>`:""}
+${B.status==="paid"?`<div class="review" style="margin-bottom:16px"><p style="font-size:20px;font-weight:800;color:var(--pink-d);margin:4px 0">${L==="es"?"✅ ¡Pago recibido, mil gracias!":"✅ Payment received, thank you so much!"}</p><p>${L==="es"?"Nos enorgullecemos de dar un cuidado especializado. ¡Gracias por confiar en nosotras con "+esc(B.pets)+"! 💛":"We pride ourselves in specialized care. Thank you for trusting us with "+esc(B.pets)+"! 💛"}</p></div>`:""}
 <div class="paw" id="pawBox"><h3>${B.pawsEarned} ${esc(t(B.pawsEarned===1?"paw1":"paws"))}</h3><p>${esc(t("pawLead"))}</p>
 <div class="dots" id="dots">${spots.map((d,i)=>`<div class="dot${d?" prize":""}${i===5?" gold":""}">${d?`<span>${esc(d.t)}<small>${esc(d.s)}</small></span>`:paw}</div>`).join("")}</div>
 <canvas id="fx"></canvas></div>
 <ul class="visits">${B.paws.map((p,i)=>`<li><span>${L==="es"?"Patita":"Paw"} ${i+1} · ${esc(p.label)}</span><b>${esc(p.date)}</b></li>`).join("")}</ul>
-<details class="pawfine" style="font-size:13px;color:#6b5b55;margin:10px 0;text-align:left"><summary style="cursor:pointer;color:var(--pink-d);font-weight:800;text-align:center">${esc(t("pawMore"))}</summary><p style="margin:6px 0 0">${esc(t("pawFine"))}</p></details><button class="btn ghost block" type="button" id="magic">${esc(t("magic"))}</button></div></details>
+<details class="pawfine" style="font-size:13px;color:#6b5b55;margin:10px 0;text-align:left"><summary style="cursor:pointer;color:var(--pink-d);font-weight:800;text-align:center">${esc(t("pawMore"))}</summary><p style="margin:6px 0 0">${esc(t("pawFine"))}</p></details><button class="btn ghost block" type="button" id="magic">${esc(t("magic"))}</button>${B.status==="paid"?`<div class="thx">
+<div class="give" style="margin-top:18px"><div class="gtx"><b>${L==="es"?"🐶💖 ¿Quiere ayudar a perritos rescatados?":"🐶💖 Want to help rescue pups?"}</b><p>${L==="es"?"Todo lo recaudado se dona a Paws Fur Recovery. ¡Cualquier cantidad ayuda!":"Every gift goes to Paws Fur Recovery. Any amount helps!"}</p></div>
+<p style="font-weight:800;margin:10px 0 6px">${L==="es"?"1. Elija la cantidad":"1. Pick an amount"}</p>
+<div class="gbtns" id="dAmts">${[5,10,20].map(a=>`<button type="button" class="gb${a===10?" on":""}" data-damt="${a}">$${a}</button>`).join("")}<button type="button" class="gb" data-damt="other">${L==="es"?"Otra":"Other"}</button></div>
+<label class="tipc" id="dOther" hidden>$<input id="dIn" type="number" min="1" max="500" step="1" inputmode="decimal" placeholder="25"></label>
+<p style="font-weight:800;margin:12px 0 6px">${L==="es"?"2. Elija cómo donar":"2. Pick how to give"}</p>
+<div class="gbtns" style="flex-wrap:wrap">
+<button type="button" class="gb" data-dpm="zelle">Zelle</button>
+<a class="gb" data-dpm="cashapp" id="dCash" href="https://cash.app/$ilorita/10.00" rel="noopener" style="text-decoration:none">Cash App</a>
+<a class="gb" data-dpm="paypal" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2" target="_blank" rel="noopener" style="text-decoration:none">PayPal</a>
+<a class="gb" data-dpm="card" href="https://buy.stripe.com/cNi3cu77F1Ug6zoeYOfMA0h" target="_blank" rel="noopener" style="text-decoration:none">${L==="es"?"Tarjeta":"Card"}</a></div>
+<p id="dZelle" hidden style="margin:8px 0 0">${L==="es"?"Envíe por Zelle a":"Send by Zelle to"} <b>ohwaupatitas@hotmail.com</b> · <b id="dZamt">$10</b><br><small>${L==="es"?"¡Ya copiamos el correo!":"We copied the email for you!"}</small></p>
+<p class="gthanks" id="dThx" aria-live="polite"></p><small>${L==="es"?"Agregue “Paws Fur Recovery” en la nota 💕":"Add “Paws Fur Recovery” in the note 💕"}</small></div>
+<a class="btn block" style="margin-top:18px" href="${REVIEW}" target="_blank" rel="noopener">⭐ ${esc(t("rev"))}</a>
+<p style="text-align:center;font-size:14px;color:#6b5b55;margin:6px 0 0">${L==="es"?"¡Solo toma un minuto y nos ayuda muchísimo! 🐾":"It takes one minute and helps us so much! 🐾"}</p>
+</div>`:""}</div></details>
 
 
 <div class="pnav"><button class="btn ghost" type="button" id="pBack">${esc(t("back"))}</button><button class="btn" type="button" id="pNext">${esc(t("next"))} →</button></div>
@@ -444,6 +453,11 @@ function wire(){
  if(!/board/i.test(B.service||"")){const sb=$("#secBring");if(sb)sb.remove()}/* packing list is for boarding only */
  const cz=$("#cz");if(cz)cz.onclick=async()=>{try{await navigator.clipboard.writeText(ZELLE);cz.textContent=t("copied")}catch(e){cz.textContent=ZELLE}};
  $("#magic").onclick=()=>fx&&fx.play();
+ {let DA=10;const log=(m)=>{try{fetch("/",{method:"POST",keepalive:true,headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({"form-name":"payment-choice",booking:B.code,client:B.client,invoice:B.invoiceNumber,method:m,step:"rescue-gift",gift_pfr:"$"+DA,at:new Date().toISOString()}).toString()})}catch(e){}};
+  const setA=a=>{DA=Math.max(1,Math.round(+a||0));const c=$("#dCash");if(c)c.href="https://cash.app/$ilorita/"+DA.toFixed(2);const z=$("#dZamt");if(z)z.textContent="$"+DA};
+  document.querySelectorAll("[data-damt]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-damt]").forEach(x=>x.classList.toggle("on",x===b));const o=b.dataset.damt==="other";$("#dOther").hidden=!o;if(o){$("#dIn").focus()}else setA(b.dataset.damt)});
+  const di=$("#dIn");if(di)di.oninput=()=>setA(di.value);
+  document.querySelectorAll("[data-dpm]").forEach(b=>b.addEventListener("click",async()=>{const m=b.dataset.dpm;log(m);document.querySelectorAll("[data-dpm]").forEach(x=>x.classList.toggle("on",x===b));const zp=$("#dZelle");if(zp)zp.hidden=m!=="zelle";if(m==="zelle"){try{await navigator.clipboard.writeText(ZELLE)}catch(e){}}const th=$("#dThx");if(th)th.textContent=L==="es"?"¡Gracias por ayudar a los perritos! 💖✨":"Thank you for helping the pups! 💖✨";if(fx)fx.play()}));}
  const logPay=(m,extra)=>{try{fetch("/",{method:"POST",keepalive:true,headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:B.code,client:B.client,invoice:B.invoiceNumber,method:m,total:money(DUE()),gift_pfr:money(GIFT),plan:DEPELIG?(FULL?"full":"deposit"):"",tip:money(TIP),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
  document.querySelectorAll("[data-pm]").forEach(btn=>btn.onclick=()=>{const k=btn.dataset.pm;window.__picked=1;{const pn=$("#pNext");if(pn)pn.hidden=false;const pf=$("#payFirst");if(pf)pf.hidden=true}
   document.querySelectorAll("[data-pm]").forEach(x=>{const on=x===btn;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});
