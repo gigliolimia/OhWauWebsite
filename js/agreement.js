@@ -2,7 +2,7 @@
 // Generated text. Used by booking.html and policy.html. Each service's terms = core + its add-on(s).
 // Boarding, daycare and pet rides use OWP_TERMS; grooming OWP_TERMS_GROOM; walks OWP_TERMS_WALK; visits/check-ins OWP_TERMS_VISIT.
 // One version for all; changing any wording means a new version (repeat clients re-sign).
-window.OWP_AGREEMENT_VERSION=window.OWP_GROOM_VERSION=window.OWP_WALK_VERSION=window.OWP_VISIT_VERSION="2026-12-18";
+window.OWP_AGREEMENT_VERSION=window.OWP_GROOM_VERSION=window.OWP_WALK_VERSION=window.OWP_VISIT_VERSION="2026-12-18b";
 window.OWP_TERMS={
  "en": [
   [
@@ -81,7 +81,7 @@ window.OWP_TERMS={
    "Belongings and pickup",
    [
     "We're not responsible for collars, leashes, beds or toys left with your pet. Items left behind are kept 30 days, then donated.",
-    "Boarding, daycare and drop-off grooming: late pickup is $50 after 15 minutes, plus the regular rate for any extra night.",
+    "Boarding, daycare and drop-off grooming: we'll call and text you when your pet is ready. Please pick up within 15 minutes; after that there's a $15 late pickup fee. If your pet still isn't picked up, they stay with us at our $50 boarding rate for each night.",
     "If your pet isn't picked up and we can't reach you, we keep caring for your pet at the regular rate and contact your emergency contact. If your pet is still not picked up more than 10 days after we send written notice to your address, your pet may be considered abandoned under Florida law (Fla. Stat. 705.19) and turned over to St. Lucie County Animal Services. You still owe all fees."
    ]
   ],
@@ -217,7 +217,7 @@ window.OWP_TERMS={
    "Pertenencias y recogida",
    [
     "No somos responsables de collares, correas, camas o juguetes que deje con su mascota. Lo olvidado se guarda 30 días y luego se dona.",
-    "Hospedaje, guardería y grooming en nuestra casa: recoger tarde cuesta $50 después de 15 minutos, más la tarifa regular por cualquier noche extra.",
+    "Hospedaje, guardería y grooming en nuestra casa: le llamamos y le escribimos cuando su mascota esté lista. Recójala dentro de 15 minutos; después se cobra $15 por recoger tarde. Si aún no la recogen, se queda con nosotras a nuestra tarifa de hospedaje de $50 por noche.",
     "Si no recogen a su mascota y no logramos comunicarnos, la seguimos cuidando a la tarifa regular y llamamos a su contacto de emergencia. Si sigue sin recogerse más de 10 días después de enviarle aviso por escrito a su dirección, su mascota puede considerarse abandonada según la ley de Florida (Fla. Stat. 705.19) y entregarse a St. Lucie County Animal Services. Usted aún debe todos los cargos."
    ]
   ],
@@ -355,7 +355,7 @@ window.OWP_TERMS_GROOM={
    "Belongings and pickup",
    [
     "We're not responsible for collars, leashes, beds or toys left with your pet. Items left behind are kept 30 days, then donated.",
-    "Boarding, daycare and drop-off grooming: late pickup is $50 after 15 minutes, plus the regular rate for any extra night.",
+    "Boarding, daycare and drop-off grooming: we'll call and text you when your pet is ready. Please pick up within 15 minutes; after that there's a $15 late pickup fee. If your pet still isn't picked up, they stay with us at our $50 boarding rate for each night.",
     "If your pet isn't picked up and we can't reach you, we keep caring for your pet at the regular rate and contact your emergency contact. If your pet is still not picked up more than 10 days after we send written notice to your address, your pet may be considered abandoned under Florida law (Fla. Stat. 705.19) and turned over to St. Lucie County Animal Services. You still owe all fees."
    ]
   ],
@@ -478,7 +478,7 @@ window.OWP_TERMS_GROOM={
    "Pertenencias y recogida",
    [
     "No somos responsables de collares, correas, camas o juguetes que deje con su mascota. Lo olvidado se guarda 30 días y luego se dona.",
-    "Hospedaje, guardería y grooming en nuestra casa: recoger tarde cuesta $50 después de 15 minutos, más la tarifa regular por cualquier noche extra.",
+    "Hospedaje, guardería y grooming en nuestra casa: le llamamos y le escribimos cuando su mascota esté lista. Recójala dentro de 15 minutos; después se cobra $15 por recoger tarde. Si aún no la recogen, se queda con nosotras a nuestra tarifa de hospedaje de $50 por noche.",
     "Si no recogen a su mascota y no logramos comunicarnos, la seguimos cuidando a la tarifa regular y llamamos a su contacto de emergencia. Si sigue sin recogerse más de 10 días después de enviarle aviso por escrito a su dirección, su mascota puede considerarse abandonada según la ley de Florida (Fla. Stat. 705.19) y entregarse a St. Lucie County Animal Services. Usted aún debe todos los cargos."
    ]
   ],
@@ -603,7 +603,7 @@ window.OWP_TERMS_WALK={
    "Belongings and pickup",
    [
     "We're not responsible for collars, leashes, beds or toys left with your pet. Items left behind are kept 30 days, then donated.",
-    "Boarding, daycare and drop-off grooming: late pickup is $50 after 15 minutes, plus the regular rate for any extra night.",
+    "Boarding, daycare and drop-off grooming: we'll call and text you when your pet is ready. Please pick up within 15 minutes; after that there's a $15 late pickup fee. If your pet still isn't picked up, they stay with us at our $50 boarding rate for each night.",
     "If your pet isn't picked up and we can't reach you, we keep caring for your pet at the regular rate and contact your emergency contact. If your pet is still not picked up more than 10 days after we send written notice to your address, your pet may be considered abandoned under Florida law (Fla. Stat. 705.19) and turned over to St. Lucie County Animal Services. You still owe all fees."
    ]
   ],
@@ -722,7 +722,7 @@ window.OWP_TERMS_WALK={
    "Pertenencias y recogida",
    [
     "No somos responsables de collares, correas, camas o juguetes que deje con su mascota. Lo olvidado se guarda 30 días y luego se dona.",
-    "Hospedaje, guardería y grooming en nuestra casa: recoger tarde cuesta $50 después de 15 minutos, más la tarifa regular por cualquier noche extra.",
+    "Hospedaje, guardería y grooming en nuestra casa: le llamamos y le escribimos cuando su mascota esté lista. Recójala dentro de 15 minutos; después se cobra $15 por recoger tarde. Si aún no la recogen, se queda con nosotras a nuestra tarifa de hospedaje de $50 por noche.",
     "Si no recogen a su mascota y no logramos comunicarnos, la seguimos cuidando a la tarifa regular y llamamos a su contacto de emergencia. Si sigue sin recogerse más de 10 días después de enviarle aviso por escrito a su dirección, su mascota puede considerarse abandonada según la ley de Florida (Fla. Stat. 705.19) y entregarse a St. Lucie County Animal Services. Usted aún debe todos los cargos."
    ]
   ],
@@ -843,7 +843,7 @@ window.OWP_TERMS_VISIT={
    "Belongings and pickup",
    [
     "We're not responsible for collars, leashes, beds or toys left with your pet. Items left behind are kept 30 days, then donated.",
-    "Boarding, daycare and drop-off grooming: late pickup is $50 after 15 minutes, plus the regular rate for any extra night.",
+    "Boarding, daycare and drop-off grooming: we'll call and text you when your pet is ready. Please pick up within 15 minutes; after that there's a $15 late pickup fee. If your pet still isn't picked up, they stay with us at our $50 boarding rate for each night.",
     "If your pet isn't picked up and we can't reach you, we keep caring for your pet at the regular rate and contact your emergency contact. If your pet is still not picked up more than 10 days after we send written notice to your address, your pet may be considered abandoned under Florida law (Fla. Stat. 705.19) and turned over to St. Lucie County Animal Services. You still owe all fees."
    ]
   ],
@@ -961,7 +961,7 @@ window.OWP_TERMS_VISIT={
    "Pertenencias y recogida",
    [
     "No somos responsables de collares, correas, camas o juguetes que deje con su mascota. Lo olvidado se guarda 30 días y luego se dona.",
-    "Hospedaje, guardería y grooming en nuestra casa: recoger tarde cuesta $50 después de 15 minutos, más la tarifa regular por cualquier noche extra.",
+    "Hospedaje, guardería y grooming en nuestra casa: le llamamos y le escribimos cuando su mascota esté lista. Recójala dentro de 15 minutos; después se cobra $15 por recoger tarde. Si aún no la recogen, se queda con nosotras a nuestra tarifa de hospedaje de $50 por noche.",
     "Si no recogen a su mascota y no logramos comunicarnos, la seguimos cuidando a la tarifa regular y llamamos a su contacto de emergencia. Si sigue sin recogerse más de 10 días después de enviarle aviso por escrito a su dirección, su mascota puede considerarse abandonada según la ley de Florida (Fla. Stat. 705.19) y entregarse a St. Lucie County Animal Services. Usted aún debe todos los cargos."
    ]
   ],
@@ -1081,7 +1081,7 @@ window.OWP_TERMS_ALL={
    "Belongings and pickup",
    [
     "We're not responsible for collars, leashes, beds or toys left with your pet. Items left behind are kept 30 days, then donated.",
-    "Boarding, daycare and drop-off grooming: late pickup is $50 after 15 minutes, plus the regular rate for any extra night.",
+    "Boarding, daycare and drop-off grooming: we'll call and text you when your pet is ready. Please pick up within 15 minutes; after that there's a $15 late pickup fee. If your pet still isn't picked up, they stay with us at our $50 boarding rate for each night.",
     "If your pet isn't picked up and we can't reach you, we keep caring for your pet at the regular rate and contact your emergency contact. If your pet is still not picked up more than 10 days after we send written notice to your address, your pet may be considered abandoned under Florida law (Fla. Stat. 705.19) and turned over to St. Lucie County Animal Services. You still owe all fees."
    ]
   ],
@@ -1253,7 +1253,7 @@ window.OWP_TERMS_ALL={
    "Pertenencias y recogida",
    [
     "No somos responsables de collares, correas, camas o juguetes que deje con su mascota. Lo olvidado se guarda 30 días y luego se dona.",
-    "Hospedaje, guardería y grooming en nuestra casa: recoger tarde cuesta $50 después de 15 minutos, más la tarifa regular por cualquier noche extra.",
+    "Hospedaje, guardería y grooming en nuestra casa: le llamamos y le escribimos cuando su mascota esté lista. Recójala dentro de 15 minutos; después se cobra $15 por recoger tarde. Si aún no la recogen, se queda con nosotras a nuestra tarifa de hospedaje de $50 por noche.",
     "Si no recogen a su mascota y no logramos comunicarnos, la seguimos cuidando a la tarifa regular y llamamos a su contacto de emergencia. Si sigue sin recogerse más de 10 días después de enviarle aviso por escrito a su dirección, su mascota puede considerarse abandonada según la ley de Florida (Fla. Stat. 705.19) y entregarse a St. Lucie County Animal Services. Usted aún debe todos los cargos."
    ]
   ],
