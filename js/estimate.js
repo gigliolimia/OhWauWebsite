@@ -38,7 +38,7 @@
         // Public code for social media posts
         PAWLIDAYS25: {
           off: 25,
-          until: "2026-12-31",
+          until: "2027-01-31", // runs into the January slow season (holiday regrooms)
           en: "PAWLIDAYS25: $25 off your holiday groom (−$AMT).",
           es: "PAWLIDAYS25: $25 de descuento en tu grooming navideño (−$AMT).",
         },
