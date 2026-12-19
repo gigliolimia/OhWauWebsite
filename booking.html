@@ -420,6 +420,13 @@ ${PAID||B.status==="paid"?`<p style="margin-top:0">${esc(t("bringLead").replace(
 </div></details>
 
 <details class="sec done" open id="secPaw"><summary><span class="num">5</span><h2>${esc(t("paw"))}</h2><span class="chev">›</span></summary><div class="body">
+${B.status==="paid"?`<div class="review" style="margin-bottom:16px">
+<p style="font-size:20px;font-weight:800;color:var(--pink-d);margin:4px 0">${L==="es"?"✅ ¡Pago recibido, todo listo!":"✅ Payment received, you're all set!"}</p>
+<p>${L==="es"?"Nos enorgullecemos de dar un cuidado especializado. ¡Gracias por confiar en nosotras con "+esc(B.pets)+"!":"We pride ourselves in specialized care. Thank you for trusting us with "+esc(B.pets)+"!"}</p>
+<a class="btn block" href="${REVIEW}" target="_blank" rel="noopener">⭐ ${esc(t("rev"))}</a>
+<p style="margin:14px 0 6px">${L==="es"?"🐶💖 ¿Quiere ayudar a perritos rescatados? Todo lo recaudado se dona a Paws Fur Recovery.":"🐶💖 Want to help rescue pups? Every gift goes to Paws Fur Recovery."}</p>
+<a class="btn ghost block" href="https://buy.stripe.com/cNi3cu77F1Ug6zoeYOfMA0h" target="_blank" rel="noopener">${L==="es"?"Donar a Paws Fur Recovery":"Give to Paws Fur Recovery"}</a>
+</div>`:""}
 <div class="paw" id="pawBox"><h3>${B.pawsEarned} ${esc(t(B.pawsEarned===1?"paw1":"paws"))}</h3><p>${esc(t("pawLead"))}</p>
 <div class="dots" id="dots">${spots.map((d,i)=>`<div class="dot${d?" prize":""}${i===5?" gold":""}">${d?`<span>${esc(d.t)}<small>${esc(d.s)}</small></span>`:paw}</div>`).join("")}</div>
 <canvas id="fx"></canvas></div>
@@ -498,7 +505,7 @@ function pages(){
  const stepOf=id=>({secQuote:0,secSign:1,secPay:2}[id]??3);
  const signed=()=>!!saved||B.status==="signed";
  window.__payNav=()=>go(i);
- let start=window.__pg||(PAID||B.status==="paid"?"secBring":signed()?"secPay":"secQuote");
+ let start=window.__pg||(B.status==="paid"?"secPaw":PAID||B.status==="paid"?"secBring":signed()?"secPay":"secQuote");
  let i=Math.max(0,secs.findIndex(d=>d.id===start));
  const go=n=>{i=n;window.__pg=secs[i].id;secs.forEach((d,j)=>d.hidden=j!==i);if(i===secs.length-1)window.__seenEnd=1;
   $("#pBack").hidden=i===0||(secs[i].id==="secSign"&&!signed());
