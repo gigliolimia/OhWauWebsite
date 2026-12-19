@@ -2,7 +2,7 @@
 // Generated text. Used by booking.html and policy.html. Each service's terms = core + its add-on(s).
 // Boarding, daycare and pet rides use OWP_TERMS; grooming OWP_TERMS_GROOM; walks OWP_TERMS_WALK; visits/check-ins OWP_TERMS_VISIT.
 // One version for all; changing any wording means a new version (repeat clients re-sign).
-window.OWP_AGREEMENT_VERSION=window.OWP_GROOM_VERSION=window.OWP_WALK_VERSION=window.OWP_VISIT_VERSION="2026-12-18d";
+window.OWP_AGREEMENT_VERSION=window.OWP_GROOM_VERSION=window.OWP_WALK_VERSION=window.OWP_VISIT_VERSION="2026-12-18e";
 window.OWP_TERMS={
  "en": [
   [
@@ -12,7 +12,7 @@ window.OWP_TERMS={
     "Your deposit goes toward your total. Any balance must be paid before your pet goes home, or by the date on your booking.",
     "Payments not received by the due date get a $25 late fee, added the day after it was due.",
     "If we have to collect an unpaid balance, you also pay our reasonable collection costs, court costs and attorney's fees.",
-    "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 5% off the service.",
+    "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 3% off the service.",
     "Quotes are estimates. The final price depends on size, coat, behavior and time. We always tell you before adding anything.",
     "Tips are always optional and appreciated.",
     "Prices may change, with notice before your next booking.",
@@ -148,7 +148,7 @@ window.OWP_TERMS={
     "Su depósito se descuenta del total. Cualquier saldo se paga antes de que su mascota regrese a casa, o en la fecha de su reserva.",
     "Los pagos que no recibimos en la fecha indicada tienen un cargo por atraso de $25, que se agrega al día siguiente.",
     "Si tenemos que cobrar un saldo pendiente, usted también paga los costos razonables de cobro, los costos de la corte y los honorarios de abogado.",
-    "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 5% de descuento en el servicio.",
+    "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 3% de descuento en el servicio.",
     "Las cotizaciones son estimados. El precio final depende del tamaño, pelaje, comportamiento y tiempo. Siempre le avisamos antes de agregar algo.",
     "Las propinas siempre son opcionales y se agradecen.",
     "Los precios pueden cambiar, con aviso antes de su próxima reserva.",
@@ -286,7 +286,7 @@ window.OWP_TERMS_GROOM={
     "Your deposit goes toward your total. Any balance must be paid before your pet goes home, or by the date on your booking.",
     "Payments not received by the due date get a $25 late fee, added the day after it was due.",
     "If we have to collect an unpaid balance, you also pay our reasonable collection costs, court costs and attorney's fees.",
-    "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 5% off the service.",
+    "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 3% off the service.",
     "Quotes are estimates. The final price depends on size, coat, behavior and time. We always tell you before adding anything.",
     "Tips are always optional and appreciated.",
     "Prices may change, with notice before your next booking.",
@@ -409,7 +409,7 @@ window.OWP_TERMS_GROOM={
     "Su depósito se descuenta del total. Cualquier saldo se paga antes de que su mascota regrese a casa, o en la fecha de su reserva.",
     "Los pagos que no recibimos en la fecha indicada tienen un cargo por atraso de $25, que se agrega al día siguiente.",
     "Si tenemos que cobrar un saldo pendiente, usted también paga los costos razonables de cobro, los costos de la corte y los honorarios de abogado.",
-    "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 5% de descuento en el servicio.",
+    "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 3% de descuento en el servicio.",
     "Las cotizaciones son estimados. El precio final depende del tamaño, pelaje, comportamiento y tiempo. Siempre le avisamos antes de agregar algo.",
     "Las propinas siempre son opcionales y se agradecen.",
     "Los precios pueden cambiar, con aviso antes de su próxima reserva.",
@@ -534,7 +534,7 @@ window.OWP_TERMS_WALK={
     "Your deposit goes toward your total. Any balance must be paid before your pet goes home, or by the date on your booking.",
     "Payments not received by the due date get a $25 late fee, added the day after it was due.",
     "If we have to collect an unpaid balance, you also pay our reasonable collection costs, court costs and attorney's fees.",
-    "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 5% off the service.",
+    "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 3% off the service.",
     "Quotes are estimates. The final price depends on size, coat, behavior and time. We always tell you before adding anything.",
     "Tips are always optional and appreciated.",
     "Prices may change, with notice before your next booking.",
@@ -653,7 +653,7 @@ window.OWP_TERMS_WALK={
     "Su depósito se descuenta del total. Cualquier saldo se paga antes de que su mascota regrese a casa, o en la fecha de su reserva.",
     "Los pagos que no recibimos en la fecha indicada tienen un cargo por atraso de $25, que se agrega al día siguiente.",
     "Si tenemos que cobrar un saldo pendiente, usted también paga los costos razonables de cobro, los costos de la corte y los honorarios de abogado.",
-    "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 5% de descuento en el servicio.",
+    "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 3% de descuento en el servicio.",
     "Las cotizaciones son estimados. El precio final depende del tamaño, pelaje, comportamiento y tiempo. Siempre le avisamos antes de agregar algo.",
     "Las propinas siempre son opcionales y se agradecen.",
     "Los precios pueden cambiar, con aviso antes de su próxima reserva.",
@@ -774,7 +774,7 @@ window.OWP_TERMS_VISIT={
     "Your deposit goes toward your total. Any balance must be paid before your pet goes home, or by the date on your booking.",
     "Payments not received by the due date get a $25 late fee, added the day after it was due.",
     "If we have to collect an unpaid balance, you also pay our reasonable collection costs, court costs and attorney's fees.",
-    "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 5% off the service.",
+    "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 3% off the service.",
     "Quotes are estimates. The final price depends on size, coat, behavior and time. We always tell you before adding anything.",
     "Tips are always optional and appreciated.",
     "Prices may change, with notice before your next booking.",
@@ -892,7 +892,7 @@ window.OWP_TERMS_VISIT={
     "Su depósito se descuenta del total. Cualquier saldo se paga antes de que su mascota regrese a casa, o en la fecha de su reserva.",
     "Los pagos que no recibimos en la fecha indicada tienen un cargo por atraso de $25, que se agrega al día siguiente.",
     "Si tenemos que cobrar un saldo pendiente, usted también paga los costos razonables de cobro, los costos de la corte y los honorarios de abogado.",
-    "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 5% de descuento en el servicio.",
+    "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 3% de descuento en el servicio.",
     "Las cotizaciones son estimados. El precio final depende del tamaño, pelaje, comportamiento y tiempo. Siempre le avisamos antes de agregar algo.",
     "Las propinas siempre son opcionales y se agradecen.",
     "Los precios pueden cambiar, con aviso antes de su próxima reserva.",
@@ -1012,7 +1012,7 @@ window.OWP_TERMS_ALL={
     "Your deposit goes toward your total. Any balance must be paid before your pet goes home, or by the date on your booking.",
     "Payments not received by the due date get a $25 late fee, added the day after it was due.",
     "If we have to collect an unpaid balance, you also pay our reasonable collection costs, court costs and attorney's fees.",
-    "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 5% off the service.",
+    "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 3% off the service.",
     "Quotes are estimates. The final price depends on size, coat, behavior and time. We always tell you before adding anything.",
     "Tips are always optional and appreciated.",
     "Prices may change, with notice before your next booking.",
@@ -1184,7 +1184,7 @@ window.OWP_TERMS_ALL={
     "Su depósito se descuenta del total. Cualquier saldo se paga antes de que su mascota regrese a casa, o en la fecha de su reserva.",
     "Los pagos que no recibimos en la fecha indicada tienen un cargo por atraso de $25, que se agrega al día siguiente.",
     "Si tenemos que cobrar un saldo pendiente, usted también paga los costos razonables de cobro, los costos de la corte y los honorarios de abogado.",
-    "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 5% de descuento en el servicio.",
+    "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 3% de descuento en el servicio.",
     "Las cotizaciones son estimados. El precio final depende del tamaño, pelaje, comportamiento y tiempo. Siempre le avisamos antes de agregar algo.",
     "Las propinas siempre son opcionales y se agradecen.",
     "Los precios pueden cambiar, con aviso antes de su próxima reserva.",
