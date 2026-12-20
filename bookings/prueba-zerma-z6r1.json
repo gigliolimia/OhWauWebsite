@@ -1,7 +1,7 @@
 {
   "code": "prueba-zerma-z6r1",
   "status": "pending",
-  "client": "Test – Zerma",
+  "client": "Prueba – Zerma",
   "firstName": "Zerma",
   "pets": "sus 2 peluditos",
   "petType": "dog",
@@ -96,7 +96,7 @@
       }
     }
   ],
-  "lang": "en",
+  "lang": "es",
   "lastPayMethod": "zelle",
   "emergencyOptional": true
 }
