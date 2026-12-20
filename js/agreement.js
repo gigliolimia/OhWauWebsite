@@ -2,7 +2,7 @@
 // Generated text. Used by booking.html and policy.html. Each service's terms = core + its add-on(s).
 // Boarding, daycare and pet rides use OWP_TERMS; grooming OWP_TERMS_GROOM; walks OWP_TERMS_WALK; visits/check-ins OWP_TERMS_VISIT.
 // One version for all; changing any wording means a new version (repeat clients re-sign).
-window.OWP_AGREEMENT_VERSION=window.OWP_GROOM_VERSION=window.OWP_WALK_VERSION=window.OWP_VISIT_VERSION="2026-12-18f";
+window.OWP_AGREEMENT_VERSION=window.OWP_GROOM_VERSION=window.OWP_WALK_VERSION=window.OWP_VISIT_VERSION="2026-12-19a";
 window.OWP_TERMS={
  "en": [
   [
@@ -13,7 +13,9 @@ window.OWP_TERMS={
     "Payments not received by the due date get a $25 late fee, added the day after it was due.",
     "If we have to collect an unpaid balance, you also pay our reasonable collection costs, court costs and attorney's fees.",
     "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 3% off the service.",
+    "Deposits are paid by card, and we keep that card on file. Your balance is paid the same way you paid last time, or any other way you choose. If a balance isn't paid by the end of the day it's due, we may charge your card on file.",
     "Quotes are estimates. The final price depends on size, coat, behavior and time. We always tell you before adding anything.",
+    "Coming to us (drop-off or pickup)? Please text us 15 minutes before you arrive so our team is ready for you. If we don't hear from you and can't take care of your pet at the scheduled time because we weren't told you were coming, we're not responsible for the delay.",
     "Tips are always optional and appreciated.",
     "Prices may change, with notice before your next booking.",
     "A returned or disputed payment carries a $30 fee. If you have a question about a charge, please text us first so we can fix it fast."
@@ -150,7 +152,9 @@ window.OWP_TERMS={
     "Los pagos que no recibimos en la fecha indicada tienen un cargo por atraso de $25, que se agrega al día siguiente.",
     "Si tenemos que cobrar un saldo pendiente, usted también paga los costos razonables de cobro, los costos de la corte y los honorarios de abogado.",
     "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 3% de descuento en el servicio.",
+    "Los depósitos se pagan con tarjeta, y guardamos esa tarjeta en su cuenta. El saldo se paga igual que la última vez, o de la forma que usted prefiera. Si el saldo no se paga al final del día en que vence, podemos cobrarlo a la tarjeta guardada.",
     "Las cotizaciones son estimados. El precio final depende del tamaño, pelaje, comportamiento y tiempo. Siempre le avisamos antes de agregar algo.",
+    "¿Viene a nosotras (para dejar o recoger a su mascota)? Por favor escríbanos 15 minutos antes de llegar para que nuestro equipo esté listo. Si no nos avisa y no podemos atender a su mascota a la hora programada porque no sabíamos que venía, no somos responsables del retraso.",
     "Las propinas siempre son opcionales y se agradecen.",
     "Los precios pueden cambiar, con aviso antes de su próxima reserva.",
     "Un pago devuelto o disputado tiene un cargo de $30. Si tiene una pregunta sobre un cobro, escríbanos primero para arreglarlo rápido."
@@ -289,7 +293,9 @@ window.OWP_TERMS_GROOM={
     "Payments not received by the due date get a $25 late fee, added the day after it was due.",
     "If we have to collect an unpaid balance, you also pay our reasonable collection costs, court costs and attorney's fees.",
     "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 3% off the service.",
+    "Deposits are paid by card, and we keep that card on file. Your balance is paid the same way you paid last time, or any other way you choose. If a balance isn't paid by the end of the day it's due, we may charge your card on file.",
     "Quotes are estimates. The final price depends on size, coat, behavior and time. We always tell you before adding anything.",
+    "Coming to us (drop-off or pickup)? Please text us 15 minutes before you arrive so our team is ready for you. If we don't hear from you and can't take care of your pet at the scheduled time because we weren't told you were coming, we're not responsible for the delay.",
     "Tips are always optional and appreciated.",
     "Prices may change, with notice before your next booking.",
     "A returned or disputed payment carries a $30 fee. If you have a question about a charge, please text us first so we can fix it fast."
@@ -401,6 +407,22 @@ window.OWP_TERMS_GROOM={
     "If there are too many fleas to groom safely, we stop, your pet goes home, and 20% of the groom price is charged.",
     "Not happy with a groom? Tell us within 48 hours and we'll make it right."
    ]
+  ],
+  [
+   "Grooming while you're not home (optional)",
+   [
+    "Available after your pet's first groom with you home, and only if you choose it.",
+    "By choosing this, you allow Oh Wau, Patitas! to enter your home to pick up and return your pet.",
+    "You give us a door code, garage code or lockbox. Keys stay in a lockbox at your home; we don't keep keys.",
+    "Have your pet in a crate or a closed room near the door, with other rooms closed. If your pet gets out while we open the door, we'll do our best to catch them, but we're not responsible.",
+    "Keep the path to your pet clear and safe, and tell us about anything we should know (alarm, other pets, loose steps).",
+    "We only enter to get your pet and bring them back. We go nowhere else in your home.",
+    "We text you when we arrive and when we leave, with a photo of your pet and the door locked.",
+    "Your deposit card stays on file. After the groom, you pay the rest the same way you paid last time, or another way you choose. If it isn't paid by the end of the day, we charge your card on file.",
+    "If we can't get in or can't safely reach your pet, 80% of the groom price is charged.",
+    "If your pet seems sick or hurt, the Emergencies and vet care section applies.",
+    "We lock what we unlocked. We're not responsible for your home's security after that."
+   ]
   ]
  ],
  "es": [
@@ -412,7 +434,9 @@ window.OWP_TERMS_GROOM={
     "Los pagos que no recibimos en la fecha indicada tienen un cargo por atraso de $25, que se agrega al día siguiente.",
     "Si tenemos que cobrar un saldo pendiente, usted también paga los costos razonables de cobro, los costos de la corte y los honorarios de abogado.",
     "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 3% de descuento en el servicio.",
+    "Los depósitos se pagan con tarjeta, y guardamos esa tarjeta en su cuenta. El saldo se paga igual que la última vez, o de la forma que usted prefiera. Si el saldo no se paga al final del día en que vence, podemos cobrarlo a la tarjeta guardada.",
     "Las cotizaciones son estimados. El precio final depende del tamaño, pelaje, comportamiento y tiempo. Siempre le avisamos antes de agregar algo.",
+    "¿Viene a nosotras (para dejar o recoger a su mascota)? Por favor escríbanos 15 minutos antes de llegar para que nuestro equipo esté listo. Si no nos avisa y no podemos atender a su mascota a la hora programada porque no sabíamos que venía, no somos responsables del retraso.",
     "Las propinas siempre son opcionales y se agradecen.",
     "Los precios pueden cambiar, con aviso antes de su próxima reserva.",
     "Un pago devuelto o disputado tiene un cargo de $30. Si tiene una pregunta sobre un cobro, escríbanos primero para arreglarlo rápido."
@@ -524,6 +548,22 @@ window.OWP_TERMS_GROOM={
     "Si hay demasiadas pulgas para hacer el grooming con seguridad, paramos, la mascota regresa a casa y se cobra el 20% del grooming.",
     "¿No quedó contento? Díganos dentro de 48 horas y lo arreglamos."
    ]
+  ],
+  [
+   "Grooming sin usted en casa (opcional)",
+   [
+    "Disponible después del primer grooming de su mascota con usted en casa, y solo si usted lo elige.",
+    "Al elegir esta opción, usted autoriza a Oh Wau, Patitas! a entrar a su casa para recoger y devolver a su mascota.",
+    "Usted nos da un código de la puerta, del garaje o una caja de seguridad (lockbox). Las llaves se quedan en la caja en su casa; no guardamos llaves.",
+    "Tenga a su mascota en su jaula o en un cuarto cerrado cerca de la puerta, con los demás cuartos cerrados. Si su mascota se sale cuando abrimos la puerta, haremos todo lo posible por atraparla, pero no somos responsables.",
+    "Mantenga el camino hacia su mascota libre y seguro, y avísenos de todo lo que debamos saber (alarma, otras mascotas, escalones flojos).",
+    "Solo entramos para buscar a su mascota y traerla de vuelta. No entramos a ninguna otra parte de su casa.",
+    "Le escribimos al llegar y al irnos, con una foto de su mascota y de la puerta cerrada con llave.",
+    "La tarjeta de su depósito queda guardada. Después del grooming, usted paga el resto igual que la última vez, o de otra forma que usted prefiera. Si no se paga al final del día, lo cobramos a la tarjeta guardada.",
+    "Si no podemos entrar o no podemos llegar a su mascota de forma segura, se cobra el 80% del precio del grooming.",
+    "Si su mascota parece enferma o lastimada, aplica la sección de Emergencias y veterinario.",
+    "Cerramos lo que abrimos. Después de eso, no somos responsables de la seguridad de su casa."
+   ]
   ]
  ]
 };
@@ -537,7 +577,9 @@ window.OWP_TERMS_WALK={
     "Payments not received by the due date get a $25 late fee, added the day after it was due.",
     "If we have to collect an unpaid balance, you also pay our reasonable collection costs, court costs and attorney's fees.",
     "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 3% off the service.",
+    "Deposits are paid by card, and we keep that card on file. Your balance is paid the same way you paid last time, or any other way you choose. If a balance isn't paid by the end of the day it's due, we may charge your card on file.",
     "Quotes are estimates. The final price depends on size, coat, behavior and time. We always tell you before adding anything.",
+    "Coming to us (drop-off or pickup)? Please text us 15 minutes before you arrive so our team is ready for you. If we don't hear from you and can't take care of your pet at the scheduled time because we weren't told you were coming, we're not responsible for the delay.",
     "Tips are always optional and appreciated.",
     "Prices may change, with notice before your next booking.",
     "A returned or disputed payment carries a $30 fee. If you have a question about a charge, please text us first so we can fix it fast."
@@ -656,7 +698,9 @@ window.OWP_TERMS_WALK={
     "Los pagos que no recibimos en la fecha indicada tienen un cargo por atraso de $25, que se agrega al día siguiente.",
     "Si tenemos que cobrar un saldo pendiente, usted también paga los costos razonables de cobro, los costos de la corte y los honorarios de abogado.",
     "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 3% de descuento en el servicio.",
+    "Los depósitos se pagan con tarjeta, y guardamos esa tarjeta en su cuenta. El saldo se paga igual que la última vez, o de la forma que usted prefiera. Si el saldo no se paga al final del día en que vence, podemos cobrarlo a la tarjeta guardada.",
     "Las cotizaciones son estimados. El precio final depende del tamaño, pelaje, comportamiento y tiempo. Siempre le avisamos antes de agregar algo.",
+    "¿Viene a nosotras (para dejar o recoger a su mascota)? Por favor escríbanos 15 minutos antes de llegar para que nuestro equipo esté listo. Si no nos avisa y no podemos atender a su mascota a la hora programada porque no sabíamos que venía, no somos responsables del retraso.",
     "Las propinas siempre son opcionales y se agradecen.",
     "Los precios pueden cambiar, con aviso antes de su próxima reserva.",
     "Un pago devuelto o disputado tiene un cargo de $30. Si tiene una pregunta sobre un cobro, escríbanos primero para arreglarlo rápido."
@@ -777,7 +821,9 @@ window.OWP_TERMS_VISIT={
     "Payments not received by the due date get a $25 late fee, added the day after it was due.",
     "If we have to collect an unpaid balance, you also pay our reasonable collection costs, court costs and attorney's fees.",
     "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 3% off the service.",
+    "Deposits are paid by card, and we keep that card on file. Your balance is paid the same way you paid last time, or any other way you choose. If a balance isn't paid by the end of the day it's due, we may charge your card on file.",
     "Quotes are estimates. The final price depends on size, coat, behavior and time. We always tell you before adding anything.",
+    "Coming to us (drop-off or pickup)? Please text us 15 minutes before you arrive so our team is ready for you. If we don't hear from you and can't take care of your pet at the scheduled time because we weren't told you were coming, we're not responsible for the delay.",
     "Tips are always optional and appreciated.",
     "Prices may change, with notice before your next booking.",
     "A returned or disputed payment carries a $30 fee. If you have a question about a charge, please text us first so we can fix it fast."
@@ -895,7 +941,9 @@ window.OWP_TERMS_VISIT={
     "Los pagos que no recibimos en la fecha indicada tienen un cargo por atraso de $25, que se agrega al día siguiente.",
     "Si tenemos que cobrar un saldo pendiente, usted también paga los costos razonables de cobro, los costos de la corte y los honorarios de abogado.",
     "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 3% de descuento en el servicio.",
+    "Los depósitos se pagan con tarjeta, y guardamos esa tarjeta en su cuenta. El saldo se paga igual que la última vez, o de la forma que usted prefiera. Si el saldo no se paga al final del día en que vence, podemos cobrarlo a la tarjeta guardada.",
     "Las cotizaciones son estimados. El precio final depende del tamaño, pelaje, comportamiento y tiempo. Siempre le avisamos antes de agregar algo.",
+    "¿Viene a nosotras (para dejar o recoger a su mascota)? Por favor escríbanos 15 minutos antes de llegar para que nuestro equipo esté listo. Si no nos avisa y no podemos atender a su mascota a la hora programada porque no sabíamos que venía, no somos responsables del retraso.",
     "Las propinas siempre son opcionales y se agradecen.",
     "Los precios pueden cambiar, con aviso antes de su próxima reserva.",
     "Un pago devuelto o disputado tiene un cargo de $30. Si tiene una pregunta sobre un cobro, escríbanos primero para arreglarlo rápido."
@@ -1015,7 +1063,9 @@ window.OWP_TERMS_ALL={
     "Payments not received by the due date get a $25 late fee, added the day after it was due.",
     "If we have to collect an unpaid balance, you also pay our reasonable collection costs, court costs and attorney's fees.",
     "We accept Zelle, Cash App, PayPal, cash and card. Paying in cash takes 3% off the service.",
+    "Deposits are paid by card, and we keep that card on file. Your balance is paid the same way you paid last time, or any other way you choose. If a balance isn't paid by the end of the day it's due, we may charge your card on file.",
     "Quotes are estimates. The final price depends on size, coat, behavior and time. We always tell you before adding anything.",
+    "Coming to us (drop-off or pickup)? Please text us 15 minutes before you arrive so our team is ready for you. If we don't hear from you and can't take care of your pet at the scheduled time because we weren't told you were coming, we're not responsible for the delay.",
     "Tips are always optional and appreciated.",
     "Prices may change, with notice before your next booking.",
     "A returned or disputed payment carries a $30 fee. If you have a question about a charge, please text us first so we can fix it fast."
@@ -1129,6 +1179,22 @@ window.OWP_TERMS_ALL={
    ]
   ],
   [
+   "Grooming while you're not home (optional)",
+   [
+    "Available after your pet's first groom with you home, and only if you choose it.",
+    "By choosing this, you allow Oh Wau, Patitas! to enter your home to pick up and return your pet.",
+    "You give us a door code, garage code or lockbox. Keys stay in a lockbox at your home; we don't keep keys.",
+    "Have your pet in a crate or a closed room near the door, with other rooms closed. If your pet gets out while we open the door, we'll do our best to catch them, but we're not responsible.",
+    "Keep the path to your pet clear and safe, and tell us about anything we should know (alarm, other pets, loose steps).",
+    "We only enter to get your pet and bring them back. We go nowhere else in your home.",
+    "We text you when we arrive and when we leave, with a photo of your pet and the door locked.",
+    "Your deposit card stays on file. After the groom, you pay the rest the same way you paid last time, or another way you choose. If it isn't paid by the end of the day, we charge your card on file.",
+    "If we can't get in or can't safely reach your pet, 80% of the groom price is charged.",
+    "If your pet seems sick or hurt, the Emergencies and vet care section applies.",
+    "We lock what we unlocked. We're not responsible for your home's security after that."
+   ]
+  ],
+  [
    "Boarding",
    [
     "Deposit: 50% at booking. The rest is due at drop-off. We send boarding details once payment is confirmed.",
@@ -1188,7 +1254,9 @@ window.OWP_TERMS_ALL={
     "Los pagos que no recibimos en la fecha indicada tienen un cargo por atraso de $25, que se agrega al día siguiente.",
     "Si tenemos que cobrar un saldo pendiente, usted también paga los costos razonables de cobro, los costos de la corte y los honorarios de abogado.",
     "Aceptamos Zelle, Cash App, PayPal, efectivo y tarjeta. Pagar en efectivo le da 3% de descuento en el servicio.",
+    "Los depósitos se pagan con tarjeta, y guardamos esa tarjeta en su cuenta. El saldo se paga igual que la última vez, o de la forma que usted prefiera. Si el saldo no se paga al final del día en que vence, podemos cobrarlo a la tarjeta guardada.",
     "Las cotizaciones son estimados. El precio final depende del tamaño, pelaje, comportamiento y tiempo. Siempre le avisamos antes de agregar algo.",
+    "¿Viene a nosotras (para dejar o recoger a su mascota)? Por favor escríbanos 15 minutos antes de llegar para que nuestro equipo esté listo. Si no nos avisa y no podemos atender a su mascota a la hora programada porque no sabíamos que venía, no somos responsables del retraso.",
     "Las propinas siempre son opcionales y se agradecen.",
     "Los precios pueden cambiar, con aviso antes de su próxima reserva.",
     "Un pago devuelto o disputado tiene un cargo de $30. Si tiene una pregunta sobre un cobro, escríbanos primero para arreglarlo rápido."
@@ -1299,6 +1367,22 @@ window.OWP_TERMS_ALL={
     "Si su perro muerde, tira mordidas o se vuelve peligroso, podemos usar bozal ($20 de manejo) o parar. Si paramos, paga la parte hecha: precio completo si se hizo la mitad o más.",
     "Si hay demasiadas pulgas para hacer el grooming con seguridad, paramos, la mascota regresa a casa y se cobra el 20% del grooming.",
     "¿No quedó contento? Díganos dentro de 48 horas y lo arreglamos."
+   ]
+  ],
+  [
+   "Grooming sin usted en casa (opcional)",
+   [
+    "Disponible después del primer grooming de su mascota con usted en casa, y solo si usted lo elige.",
+    "Al elegir esta opción, usted autoriza a Oh Wau, Patitas! a entrar a su casa para recoger y devolver a su mascota.",
+    "Usted nos da un código de la puerta, del garaje o una caja de seguridad (lockbox). Las llaves se quedan en la caja en su casa; no guardamos llaves.",
+    "Tenga a su mascota en su jaula o en un cuarto cerrado cerca de la puerta, con los demás cuartos cerrados. Si su mascota se sale cuando abrimos la puerta, haremos todo lo posible por atraparla, pero no somos responsables.",
+    "Mantenga el camino hacia su mascota libre y seguro, y avísenos de todo lo que debamos saber (alarma, otras mascotas, escalones flojos).",
+    "Solo entramos para buscar a su mascota y traerla de vuelta. No entramos a ninguna otra parte de su casa.",
+    "Le escribimos al llegar y al irnos, con una foto de su mascota y de la puerta cerrada con llave.",
+    "La tarjeta de su depósito queda guardada. Después del grooming, usted paga el resto igual que la última vez, o de otra forma que usted prefiera. Si no se paga al final del día, lo cobramos a la tarjeta guardada.",
+    "Si no podemos entrar o no podemos llegar a su mascota de forma segura, se cobra el 80% del precio del grooming.",
+    "Si su mascota parece enferma o lastimada, aplica la sección de Emergencias y veterinario.",
+    "Cerramos lo que abrimos. Después de eso, no somos responsables de la seguridad de su casa."
    ]
   ],
   [
