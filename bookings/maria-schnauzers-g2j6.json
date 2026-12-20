@@ -1,0 +1,101 @@
+{
+  "code": "maria-schnauzers-g2j6",
+  "status": "pending",
+  "client": "María F. Hernández",
+  "firstName": "María",
+  "pets": "sus 2 Schnauzers",
+  "petType": "dog",
+  "service": "Grooming",
+  "invoiceNumber": "027-G2",
+  "internalNumber": "OWP-2026-1219",
+  "sentOn": "2026-12-19",
+  "serviceDate": "2027-01-16",
+  "stayStart": "2027-01-16",
+  "stayEnd": "2027-01-16",
+  "stayText": "Sat, Jan 16, 2027",
+  "dueText": "Sat 1/16, after the groom",
+  "deposit": 50,
+  "items": [
+    {
+      "name": "Schnauzer mini #1 – grooming móvil, deslanado + vaciado de glándulas",
+      "n": 1,
+      "qty": "1",
+      "unit": 110,
+      "total": 110
+    },
+    {
+      "name": "Schnauzer mini #2 – grooming móvil, deslanado + vaciado de glándulas",
+      "n": 1,
+      "qty": "1",
+      "unit": 110,
+      "total": 110
+    }
+  ],
+  "discount": 0,
+  "total": 220,
+  "note": "",
+  "pawsEarned": 1,
+  "paws": [
+    {
+      "label": "Baño de 2 Schnauzers",
+      "date": "19 dic 2026"
+    }
+  ],
+  "prefill": {
+    "phone": "(561) 602-4496",
+    "address": "3231 Hemingway Dr, Jupiter, FL 33458",
+    "emergency": "",
+    "vet": "",
+    "food": "",
+    "meds": "",
+    "behavior": "Anxiety and some aggression (told us at request)",
+    "vetLimit": "",
+    "email": ""
+  },
+  "transport": false,
+  "schedule": [
+    {
+      "icon": "🛁",
+      "label": {
+        "en": "Groom",
+        "es": "Baño"
+      },
+      "when": {
+        "en": "Sat 1/16 · 10:30 AM",
+        "es": "sáb 16/1 · 10:30 AM"
+      },
+      "detail": {
+        "en": "We come to you in Jupiter",
+        "es": "Vamos a su casa en Jupiter"
+      }
+    },
+    {
+      "icon": "🔒",
+      "label": {
+        "en": "Deposit",
+        "es": "Depósito"
+      },
+      "when": {
+        "en": "$110 today to lock it in",
+        "es": "$110 hoy para reservar"
+      },
+      "detail": {
+        "en": "50%, taken off your total",
+        "es": "50%, se descuenta de su total"
+      }
+    },
+    {
+      "icon": "💳",
+      "label": {
+        "en": "Payment due",
+        "es": "Pago"
+      },
+      "when": {
+        "en": "Sat 1/16, after the groom",
+        "es": "sáb 16/1, después del baño"
+      }
+    }
+  ],
+  "lang": "es",
+  "lastPayMethod": "zelle"
+}
