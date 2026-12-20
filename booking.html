@@ -370,7 +370,7 @@ ${saved?signedBlock:AG?`<p style="margin-top:0">${esc(t("againLead").replace("{d
 <input id="fPhone" type="hidden">
 ${(B.prefill||{}).email?`<input id="fEmail" type="hidden">`:""}
 ${B.transport||/groom|walk|visit/i.test(B.service||"")?((B.prefill||{}).address?`<input id="fAddr" type="hidden">`:`<label class="f full">${esc(t("addr"))} <span class="req">*</span><input id="fAddr" autocomplete="street-address" data-req></label>`):""}
-${(B.prefill||{}).emergencyName&&(B.prefill||{}).emergencyPhone?`<input id="fEmergName" type="hidden" value="${esc(B.prefill.emergencyName)}"><input id="fEmergPhone" type="hidden" value="${esc(B.prefill.emergencyPhone)}">`:`<label class="f">${esc(t("emName"))} <span class="req">*</span><input id="fEmergName" autocomplete="off" data-req></label>
+${((B.prefill||{}).emergencyName&&(B.prefill||{}).emergencyPhone)||B.emergencyOptional?`<input id="fEmergName" type="hidden" value="${esc((B.prefill||{}).emergencyName||"Not required (client's own phone + policy)")}"><input id="fEmergPhone" type="hidden" value="${esc((B.prefill||{}).emergencyPhone||"")}">`:`<label class="f">${esc(t("emName"))} <span class="req">*</span><input id="fEmergName" autocomplete="off" data-req></label>
 <label class="f">${esc(t("emPhone"))} <span class="req">*</span><input id="fEmergPhone" type="tel" inputmode="tel" autocomplete="off" data-req data-phone></label>`}
 </div></section>
 <section class="wstep" data-w="1"${G||ONE?" data-skip":""} hidden><h3>${esc(t("wsteps")[1])}</h3><div class="fields">
@@ -543,7 +543,7 @@ function sigPad(){
   steps[W].querySelectorAll("[data-req]").forEach(i=>i.classList.toggle("bad",bad(i)));
   if(miss.length){$("#err").textContent=miss.some(i=>i.value.trim()&&badPh(i))?t("phoneBad"):t("needStep");miss[0].focus();return}
   const dg=x=>(x||"").replace(/\D/g,"").replace(/^1(?=\d{10}$)/,""),ep=steps[W].querySelector("#fEmergPhone"),own=dg((B.prefill||{}).phone||(($("#fPhone")||{}).value));
-  if(ep&&own&&dg(ep.value)===own){ep.classList.add("bad");$("#err").textContent=t("emSame");ep.focus();return}
+  if(ep&&own&&!B.emergencyOptional&&dg(ep.value)===own){ep.classList.add("bad");$("#err").textContent=t("emSame");ep.focus();return}
   show(W+1,1)};
  $("#wBack").onclick=()=>{if(W===0){const pb=$("#pBack");pb.hidden=false;pb.click();return}show(W-1,1)};
  show(window.__wStep||0);window.__wStep=0;

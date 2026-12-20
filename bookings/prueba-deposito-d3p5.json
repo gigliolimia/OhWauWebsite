@@ -97,5 +97,6 @@
     }
   ],
   "lang": "es",
-  "lastPayMethod": "zelle"
+  "lastPayMethod": "zelle",
+  "emergencyOptional": true
 }
