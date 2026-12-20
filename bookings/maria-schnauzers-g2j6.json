@@ -97,5 +97,9 @@
     }
   ],
   "lang": "es",
-  "lastPayMethod": "zelle"
+  "lastPayMethod": "zelle",
+  "depositMethods": [
+    "zelle",
+    "card"
+  ]
 }
