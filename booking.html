@@ -27,6 +27,25 @@ h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
 .spark{position:absolute;pointer-events:none;font-size:20px;left:0;top:0;z-index:6;opacity:0;will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){.spark{display:none}.gbar.glow{animation:none}}
 @media (prefers-reduced-motion:reduce){.burst{display:none}}
+.revwrap{margin:22px 0 4px;padding:18px 14px;border-radius:20px;background:linear-gradient(135deg,#fff4c7,#ffe1ef);text-align:center}
+.revstars{font-size:26px;letter-spacing:4px;margin:0;animation:twinkle 1.6s ease-in-out infinite}
+.revsum{font:800 14px Nunito,sans-serif;color:#6f5a4b;margin:4px 0 8px}
+.revshow{position:relative;min-height:118px}
+.revslide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .6s;display:flex;flex-direction:column;justify-content:center}
+.revslide.on{opacity:1;position:relative}
+.revslide blockquote,.revpq{margin:0;font:700 17px/1.4 Nunito,sans-serif;color:#4a2c1a}
+.revslide figcaption{margin-top:6px;font-size:13px;color:#6f5a4b}
+.revdots{display:flex;gap:6px;justify-content:center;margin:8px 0 4px}.revdots i{width:8px;height:8px;border-radius:50%;background:#e9c3d3}.revdots i.on{background:#e8378f}
+.revq{font:800 20px Nunito,sans-serif;color:#4a2c1a;margin:10px 0 12px}
+.revbtn{display:block;padding:20px 16px;border-radius:18px;background:linear-gradient(135deg,#e8378f,#ff7ab8);color:#fff;font:900 22px Nunito,sans-serif;text-decoration:none;box-shadow:0 8px 22px rgba(232,55,143,.45);animation:throb 1.4s ease-in-out infinite}
+.revone{text-align:center;font-size:14px;color:#6f5a4b;margin:8px 0 0}
+.revpop{position:fixed;inset:0;background:rgba(74,44,26,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:9999}
+.revcard{position:relative;max-width:380px;width:100%;background:linear-gradient(135deg,#fff4c7,#ffe1ef);border-radius:22px;padding:24px 18px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.revx{position:absolute;top:6px;right:10px;border:0;background:none;font-size:30px;color:#6f5a4b;cursor:pointer;min-width:44px;min-height:44px}
+.revlater{margin-top:10px;border:0;background:none;color:#6f5a4b;font:700 15px Nunito,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+@keyframes throb{0%,100%{transform:scale(1);box-shadow:0 8px 22px rgba(232,55,143,.45)}50%{transform:scale(1.06);box-shadow:0 12px 34px rgba(232,55,143,.7)}}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.75;transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.revbtn,.revstars{animation:none}.revslide{transition:none}}
 </style></head><body>
 <style>
 .hero{background:#fff;border:3px solid #4ea6dc;border-radius:24px;padding:22px 18px 18px;text-align:center;box-shadow:0 10px 30px rgba(47,134,192,.12);position:relative}
@@ -280,7 +299,9 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const money=n=>(n<0?"–$":"$")+Math.abs(Number(n)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const fmt=s=>pd(s).toLocaleDateString(L==="es"?"es-US":"en-US",{month:"short",day:"numeric",year:"numeric"});
-const DEPOK=k=>(B&&Array.isArray(B.depositMethods)?B.depositMethods:["card"]).includes(k); const REVIEW="https://g.page/r/CYl4eq5EfVMzEAE/review";
+const DEPOK=k=>(B&&Array.isArray(B.depositMethods)?B.depositMethods:["card"]).includes(k); const REVLINKS={google:"https://g.page/r/CYl4eq5EfVMzEAE/review",yelp:"https://yelp.to/AzK0fixKQh",thumbtack:"",facebook:""};
+const revLink=()=>{if(B&&B.reviewLink)return B.reviewLink;if(!(B&&B.googleReviewed))return REVLINKS.google;const src=String((B&&B.source)||"").toLowerCase();return (src.includes("thumbtack")&&REVLINKS.thumbtack)||(src.includes("facebook")&&REVLINKS.facebook)||REVLINKS.yelp};
+const REVS=[{q:"I only leave reviews if a business truly deserves it, and Oh Wau, Patitas! absolutely does!",n:"B."},{q:"This was my doggie's very first haircut, and I couldn't be happier with the results.",n:"Kelly C."},{q:"They came to the house right on time, I didn't have to drive anywhere, and they really took their time with him.",n:"Juan G."},{q:"These people now are the sweetest and nicest I've ever come in contact with.",n:"Google review"},{q:"10/10 best one so far!",n:"Google review"}];
 const ZELLE="ohwaupatitas@hotmail.com";
 let L="en",B=null,TIP=0,TIPSEL="";const r2=n=>Math.round(n*100)/100;
 /* Deposits (Paw Promise 2026-12-14): grooming and boarding take a 50% deposit at booking; everything else is paid in full.
@@ -294,7 +315,7 @@ const payOk=()=>{if(PAID||(B&&B.status==="paid")||PAYSENT)return true;try{return
 const payMark=m=>{PAYSENT=m;try{localStorage.setItem(payKey(),m)}catch(e){}if(window.__payNav)window.__payNav()};
 const T={
  en:{title:"Your booking",lead:"All your pet care support, wrapped up in one cozy place",steps:["Quote","Promise","Pay","Enjoy!"],tap:"Tap",tapRead:"Tap to read",collapse:"Collapse all",expand:"Expand all",lang:"Español",
- inv:"Your quote",choose:"Pick the option that works for you",chosen:"Your choice",pay:"Pay",sign:"Paw Promise",paw:"Your Paw Card",rev:"Leave us a review",
+ inv:"Your quote",choose:"Pick the option that works for you",chosen:"Your choice",pay:"Pay",sign:"Paw Promise",paw:"Your Paw Card",rev:"Leave us a review",badWord:"Oops! Please keep it friendly 🐾 Some words in your note aren't allowed.",revAsk:"Loved it? Tell the world!",revOne:"It takes one minute and helps us so much! 🐾",revLater:"Maybe later",
  service:"Service",qty:"Qty",price:"Price",amt:"Amount",total:"Total due",stay:"Stay",due:"Due",invn:"Quote #",
  payLead:"Once your payment is confirmed, we'll text you all the details!",planQ:"How much would you like to pay now?",giveH:"Give a little love to rescue pups 💕",giveP:"Want to help? Add a gift to your payment for Paws Fur Recovery, a local nonprofit dog rescue on the Treasure Coast. Totally optional!",giveOther:"Other amount",giveNo:"No thanks",giveNote:"100% of your gift goes to Paws Fur Recovery. Thank you!",giveThx:"Thank you! A rescue pup just did a happy dance! 🐶💖",giveRaised:"raised",giveGoal:"Goal",giveVid:"Rescue puppies in Santa outfits",planDep:"50% deposit",planDepSub:"Rest at drop-off",planFull:"Pay in full",planFullSub:"All set, nothing due later",fullLead:"Pay the full amount now and you're all set!",doneTag:"Done",howPay:"How would you like to pay?",cashName:"Cash",save5:"Save 3%",cashTotal:"Your cash total:",cashSub:"We'll send you a deposit invoice. Pay the rest in cash when we see you.",cashPick:"I'll pay cash",cashOk:"Got it! We'll text you your deposit invoice soon.",
  card:"Credit or debit card",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pay by card",cardSoon:"Card link coming soon: text us",
@@ -309,7 +330,7 @@ const T={
  revLead:"Loved your experience? A quick Google review helps our small, women-owned business so much.",revBtn:"Write a Google review",
  q:"Questions? Text or call",lockedIn:"Signed",bring:"What to bring",bringLocked:"Your packing list unlocks as soon as your payment is confirmed!",bringLead:"Pack these for {pets} and tick them off as you go! Please label everything with their name.",bringItems:["Something that smells like home: a blanket, their bed, or a T-shirt you've worn","Their food for every day of the stay, plus 1 extra day, in daily bags labeled with their name","Medicines in the original bottle, with written instructions (if they take any)","Collar or harness with ID tags, and a regular leash (no retractable leashes)","Their food and water bowls. Forgot them? We can provide bowls for $5 per stay.","Their bed. Forgot it? We can provide one for $10 per stay.","Vaccine records for rabies, DHPP and Bordetella, if you haven't sent them yet","Their favorite treats. Forgot them? We can provide treats for $3 per day.","A favorite chew toy","Anything that helps them relax, like calming treats or a favorite toy"],bringDone:"All packed! See you soon!",tipQ:"Treat {pets}'s groomers?",noTip:"No tip",otherTip:"Custom",yourTotal:"Your total:",paidOkG:"Payment received! Thank you {pets} says thanks for the spa day!",cashSubG:"Pay in cash to Laura or Sandra before we drive off",cashOkG:"Got it! Just hand it to us before we drive off.",paidOk:"Payment received! Thank you We'll text you the boarding details soon.",opening:"Opening secure checkout…",depNow:"Deposit due now ({p}%)",depRest:"Rest, due at drop-off",depRestG:"Rest, after the groom (plus add-ons and tip)",depLead:"Pay your {dep} deposit now to hold your spot. The rest, {rest}, is due at drop-off.",depLeadG:"Pay your {dep} deposit now to hold your spot. The rest, {rest}, plus any add-ons and tip, is paid right after the groom.",depOk:"Deposit received! Your spot is held. The rest, {rest}, is due at drop-off.",depOkG:"Deposit received! Your spot is held. The rest, {rest}, is paid right after the groom.",depCash:"Deposits are paid by card to hold your spot. You can pay the rest in cash when we see you and save 3% on it."},
  es:{title:"Su reservación",lead:"Todo el cuidado de su peludito, en un solo lugar acogedor",steps:["Cotización","Promesa","Pagar","¡Listo!"],tap:"Toque",tapRead:"Toque para leer",collapse:"Cerrar todo",expand:"Abrir todo",lang:"English",
-  inv:"Su cotización",choose:"Elija la opción que le funcione",chosen:"Su elección",pay:"Pagar",sign:"Promesa de patitas",paw:"Su tarjeta de patitas",rev:"Déjenos una reseña",
+  inv:"Su cotización",choose:"Elija la opción que le funcione",chosen:"Su elección",pay:"Pagar",sign:"Promesa de patitas",paw:"Su tarjeta de patitas",rev:"Déjenos una reseña",badWord:"¡Uy! Por favor mantengámoslo amable 🐾 Algunas palabras de su nota no están permitidas.",revAsk:"¿Le encantó? ¡Cuéntele al mundo!",revOne:"¡Solo toma un minuto y nos ayuda muchísimo! 🐾",revLater:"Quizás luego",
   service:"Servicio",qty:"Cant.",price:"Precio",amt:"Monto",total:"Total a pagar",stay:"Estadía",due:"Vence",invn:"Cotización #",
   payLead:"Cuando confirmemos su pago, le enviaremos todos los detalles.",planQ:"¿Cuánto quiere pagar ahora?",giveH:"Un poquito de amor para cachorros rescatados 💕",giveP:"¿Quiere ayudar? Agregue un regalo a su pago para Paws Fur Recovery, un rescate de perros sin fines de lucro aquí en la Costa del Tesoro. ¡Es opcional!",giveOther:"Otra cantidad",giveNo:"No, gracias",giveNote:"El 100% de su regalo va para Paws Fur Recovery. ¡Gracias!",giveThx:"¡Gracias! ¡Un cachorrito rescatado acaba de bailar de felicidad! 🐶💖",giveRaised:"recaudado",giveGoal:"Meta",giveVid:"Cachorros rescatados vestidos de Santa",planDep:"Depósito del 50%",planDepSub:"El resto en la entrega",planFull:"Pagar todo",planFullSub:"Listo, no debe nada después",fullLead:"Pague el total ahora y queda todo listo.",doneTag:"Listo",howPay:"¿Cómo le gustaría pagar?",cashName:"Efectivo",save5:"Ahorre 3%",cashTotal:"Su total en efectivo:",cashSub:"Le enviaremos una factura de depósito. Pague el resto en efectivo cuando nos veamos.",cashPick:"Pagaré en efectivo",cashOk:"¡Listo! Pronto le enviaremos su factura de depósito.",
   card:"Tarjeta de crédito o débito",cardSub:"Visa, Mastercard, Amex",cardBtn:"Pagar con tarjeta",cardSoon:"Enlace de tarjeta pronto: escríbanos",
@@ -334,6 +355,11 @@ function mode(){const sv=B.service||"",G=/groom/i.test(sv)&&!!window.OWP_TERMS_G
  MODE={G,WK,VS,ONE:WK||VS,key,ver,again:!!(sb&&sb.policy===key&&sb.version===ver),sb};
  TERMS=WK?window.OWP_TERMS_WALK:VS?window.OWP_TERMS_VISIT:G?window.OWP_TERMS_GROOM:window.OWP_TERMS;return MODE}
 const t=k=>T[L][k];
+const BADW=(()=>{const w=["fuck","fuk","fck","shit","bitch","btch","cunt","dick","pussy","asshole","bastard","slut","whore","nigga","nigger","fag","faggot","retard","puta","puto","mierda","pendejo","pendeja","cabron","cabrona","verga","chingar","chinga","coño","marica","maricon","culero","joder","hijueputa","malparido","gonorrea"];
+ const n=x=>(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[@4]/g,"a").replace(/[3]/g,"e").replace(/[1!|]/g,"i").replace(/[0]/g,"o").replace(/[5$]/g,"s").replace(/[7+]/g,"t").replace(/[^a-z\s]/g,"").replace(/(.)\1{2,}/g,"$1$1");
+ return x=>{const v=n(x),sq=v.replace(/\s+/g,"");return w.some(b=>{const bn=n(b);return new RegExp("(^|\\s)"+bn+"(s|es|ed|ing|in|er|ers|y|ty|ita|ito)?(\\s|$)","").test(v)||(bn.length>5&&sq.includes(bn))})}})();
+const BADBOX=["#fNotes","#fFood","#fMeds","#fBeh","#fAddrNew"];
+function badCheck(scope){for(const id of BADBOX){const e=(scope||document).querySelector(id);if(e&&BADW(e.value)){e.classList.add("bad");$("#err").textContent=t("badWord");e.focus();return false}}return true}
 const KEY=()=>"owp-signed-"+(B&&B.code)+(B&&B.signVer?"-v"+B.signVer:"");
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY()))}catch(e){}
 
@@ -445,14 +471,32 @@ ${(()=>{const m=B.lastPayMethod||"zelle",es=L==="es";
  if(m==="card")return `<p style="font-weight:800;margin:12px 0 6px">${es?"2. Done con tarjeta":"2. Give by card"}</p><a class="btn block" data-dpm="card" href="https://buy.stripe.com/cNi3cu77F1Ug6zoeYOfMA0h" target="_blank" rel="noopener">${es?"Donar con tarjeta":"Give by card"} · <span id="dZamt">$10</span></a>`;
  return `<p style="font-weight:800;margin:12px 0 6px">${es?"2. Envíe por Zelle":"2. Send by Zelle"}</p><p style="margin:0 0 8px">${es?"A":"To"} <b>ohwaupatitas@hotmail.com</b> · <b id="dZamt">$10</b></p><button type="button" class="btn block" data-dpm="zelle">${es?"Copiar correo de Zelle":"Copy Zelle email"}</button>`})()}
 <p class="gthanks" id="dThx" aria-live="polite"></p><small>${L==="es"?"Agregue “Paws Fur Recovery” en la nota 💕":"Add “Paws Fur Recovery” in the note 💕"}</small></div>
-<a class="btn block" style="margin-top:18px" href="${REVIEW}" target="_blank" rel="noopener">⭐ ${esc(t("rev"))}</a>
-<p style="text-align:center;font-size:14px;color:#6f5a4b;margin:6px 0 0">${L==="es"?"¡Solo toma un minuto y nos ayuda muchísimo! 🐾":"It takes one minute and helps us so much! 🐾"}</p>
+<div class="revwrap"><p class="revstars">⭐⭐⭐⭐⭐</p><p class="revsum">${L==="es"?"Lo que dicen nuestros clientes":"What our clients say"}</p>
+<div class="revshow" id="revShow">${REVS.map((r,i)=>`<figure class="revslide${i?"":" on"}"><blockquote>“${esc(r.q)}”</blockquote><figcaption>⭐⭐⭐⭐⭐ ${esc(r.n)}</figcaption></figure>`).join("")}</div>
+<div class="revdots">${REVS.map((r,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>
+<p class="revq">${esc(t("revAsk"))}</p><a class="revbtn" href="${revLink()}" target="_blank" rel="noopener" data-rev="btn">⭐ ${esc(t("rev"))} ⭐</a>
+<p class="revone">${esc(t("revOne"))}</p></div>
 </div>`:""}</div></details>
 
 
 <div class="pnav"><button class="btn ghost" type="button" id="pBack">${esc(t("back"))}</button><button class="btn" type="button" id="pNext">${esc(t("next"))} →</button></div>
 <p class="foot">${esc(t("q"))} <a href="sms:+17727755227">(772) 775-5227</a> · <a href="https://wa.me/17727755227">WhatsApp</a><br>© 2026 OH WAU PATITAS LLC · ${L==="es"?"Hablamos español":"We speak Spanish"}</p>`;
  wire();
+ revWire();
+}
+function revWire(){
+ const sh=$("#revShow");if(sh&&!sh.__t){const sl=[...sh.children],dots=[...document.querySelectorAll(".revdots i")];let k=0;
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)sh.__t=setInterval(()=>{sl[k].classList.remove("on");dots[k]&&dots[k].classList.remove("on");k=(k+1)%sl.length;sl[k].classList.add("on");dots[k]&&dots[k].classList.add("on")},4500)}
+ if(!(B&&B.status==="paid")||window.__revPopT)return;
+ let seen=false;try{seen=localStorage.getItem("owpRevPop:"+B.code)==="1"}catch(e){}
+ if(seen)return;
+ window.__revPopT=setInterval(()=>{const pw=$("#secPaw");if(!pw||!pw.open||document.hidden)return;window.__revPaw=(window.__revPaw||0)+1;if(window.__revPaw<12)return;clearInterval(window.__revPopT);revPop()},1000);
+}
+function revPop(){
+ if($("#revPop"))return;try{localStorage.setItem("owpRevPop:"+B.code,"1")}catch(e){}
+ const d=document.createElement("div");d.id="revPop";d.className="revpop";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",t("rev"));
+ d.innerHTML=`<div class="revcard"><button type="button" class="revx" aria-label="${esc(t("revLater"))}">×</button><p class="revstars">⭐⭐⭐⭐⭐</p><p class="revq">${esc(t("revAsk"))}</p><blockquote class="revpq">“${esc(REVS[0].q)}”</blockquote><a class="revbtn" href="${revLink()}" target="_blank" rel="noopener" data-rev="pop">⭐ ${esc(t("rev"))} ⭐</a><button type="button" class="revlater">${esc(t("revLater"))}</button></div>`;
+ document.body.appendChild(d);const close=()=>d.remove();d.querySelector(".revx").onclick=close;d.querySelector(".revlater").onclick=close;d.onclick=e=>{if(e.target===d)close()};d.querySelector(".revbtn").addEventListener("click",()=>setTimeout(close,300));d.querySelector(".revbtn").focus();
 }
 
 let fx=null;
@@ -556,6 +600,7 @@ function sigPad(){
   if(miss.length){$("#err").textContent=miss.some(i=>i.value.trim()&&badPh(i))?t("phoneBad"):t("needStep");miss[0].focus();return}
   const dg=x=>(x||"").replace(/\D/g,"").replace(/^1(?=\d{10}$)/,""),ep=steps[W].querySelector("#fEmergPhone"),own=dg((B.prefill||{}).phone||(($("#fPhone")||{}).value));
   if(ep&&own&&!B.emergencyOptional&&dg(ep.value)===own){ep.classList.add("bad");$("#err").textContent=t("emSame");ep.focus();return}
+  if(!badCheck(steps[W]))return;
   show(W+1,1)};
  $("#wBack").onclick=()=>{if(W===0){const pb=$("#pBack");pb.hidden=false;pb.click();return}show(W-1,1)};
  show(window.__wStep||0);window.__wStep=0;
@@ -564,6 +609,7 @@ function sigPad(){
 async function sendSign(){
   const v=id=>{const e=$(id);return e?e.value.trim():""};const AG=MODE.again,sb=MODE.sb||{};
   if(!$("#agAll").checked){$("#err").textContent=t("needAll");return}
+  if(!badCheck())return;
   $("#err").textContent="";const btn=$("#send");btn.disabled=true;btn.textContent=t("sending");
   const at=new Date().toISOString(),sig=(AG?"Returning-client consent box checked (":"Consent button tapped (")+L+") · "+navigator.userAgent;
   const data={"form-name":"booking-agreement","bot-field":"",booking:B.code,invoice:B.invoiceNumber,client:B.client,pets:B.pets,total:money(B.total),chosen_option:B.options?(B.options[B.optIdx].label.en+" – "+money(B.total)):"",
