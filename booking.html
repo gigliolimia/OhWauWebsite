@@ -27,7 +27,7 @@ h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
 .spark{position:absolute;pointer-events:none;font-size:20px;left:0;top:0;z-index:6;opacity:0;will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){.spark{display:none}.gbar.glow{animation:none}}
 @media (prefers-reduced-motion:reduce){.burst{display:none}}
-.revwrap{margin:22px 0 4px;padding:18px 14px;border-radius:20px;background:linear-gradient(135deg,#fff4c7,#ffe1ef);text-align:center}
+.revwrap{margin:22px 0 4px;padding:18px 14px;border-radius:20px;background:linear-gradient(135deg,#fff4c7,#fde4cc);text-align:center}
 .revstars{font-size:26px;letter-spacing:4px;margin:0;animation:twinkle 1.6s ease-in-out infinite}
 .revsum{font:800 14px Nunito,sans-serif;color:#6f5a4b;margin:4px 0 8px}
 .revshow{position:relative;min-height:118px}
@@ -35,18 +35,29 @@ h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
 .revslide.on{opacity:1;position:relative}
 .revslide blockquote,.revpq{margin:0;font:700 17px/1.4 Nunito,sans-serif;color:#4a2c1a}
 .revslide figcaption{margin-top:6px;font-size:13px;color:#6f5a4b}
-.revdots{display:flex;gap:6px;justify-content:center;margin:8px 0 4px}.revdots i{width:8px;height:8px;border-radius:50%;background:#e9c3d3}.revdots i.on{background:#e8378f}
+.revdots{display:flex;gap:6px;justify-content:center;margin:8px 0 4px}.revdots i{width:8px;height:8px;border-radius:50%;background:#f1dcc8}.revdots i.on{background:#e5832d}
 .revq{font:800 20px Nunito,sans-serif;color:#4a2c1a;margin:10px 0 12px}
-.revbtn{display:block;padding:20px 16px;border-radius:18px;background:linear-gradient(135deg,#e8378f,#ff7ab8);color:#fff;font:900 22px Nunito,sans-serif;text-decoration:none;box-shadow:0 8px 22px rgba(232,55,143,.45);animation:throb 1.4s ease-in-out infinite}
+.revbtn{display:block;padding:20px 16px;border-radius:18px;background:linear-gradient(135deg,#e5832d,#f5a25a);color:#fff;font:900 22px Nunito,sans-serif;text-decoration:none;box-shadow:0 8px 22px rgba(229,131,45,.45);animation:throb 1.4s ease-in-out infinite}
 .revone{text-align:center;font-size:14px;color:#6f5a4b;margin:8px 0 0}
 .revpop{position:fixed;inset:0;background:rgba(74,44,26,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:9999}
-.revcard{position:relative;max-width:380px;width:100%;background:linear-gradient(135deg,#fff4c7,#ffe1ef);border-radius:22px;padding:24px 18px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.revcard{position:relative;max-width:380px;width:100%;background:linear-gradient(135deg,#fff4c7,#fde4cc);border-radius:22px;padding:24px 18px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.3)}
 .revx{position:absolute;top:6px;right:10px;border:0;background:none;font-size:30px;color:#6f5a4b;cursor:pointer;min-width:44px;min-height:44px}
 .revlater{margin-top:10px;border:0;background:none;color:#6f5a4b;font:700 15px Nunito,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
-@keyframes throb{0%,100%{transform:scale(1);box-shadow:0 8px 22px rgba(232,55,143,.45)}50%{transform:scale(1.06);box-shadow:0 12px 34px rgba(232,55,143,.7)}}
+@keyframes throb{0%,100%{transform:scale(1);box-shadow:0 8px 22px rgba(229,131,45,.45)}50%{transform:scale(1.06);box-shadow:0 12px 34px rgba(229,131,45,.7)}}
 @keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.75;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.revbtn,.revstars{animation:none}.revslide{transition:none}}
-</style></head><body>
+.acl{position:relative}.aclist{position:absolute;left:0;right:0;top:100%;z-index:20;background:#fff;border:2px solid var(--line);border-radius:12px;margin-top:2px;box-shadow:0 8px 20px rgba(0,0,0,.12);overflow:hidden}
+.aclist button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:10px 12px;font:600 15px Nunito;color:var(--ink);cursor:pointer;min-height:44px}.aclist button:hover,.aclist button:focus{background:var(--pink-xs)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}select{font-size:16px}
+@media (max-width:400px){table{font-size:14px}th,td{padding:8px 5px}.wrap{padding-left:10px;padding-right:10px}}
+</style><link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#090503" />
+<link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Oh Wau" />
+<script src="/js/pwa.js" defer></script>
+</head><body>
 <style>
 .hero{background:#fff;border:3px solid #4ea6dc;border-radius:24px;padding:22px 18px 18px;text-align:center;box-shadow:0 10px 30px rgba(47,134,192,.12);position:relative}
 .pill{position:absolute;top:14px;left:14px;font:700 13px Nunito;padding:4px 12px;border-radius:999px;background:#ffe08a;color:#6b4a00}
@@ -299,7 +310,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const money=n=>(n<0?"–$":"$")+Math.abs(Number(n)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const fmt=s=>pd(s).toLocaleDateString(L==="es"?"es-US":"en-US",{month:"short",day:"numeric",year:"numeric"});
-const DEPOK=k=>(B&&Array.isArray(B.depositMethods)?B.depositMethods:["card"]).includes(k); const REVLINKS={google:"https://g.page/r/CYl4eq5EfVMzEAE/review",yelp:"https://yelp.to/AzK0fixKQh",thumbtack:"",facebook:""};
+const DEPOK=k=>(B&&Array.isArray(B.depositMethods)?B.depositMethods:["card"]).includes(k); const REVLINKS={google:"https://g.page/r/CYl4eq5EfVMzEAE/review",yelp:"https://yelp.to/AzK0fixKQh",thumbtack:"",facebook:"https://www.facebook.com/share/1Bvk5tPanw/?mibextid=wwXIfr"};
 const revLink=()=>{if(B&&B.reviewLink)return B.reviewLink;if(!(B&&B.googleReviewed))return REVLINKS.google;const src=String((B&&B.source)||"").toLowerCase();return (src.includes("thumbtack")&&REVLINKS.thumbtack)||(src.includes("facebook")&&REVLINKS.facebook)||REVLINKS.yelp};
 const REVS=[{q:"I only leave reviews if a business truly deserves it, and Oh Wau, Patitas! absolutely does!",n:"B."},{q:"This was my doggie's very first haircut, and I couldn't be happier with the results.",n:"Kelly C."},{q:"They came to the house right on time, I didn't have to drive anywhere, and they really took their time with him.",n:"Juan G."},{q:"These people now are the sweetest and nicest I've ever come in contact with.",n:"Google review"},{q:"10/10 best one so far!",n:"Google review"}];
 const ZELLE="ohwaupatitas@hotmail.com";
@@ -311,6 +322,7 @@ let DEPON=false,DEPELIG=false,FULL=false;const depOn=b=>!!b&&b.status!=="paid"&&
 const DEPPCT=()=>typeof B.deposit==="number"&&B.deposit>0&&B.deposit<100?B.deposit:50;const DEPAMT=()=>r2(B.total*DEPPCT()/100),RESTAMT=()=>r2(B.total-DEPAMT());
 let GIFT=0;const DUE=()=>r2((DEPON?DEPAMT():B.total+TIP)+GIFT);const CASHDUE=()=>r2(Math.round(B.total*97)/100+TIP+GIFT);const PQ=new URLSearchParams(location.search).get("paid");let PAID=PQ==="1";
 const payKey=()=>"owp-pay-"+(B&&B.code)+(DEPON?"-dep":"");let PAYSENT="";
+const WS=()=>{const a=t("wsteps").slice();if(B&&B.emergencyOptional)a[0]=L==="es"?"Su dirección":"Your address";return a};
 const payOk=()=>{if(PAID||(B&&B.status==="paid")||PAYSENT)return true;try{return !!localStorage.getItem(payKey())}catch(e){return false}};
 const payMark=m=>{PAYSENT=m;try{localStorage.setItem(payKey(),m)}catch(e){}if(window.__payNav)window.__payNav()};
 const T={
@@ -400,8 +412,8 @@ ${saved?signedBlock:AG?`<p style="margin-top:0">${esc(t("againLead").replace("{d
 <div class="err" id="err" role="alert"></div>
 <div class="wnav"><button class="btn ghost" type="button" id="wBack">${esc(t("back"))}</button><button class="btn" type="button" id="send">${esc(t("submitG"))}</button></div>`:`<p style="margin-top:0">${esc(t(ONE?"signLead1":G?"signLeadG":"signLead"))}</p>
 <div class="wbar" aria-hidden="true"><div class="wfill" id="wfill"></div></div>
-<div class="wdots" id="wdots">${(ONE?t("wsteps").slice(3):G?t("wsteps").filter((x,i)=>i!==1):t("wsteps")).map((n,i)=>`<span data-i="${i}">${i+1}. ${esc(n)}</span>`).join("")}</div>
-<section class="wstep" data-w="0"${ONE?" data-skip hidden":""}><h3>${esc(t("wsteps")[0])}</h3><div class="fields">
+<div class="wdots" id="wdots">${(ONE?WS().slice(3):G?WS().filter((x,i)=>i!==1):WS()).map((n,i)=>`<span data-i="${i}">${i+1}. ${esc(n)}</span>`).join("")}</div>
+<section class="wstep" data-w="0"${ONE?" data-skip hidden":""}><h3>${esc(WS()[0])}</h3><div class="fields">
 <input id="fPhone" type="hidden">
 ${(B.prefill||{}).email?`<input id="fEmail" type="hidden">`:""}
 ${B.transport||/groom|walk|visit/i.test(B.service||"")?((B.prefill||{}).address?(ADDRCH()?`<input id="fAddr" type="hidden"><div class="f full addrch"><b>${esc(t("addrWhere"))}</b><label class="ach"><input type="radio" name="addrCh" id="aFile" value="file" checked> <span>${esc(t("addrFile"))}: <span class="aval">${esc(B.prefill.address)}</span></span></label><label class="ach"><input type="radio" name="addrCh" id="aOther" value="other"> ${esc(t("addrOther"))}</label><div id="aNewBox" hidden><label class="f">${esc(t("addrNew"))} <span class="req">*</span><input id="fAddrNew" autocomplete="street-address"></label><label class="ach"><input type="checkbox" id="aSave" checked> ${esc(t("addrSave"))}</label></div></div>`:`<input id="fAddr" type="hidden">`):`<label class="f full">${esc(t("addr"))} <span class="req">*</span><input id="fAddr" autocomplete="street-address" data-req></label>`):""}
@@ -501,7 +513,7 @@ function revPop(){
 
 let fx=null;
 function wire(){
- if(!/board/i.test(B.service||"")){const sb=$("#secBring");if(sb)sb.remove()}/* packing list is for boarding only */
+ if(!/board/i.test(B.service||"")){const sb=$("#secBring");if(sb)sb.remove()}{const pn=document.querySelector("#secPaw .num");if(pn&&!$("#secBring"))pn.textContent="4"}/* packing list is for boarding only */
  const cz=$("#cz");if(cz)cz.onclick=async()=>{try{await navigator.clipboard.writeText(ZELLE);cz.textContent=t("copied")}catch(e){cz.textContent=ZELLE}};
  $("#magic").onclick=()=>fx&&fx.play();
  {let DA=10;const log=(m)=>{try{fetch("/",{method:"POST",keepalive:true,headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({"form-name":"payment-choice",booking:B.code,client:B.client,invoice:B.invoiceNumber,method:m,step:"rescue-gift",gift_pfr:"$"+DA,at:new Date().toISOString()}).toString()})}catch(e){}};
@@ -510,13 +522,13 @@ function wire(){
   const di=$("#dIn");if(di)di.oninput=()=>setA(di.value);
   document.querySelectorAll("[data-dpm]").forEach(b=>b.addEventListener("click",async()=>{const m=b.dataset.dpm;log(m);document.querySelectorAll("[data-dpm]").forEach(x=>x.classList.toggle("on",x===b));if(m==="zelle"){try{await navigator.clipboard.writeText(ZELLE)}catch(e){}b.textContent=L==="es"?"✓ ¡Correo copiado!":"✓ Email copied!"}const th=$("#dThx");if(th)th.textContent=L==="es"?"¡Gracias por ayudar a los perritos! 💖✨":"Thank you for helping the pups! 💖✨";if(fx)fx.play()}));}
  const logPay=(m,extra)=>{try{fetch("/",{method:"POST",keepalive:true,headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:B.code,client:B.client,invoice:B.invoiceNumber,method:m,total:money(DUE()),gift_pfr:money(GIFT),plan:DEPELIG?(FULL?"full":"deposit"):"",tip:money(TIP),at:new Date().toISOString()},extra||{})).toString()})}catch(e){}};
- document.querySelectorAll("[data-pm]").forEach(btn=>btn.onclick=()=>{const k=btn.dataset.pm;window.__picked=1;{const pn=$("#pNext");if(pn)pn.hidden=false;const pf=$("#payFirst");if(pf)pf.hidden=true}
+ document.querySelectorAll("[data-pm]").forEach(btn=>btn.onclick=()=>{const k=btn.dataset.pm;
   document.querySelectorAll("[data-pm]").forEach(x=>{const on=x===btn;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});
   $("#pmBox").hidden=false;document.querySelectorAll("[data-box]").forEach(x=>x.hidden=x.dataset.box!==k);
   $("#pmBox").scrollIntoView({behavior:"smooth",block:"nearest"});logPay(k,{step:"picked"})});
  const nv=$("#fNoVet"),fv=$("#fVet");if(nv&&fv)nv.onchange=()=>{if(nv.checked){fv.dataset.keep=fv.value;fv.value="No vet – use nearest emergency vet";fv.disabled=true;fv.classList.remove("bad")}else{fv.disabled=false;fv.value=fv.dataset.keep||""}};
  /* Zelle, Cash App, PayPal: tapping their pay button lets the client move on */
- document.querySelectorAll("#cz,#cashAppBtn,[data-box=paypal] a").forEach(b=>b.addEventListener("click",()=>payMark(b.closest("[data-box]").dataset.box)));
+ document.querySelectorAll("#cz,#cashAppBtn,[data-box=paypal] a").forEach(b=>b.addEventListener("click",()=>{const bx=b.closest("[data-box]");let sb=bx.querySelector(".sentb");if(!sb){sb=document.createElement("button");sb.type="button";sb.className="btn block sentb";sb.style.background="var(--ok)";sb.textContent=L==="es"?"✅ Ya envié mi pago":"✅ I sent my payment";sb.onclick=()=>{logPay(bx.dataset.box,{step:"client_says_sent"});payMark(bx.dataset.box);sb.disabled=true;sb.textContent=L==="es"?"✅ ¡Gracias! Pago anotado":"✅ Thank you! Payment noted"};bx.appendChild(sb)}sb.hidden=false;logPay(bx.dataset.box,{step:"app_opened"})}));
  const pcash=$("#payCash");if(pcash)pcash.onclick=()=>{logPay("cash",{step:"confirmed",cash_total:money(CASHDUE())});payMark("cash");pcash.hidden=true;$("#cashOk").hidden=false};
  const ca0=$("#cashAppBtn");if(ca0)ca0.onclick=e=>{e.preventDefault();const amt=DUE().toFixed(2),go=()=>{location.href=ca0.href};logPay("cashapp",{step:"opened"});
   try{navigator.clipboard.writeText(amt).then(go,go)}catch(x){go()}};
@@ -577,7 +589,7 @@ function pages(){
  let i=Math.max(0,secs.findIndex(d=>d.id===start));
  const go=n=>{i=n;window.__pg=secs[i].id;secs.forEach((d,j)=>d.hidden=j!==i);if(i===secs.length-1)window.__seenEnd=1;
   $("#pBack").hidden=i===0||(secs[i].id==="secSign"&&!signed());
-  $("#pNext").hidden=i===secs.length-1||(secs[i].id==="secSign"&&!signed())||(secs[i].id==="secPay"&&!(payOk()||window.__picked));
+  $("#pNext").hidden=i===secs.length-1||(secs[i].id==="secSign"&&!signed())||(secs[i].id==="secPay"&&!payOk());
   const pf=$("#payFirst");if(pf)pf.hidden=payOk()||!!window.__picked;steps();
   [...document.querySelectorAll("#steps .step")].forEach((el,k)=>el.classList.toggle("cur",k===stepOf(secs[i].id)));
   if(secs[i].id==="secPaw"&&fx)setTimeout(()=>fx.play(),300);
@@ -660,6 +672,19 @@ const code=(new URLSearchParams(location.search).get("b")||"").replace(/[^a-z0-9
 if(!code){$("#app").innerHTML='<p style="text-align:center">This booking link is missing a code. Please text us at (772) 775-5227.</p>'}
 else fetch("bookings/"+code+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{B=d;if(d.lang==="es")L="es";applyOpt();DEPELIG=depOn(B);FULL=PQ==="1";DEPON=DEPELIG&&!FULL;if(DEPELIG)PAID=FULL?PQ==="1":PQ==="dep";try{saved=JSON.parse(localStorage.getItem(KEY()))}catch(e){saved=null}render()})
  .catch(()=>{$("#app").innerHTML='<p style="text-align:center">We couldn\'t find this booking. Please text us at (772) 775-5227.</p>'});
+}
+</script>
+<script>
+{const $q=s=>document.querySelector(s);
+ const logR=(step,extra)=>{try{const b=window.B||{};fetch("/",{method:"POST",keepalive:true,headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({"form-name":"payment-choice",booking:(new URLSearchParams(location.search).get("b")||""),method:"review",step},extra||{})).toString()}).catch(()=>{})}catch(e){}};
+ /* address suggestions while typing (free OpenStreetMap service, near Port St. Lucie) */
+ const acAttach=inp=>{inp.dataset.ac="1";inp.setAttribute("autocomplete","off");const wrap=document.createElement("div");wrap.className="acl";inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);let tm=null,list=null;const close=()=>{if(list){list.remove();list=null}};
+  inp.addEventListener("input",()=>{clearTimeout(tm);const q=inp.value.trim();if(q.length<4)return close();tm=setTimeout(()=>{fetch("https://photon.komoot.io/api/?limit=5&lang=en&lat=27.27&lon=-80.35&q="+encodeURIComponent(q)).then(r=>r.json()).then(d=>{const out=(d.features||[]).map(f=>f.properties||{}).filter(p=>p.countrycode==="US"&&(p.street||p.name)).map(p=>[[p.housenumber,p.street||p.name].filter(Boolean).join(" "),p.city||p.town||p.village||p.county,[p.state==="Florida"?"FL":p.state,p.postcode].filter(Boolean).join(" ")].filter(Boolean).join(", "));
+   const uniq=[...new Set(out)];close();if(!uniq.length||document.activeElement!==inp)return;list=document.createElement("div");list.className="aclist";list.setAttribute("role","listbox");
+   uniq.forEach(a=>{const b=document.createElement("button");b.type="button";b.textContent=a;b.onmousedown=ev=>ev.preventDefault();b.onclick=()=>{inp.value=a;inp.dispatchEvent(new Event("input",{bubbles:true}));inp.dispatchEvent(new Event("change",{bubbles:true}));clearTimeout(tm);close();logR("address_picked")};list.appendChild(b)});wrap.appendChild(list)}).catch(close)},350)});
+  inp.addEventListener("blur",()=>setTimeout(close,200));inp.addEventListener("keydown",e=>{if(e.key==="Escape")close()})};
+ const scan=()=>{document.querySelectorAll('input[autocomplete="street-address"]:not([data-ac])').forEach(acAttach)};
+ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
 }
 </script>
 <style>
