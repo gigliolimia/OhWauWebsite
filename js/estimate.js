@@ -3,12 +3,17 @@
          when you finish setting up request-notifier.gs.
          Leave DRAFT = true until you have real competitor quotes.
       */
-      const DRAFT = true;
+      const DRAFT = false; // real prices from the Dec 2026 local price check
       const REQUEST_URL = "https://script.google.com/macros/s/AKfycbx0o566JSri7i_P2A850Po45BzWz727LXxqfgOTzA2jSJ72PqJvMtbOc8P77hj1hIw/exec";
 
       const CARD_FEE_RATE = 0.03;
-      const DROP_OFF_DISCOUNT = 12;
+      const DROP_OFF_DISCOUNT = 20;
       const MOBILE_TRAVEL_FEE = 0;
+      // Long, double or curly coats (doodles, poodles, huskies) take longer: added to haircuts.
+      const LONG_COAT_EXTRA = 20;
+      // Holiday grooming: extra per dog when the preferred date falls in the window (MM-DD, wraps the new year).
+      const HOLIDAY_FEE = 15;
+      const HOLIDAY_WINDOWS = [{ from: "12-20", to: "01-02" }];
       const DROP_OFF_NOTE_EN = "Drop-off address is confirmed when we reply.";
       const DROP_OFF_NOTE_ES = "Confirmamos la dirección de entrega cuando contestemos.";
 
@@ -56,8 +61,8 @@
       }
 
       const PRICES = {
-        bath: { xs: 45, s: 55, m: 70, l: 85, xl: 100 },
-        haircut: { xs: 65, s: 75, m: 95, l: 115, xl: 140 },
+        bath: { xs: 55, s: 60, m: 70, l: 85, xl: 100 },
+        haircut: { xs: 90, s: 95, m: 115, l: 135, xl: 160 },
         brush: { xs: 25, s: 30, m: 40, l: 50, xl: 60 },
       };
       const ADDON_PRICES = {
@@ -67,6 +72,11 @@
         teeth: 18,
         facial: 20,
         shampoo: 15,
+        flea: 25,
+        glands: 15,
+        demat: 25, // starting price; more time on heavy mats is quoted after we see the coat
+        // De-shedding is for double-coated heavy shedders only (not doodles or poodles), priced by size.
+        deshed: { xs: 20, s: 20, m: 30, l: 40, xl: 40 },
       };
       /* ========== END EDIT THIS ========== */
 
@@ -116,12 +126,27 @@
           coatLong: "Long / double / curly",
           service: "Service",
           addons: "Add-ons",
-          addonNails: "Nail Trimming",
-          addonGrind: "Nail Grinding",
-          addonEars: "Ear Cleaning",
-          addonTeeth: "Teeth Brushing & Breath Spray",
-          addonFacial: "Berry Facial",
-          addonShampoo: "Enhanced Shampoo & Conditioner",
+          addonNails: "Pawdicure Nail Trim",
+          addonGrind: "Silky Paws Nail Buff",
+          addonEars: "Fresh Ears Cleanse",
+          addonTeeth: "Sweet Breath Brush",
+          addonFacial: "Berry Bright Facial",
+          addonShampoo: "Coat Glow Shampoo",
+          addonFlea: "Bug-Off Flea Rescue",
+          addonDeshed: "De-Shed Spa Treatment",
+          holidayTag: "Holiday price",
+          addonNailsHelp: "Nails trimmed short and safe for happy paws",
+          addonGrindHelp: "Smooth, rounded nail edges after the trim",
+          addonEarsHelp: "Ears gently cleaned so they stay fresh",
+          addonTeethHelp: "Teeth brushing plus breath spray, ready for puppy kisses",
+          addonFacialHelp: "Tear-free berry face wash for a bright, fresh face",
+          addonShampooHelp: "Upgraded shampoo and conditioner picked for your pet's coat and skin",
+          addonFleaHelp: "Flea treatment to send fleas packing",
+          addonDeshedHelp: "Deep undercoat brush-out and blowout for double coats, so less fur lands on your couch",
+          addonGlands: "Happy Tail Gland Care",
+          addonGlandsHelp: "Gentle gland expression for a comfy pup",
+          addonDemat: "Tangle Rescue",
+          addonDematHelp: "Gentle work on mats and knots, priced by time (from $25)",
           dogName: "Dog’s name",
           owner: "Your name",
           phone: "Phone",
@@ -170,12 +195,27 @@
           coatLong: "Largo / doble / rizado",
           service: "Servicio",
           addons: "Extras",
-          addonNails: "Corte de uñas",
-          addonGrind: "Limado de uñas",
-          addonEars: "Limpieza de oídos",
-          addonTeeth: "Cepillado dental y spray",
-          addonFacial: "Facial de berries",
-          addonShampoo: "Shampoo y acondicionador especial",
+          addonNails: "Pedicura de Patitas",
+          addonGrind: "Limado Patitas de Seda",
+          addonEars: "Oídos Fresquitos",
+          addonTeeth: "Aliento Dulce",
+          addonFacial: "Facial Berry Brillante",
+          addonShampoo: "Champú Brillo de Pelaje",
+          addonFlea: "Adiós Pulgas",
+          addonDeshed: "Spa Deslanado",
+          holidayTag: "Precio festivo",
+          addonNailsHelp: "Uñas cortas y seguras para patitas felices",
+          addonGrindHelp: "Bordes de uñas suaves y redondeados después del corte",
+          addonEarsHelp: "Limpieza suave de oídos para que se mantengan frescos",
+          addonTeethHelp: "Cepillado de dientes y spray de aliento, listo para besitos",
+          addonFacialHelp: "Limpieza facial de moras sin lágrimas para una carita fresca",
+          addonShampooHelp: "Champú y acondicionador mejorados según el pelaje y la piel",
+          addonFleaHelp: "Tratamiento de pulgas para mandarlas a volar",
+          addonDeshedHelp: "Cepillado profundo del subpelo y secado para pelajes dobles: menos pelo en su sofá",
+          addonGlands: "Colita Feliz",
+          addonGlandsHelp: "Vaciado suave de glándulas para un perrito cómodo",
+          addonDemat: "Rescate de Nudos",
+          addonDematHelp: "Trabajo suave en nudos y enredos, según el tiempo (desde $25)",
           dogName: "Nombre del perro",
           owner: "Tu nombre",
           phone: "Teléfono",
@@ -274,13 +314,23 @@
         else note.textContent = p.promoBad;
       }
 
+      function isHoliday(dateStr) {
+        if (!dateStr) return false;
+        const md = dateStr.slice(5);
+        return HOLIDAY_WINDOWS.some((w) => (w.from <= w.to ? md >= w.from && md <= w.to : md >= w.from || md <= w.to));
+      }
+
       function estimate() {
         const size = field("pupSize").value;
         const service = field("service").value;
         const visitType = field("visitType").value;
-        const base = PRICES[service]?.[size];
-        if (!base) return null;
-        const addons = selectedAddons().reduce((sum, id) => sum + (ADDON_PRICES[id] || 0), 0);
+        const sizeBase = PRICES[service]?.[size];
+        if (!sizeBase) return null;
+        const coatExtra = service === "haircut" && field("coat")?.value === "long" ? LONG_COAT_EXTRA : 0;
+        const holiday = isHoliday(field("date")?.value) ? HOLIDAY_FEE : 0;
+        const base = sizeBase + coatExtra + holiday;
+        const addonPrice = (id) => (typeof ADDON_PRICES[id] === "object" ? ADDON_PRICES[id][size] : ADDON_PRICES[id]) || 0;
+        const addons = selectedAddons().reduce((sum, id) => sum + addonPrice(id), 0);
         const travel = visitType === "mobile" ? MOBILE_TRAVEL_FEE : 0;
         const drop = visitType === "dropoff" ? DROP_OFF_DISCOUNT : 0;
         const beforePromo = Math.max(0, base + addons + travel - drop);
@@ -299,6 +349,8 @@
           visitType,
           addons: selectedAddons(),
           base,
+          coatExtra,
+          holiday,
           addonsTotal: addons,
           travel,
           drop,
@@ -335,7 +387,7 @@
         const visitLabel = quote.visitType === "dropoff" ? p.dropoff : p.mobile;
         const sizeLabel = SIZES.find((s) => s.id === quote.size);
         const serviceLabel = field("service").selectedOptions[0]?.textContent || quote.service;
-        const summary = `${visitLabel} · ${lang() === "es" ? sizeLabel.es : sizeLabel.en} · ${serviceLabel}`;
+        const summary = `${visitLabel} · ${lang() === "es" ? sizeLabel.es : sizeLabel.en} · ${serviceLabel}${quote.holiday ? ` · ${p.holidayTag}` : ""}`;
         document.querySelectorAll("[data-est-summary]").forEach((el) => {
           el.textContent = summary;
         });
@@ -421,7 +473,7 @@
           promoCode: quote.promoCode,
           promoDiscount: quote.promoOff,
           // The sheet has fixed columns, so the code also rides along in Notes.
-          notes: [quote.promoCode ? `PROMO ${quote.promoCode}${quote.promoOff ? ` (−$${quote.promoOff})` : " (4th groom free)"}` : "", field("notes").value.trim()]
+          notes: [quote.holiday ? `HOLIDAY +$${quote.holiday}` : "", quote.promoCode ? `PROMO ${quote.promoCode}${quote.promoOff ? ` (−$${quote.promoOff})` : " (4th groom free)"}` : "", field("notes").value.trim()]
             .filter(Boolean)
             .join(" · "),
           createdAt: new Date().toISOString(),

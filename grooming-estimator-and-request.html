@@ -13,6 +13,7 @@
     />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <link rel="stylesheet" href="css/styles.css" />
+    <style>.est-addons .addon-help{display:block;font-size:.85em;opacity:.75;margin-top:2px}</style>
   </head>
   <body data-page="estimate" class="paw-boot">
     <header class="site-header">
@@ -114,12 +115,16 @@
 
               <fieldset class="est-addons">
                 <legend data-est="addons">Add-ons</legend>
-                <label class="check"><input type="checkbox" name="addon" value="nails" /> <span data-est="addonNails">Nail Trimming</span></label>
-                <label class="check"><input type="checkbox" name="addon" value="grind" /> <span data-est="addonGrind">Nail Grinding</span></label>
-                <label class="check"><input type="checkbox" name="addon" value="ears" /> <span data-est="addonEars">Ear Cleaning</span></label>
-                <label class="check"><input type="checkbox" name="addon" value="teeth" /> <span data-est="addonTeeth">Teeth Brushing &amp; Breath Spray</span></label>
-                <label class="check"><input type="checkbox" name="addon" value="facial" /> <span data-est="addonFacial">Berry Facial</span></label>
-                <label class="check"><input type="checkbox" name="addon" value="shampoo" /> <span data-est="addonShampoo">Enhanced Shampoo &amp; Conditioner</span></label>
+                <label class="check"><input type="checkbox" name="addon" value="deshed" /> <span><span data-est="addonDeshed">De-Shed Spa Treatment</span><small class="addon-help" data-est="addonDeshedHelp">Deep undercoat brush-out and blowout for double coats, so less fur lands on your couch</small></span></label>
+                <label class="check"><input type="checkbox" name="addon" value="demat" /> <span><span data-est="addonDemat">Tangle Rescue</span><small class="addon-help" data-est="addonDematHelp">Gentle work on mats and knots, priced by time</small></span></label>
+                <label class="check"><input type="checkbox" name="addon" value="nails" /> <span><span data-est="addonNails">Pawdicure Nail Trim</span><small class="addon-help" data-est="addonNailsHelp">Nails trimmed short and safe for happy paws</small></span></label>
+                <label class="check"><input type="checkbox" name="addon" value="grind" /> <span><span data-est="addonGrind">Silky Paws Nail Buff</span><small class="addon-help" data-est="addonGrindHelp">Smooth, rounded nail edges after the trim</small></span></label>
+                <label class="check"><input type="checkbox" name="addon" value="ears" /> <span><span data-est="addonEars">Fresh Ears Cleanse</span><small class="addon-help" data-est="addonEarsHelp">Ears gently cleaned so they stay fresh</small></span></label>
+                <label class="check"><input type="checkbox" name="addon" value="teeth" /> <span><span data-est="addonTeeth">Sweet Breath Brush</span><small class="addon-help" data-est="addonTeethHelp">Teeth brushing plus breath spray, ready for puppy kisses</small></span></label>
+                <label class="check"><input type="checkbox" name="addon" value="glands" /> <span><span data-est="addonGlands">Happy Tail Gland Care</span><small class="addon-help" data-est="addonGlandsHelp">Gentle gland expression for a comfy pup</small></span></label>
+                <label class="check"><input type="checkbox" name="addon" value="flea" /> <span><span data-est="addonFlea">Bug-Off Flea Rescue</span><small class="addon-help" data-est="addonFleaHelp">Flea treatment to send fleas packing</small></span></label>
+                <label class="check"><input type="checkbox" name="addon" value="facial" /> <span><span data-est="addonFacial">Berry Bright Facial</span><small class="addon-help" data-est="addonFacialHelp">Tear-free berry face wash for a bright, fresh face</small></span></label>
+                <label class="check"><input type="checkbox" name="addon" value="shampoo" /> <span><span data-est="addonShampoo">Coat Glow Shampoo</span><small class="addon-help" data-est="addonShampooHelp">Upgraded shampoo and conditioner picked for your pet's coat and skin</small></span></label>
               </fieldset>
 
               <div class="est-grid" id="request">
@@ -200,6 +205,6 @@
     </footer>
 
     <script src="js/salon.js"></script>
-    <script src="js/estimate.js"></script>
+    <script src="js/estimate.js?v=20261221"></script>
   </body>
 </html>
