@@ -712,8 +712,8 @@ main.wrap>h1{color:#fff4e6!important}
   const c=["#ff5a5a","#ffd54a","#4caf50","#4ea6dc","#ff9a3c"];
   L.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${i*48+12}px;background:${c[i%5]};box-shadow:0 0 8px ${c[i%5]};animation-delay:${(i%5)*.45}s"></i>`).join("");
   document.body.prepend(L);
-  const put=()=>{const lg=document.querySelector('img[alt="Oh Wau, Patitas! logo"]');if(!lg||document.querySelector(".hpillw"))return;
-   const w=document.createElement("div");w.className="hpillw";w.innerHTML='<span class="hpill">'+((document.documentElement.lang==="es"||/[?&]lang=es/.test(location.search))?"¡Felices fiestas!":"Happy Howlidays!")+'</span>';lg.after(w)};
+  const put=()=>{const lg=document.querySelector('img[alt="Oh Wau, Patitas! logo"]');const ex=document.querySelector(".hpill");if(ex){const es=/Cotizaci|Pendiente|Pagado/.test(((document.querySelector("#steps")||{}).textContent)||"");const want=es?"¡Felices fiestas!":"Happy Howlidays!";if(ex.textContent!==want)ex.textContent=want;return}if(!lg)return;
+   const w=document.createElement("div");w.className="hpillw";w.innerHTML='<span class="hpill">'+((document.documentElement.lang==="es"||/[?&]lang=es/.test(location.search)||/Cotizaci|Pendiente|Pagado/.test(((document.querySelector("#steps,#pill")||{}).textContent)||""))?"¡Felices fiestas!":"Happy Howlidays!")+'</span>';lg.after(w)};
   put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
  }}
 </script>

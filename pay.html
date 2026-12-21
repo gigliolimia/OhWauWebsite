@@ -265,7 +265,7 @@ main.wrap>h1{color:#fff4e6!important}
   L.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${i*48+12}px;background:${c[i%5]};box-shadow:0 0 8px ${c[i%5]};animation-delay:${(i%5)*.45}s"></i>`).join("");
   document.body.prepend(L);
   const put=()=>{const lg=document.querySelector('img[alt="Oh Wau, Patitas! logo"]');if(!lg||document.querySelector(".hpillw"))return;
-   const w=document.createElement("div");w.className="hpillw";w.innerHTML='<span class="hpill">'+((document.documentElement.lang==="es"||/[?&]lang=es/.test(location.search))?"¡Felices fiestas!":"Happy Howlidays!")+'</span>';lg.after(w)};
+   const w=document.createElement("div");w.className="hpillw";w.innerHTML='<span class="hpill">'+((document.documentElement.lang==="es"||/[?&]lang=es/.test(location.search)||/Cotizaci|Pendiente|Pagado/.test(((document.querySelector("#steps,#pill")||{}).textContent)||""))?"¡Felices fiestas!":"Happy Howlidays!")+'</span>';lg.after(w)};
   put();new MutationObserver(put).observe(document.body,{childList:true,subtree:true});
  }}
 </script>
