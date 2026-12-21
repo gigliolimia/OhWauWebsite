@@ -99,5 +99,8 @@
   "lang": "es",
   "lastPayMethod": "zelle",
   "emergencyOptional": true,
-  "addressChoice": true
+  "addressChoice": true,
+  "fullMethods": [
+    "zelle"
+  ]
 }

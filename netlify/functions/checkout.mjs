@@ -100,6 +100,8 @@ export default async (req) => {
   // Stop double charges (María 12/18 paid her deposit 3 times): if Stripe already has a successful payment
   // of the same kind (deposit or full) for this booking, don't open another checkout.
   const kind = dep ? "dep" : "full";
+  // A booking can say which ways the full amount may be paid (María 1/16: full only by Zelle).
+  if (!dep && url.searchParams.get("full") === "1" && !b.depositPaid && Array.isArray(b.fullMethods) && !b.fullMethods.includes("card")) return json({ error: "card is for the deposit only" }, 400);
   try {
     const q = new URLSearchParams({ query: `metadata['booking']:'${code}' AND status:'succeeded'`, limit: "20" });
     const ps = await fetch(`https://api.stripe.com/v1/payment_intents/search?${q}`, { headers: { Authorization: `Bearer ${key}` } });
