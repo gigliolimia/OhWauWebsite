@@ -1,8 +1,16 @@
 {
+  "id": "/app.html",
   "name": "Oh Wau, Patitas!",
   "short_name": "Oh Wau",
-  "start_url": "./app.html",
+  "description": "Women-owned pet care: grooming, boarding, day care, transport, walks and drop-ins, serving Sebastian to Fort Lauderdale.",
+  "start_url": "/app.html",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#F7F3EE",
-  "theme_color": "#090503"
+  "theme_color": "#090503",
+  "icons": [
+    { "src": "/images/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/images/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/images/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
