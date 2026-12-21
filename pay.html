@@ -253,16 +253,31 @@ main.wrap>h1{color:#fff4e6!important}
 .hlights::before{content:"";position:absolute;left:-10px;right:-10px;top:4px;height:14px;border-bottom:2px solid #2d1a0d;border-radius:0 0 50% 50%/0 0 100% 100%}
 .hlights i{position:absolute;top:13px;width:10px;height:15px;border-radius:50% 50% 45% 45%;animation:tw 2.4s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
-.hpill{display:inline-block;margin:8px auto 2px;padding:4px 14px;border-radius:999px;background:#c62828;color:#fff;font:700 15px Fredoka,Nunito,sans-serif;border:2px dashed #fff}
+
 .hpillw{text-align:center}
+/* Christmas in the company colors (only while html.holiday is on) */
+html.holiday .hero{border:7px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,#e5832d 0 10px,#fff4e6 10px 20px,#4ea6dc 20px 30px,#fff4e6 30px 40px) border-box!important}
+html.holiday details.sec{border-top:6px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,#e5832d 0 10px,#fff4e6 10px 20px,#4ea6dc 20px 30px,#fff4e6 30px 40px) border-box!important}
+html.holiday .top img,html.holiday main.wrap>img{border:6px solid transparent;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,#e5832d 0 10px,#fff4e6 10px 20px,#4ea6dc 20px 30px,#fff4e6 30px 40px) border-box}
+html.holiday .card,html.holiday .inv{border-top:6px solid transparent!important;background-clip:padding-box}
+html.holiday .card{background:linear-gradient(#eaf5fc,#eaf5fc) padding-box,repeating-linear-gradient(45deg,#e5832d 0 10px,#fff4e6 10px 20px,#4ea6dc 20px 30px,#fff4e6 30px 40px) border-box!important}
+html.holiday .inv,html.holiday .card.white{background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,#e5832d 0 10px,#fff4e6 10px 20px,#4ea6dc 20px 30px,#fff4e6 30px 40px) border-box!important}
+.hlights b{position:absolute;top:24px;width:2px;background:#2d1a0d}
+.hlights b::after{content:"";position:absolute;left:-8px;bottom:-16px;width:18px;height:18px;border-radius:50%;background:var(--orn);box-shadow:inset -4px -4px 0 rgba(0,0,0,.15),inset 3px 3px 0 rgba(255,255,255,.45)}
+.hlights b::before{content:"";position:absolute;left:-3px;bottom:0;width:8px;height:5px;border-radius:2px;background:#c9a15a}
+.hlights{height:62px}
+.hpill{position:relative;display:inline-block;margin:10px auto 2px;padding:5px 16px 5px 26px;background:#e5832d;color:#fff4e6;font:700 16px Fredoka,Nunito,sans-serif;border:2px dashed #fff4e6;border-radius:6px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);box-shadow:0 3px 0 #b8611a}
+.hpill::before{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#fff4e6}
+.brandfoot{position:relative}
+html.holiday .brandfoot{border-top:10px solid transparent;background:linear-gradient(#3a94d0,#3a94d0) padding-box,repeating-linear-gradient(45deg,#e5832d 0 10px,#fff4e6 10px 20px,#4ea6dc 20px 30px,#fff4e6 30px 40px) border-box}
 @media (prefers-reduced-motion:reduce){.hlights i{animation:none}}
 </style>
 <script>
 {const n=new Date(),m=n.getMonth(),d=n.getDate();
  if(m===11||(m===0&&d<=2)){document.documentElement.classList.add("holiday");
   const L=document.createElement("div");L.className="hlights";L.setAttribute("aria-hidden","true");
-  const c=["#ff5a5a","#ffd54a","#4caf50","#4ea6dc","#ff9a3c"];
-  L.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${i*48+12}px;background:${c[i%5]};box-shadow:0 0 8px ${c[i%5]};animation-delay:${(i%5)*.45}s"></i>`).join("");
+  const c=["#e5832d","#4ea6dc","#fff4e6","#f5a25a","#9fd0ef"];
+  L.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${i*48+12}px;background:${c[i%5]};box-shadow:0 0 8px ${c[i%5]};animation-delay:${(i%5)*.45}s"></i>`).join("")+Array.from({length:12},(_,i)=>`<b style="left:${i*160+40}px;height:${10+(i%3)*8}px;--orn:${["#e5832d","#4ea6dc","#fff4e6"][i%3]}"></b>`).join("");
   document.body.prepend(L);
   const put=()=>{const lg=document.querySelector('img[alt="Oh Wau, Patitas! logo"]');if(!lg||document.querySelector(".hpillw"))return;
    const w=document.createElement("div");w.className="hpillw";w.innerHTML='<span class="hpill">'+((document.documentElement.lang==="es"||/[?&]lang=es/.test(location.search)||/Cotizaci|Pendiente|Pagado/.test(((document.querySelector("#steps,#pill")||{}).textContent)||""))?"¡Felices fiestas!":"Happy Howlidays!")+'</span>';lg.after(w)};
