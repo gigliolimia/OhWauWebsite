@@ -672,7 +672,7 @@ $("#lang").onclick=()=>{const ids=["fPhone","fEmail","fAddr","fAddrNew","fEmergN
 
 const code=(new URLSearchParams(location.search).get("b")||"").replace(/[^a-z0-9-]/gi,"");
 if(!code){$("#app").innerHTML='<p style="text-align:center">This booking link is missing a code. Please text us at (772) 775-5227.</p>'}
-else fetch("bookings/"+code+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{B=d;if(d.lang==="es")L="es";applyOpt();DEPELIG=depOn(B);FULL=PQ==="1";DEPON=DEPELIG&&!FULL;if(DEPELIG)PAID=FULL?PQ==="1":PQ==="dep";try{saved=JSON.parse(localStorage.getItem(KEY()))}catch(e){saved=null}render()})
+else fetch("bookings/"+code+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{B=d;if(d.lang==="es")L="es";applyOpt();DEPELIG=depOn(B);FULL=PQ==="1";DEPON=DEPELIG&&!FULL;if(DEPELIG)PAID=FULL?PQ==="1":PQ==="dep";try{const ck="owp-cardpaid-"+B.code,was=localStorage.getItem(ck);if(PAID&&PQ)localStorage.setItem(ck,PQ);else if(!PAID&&B.status!=="paid"&&!B.depositPaid&&(was==="1"||(was==="dep"&&DEPON))){PAID=true;if(was==="1"){FULL=true;DEPON=false}}}catch(e){}try{saved=JSON.parse(localStorage.getItem(KEY()))}catch(e){saved=null}render()})
  .catch(()=>{$("#app").innerHTML='<p style="text-align:center">We couldn\'t find this booking. Please text us at (772) 775-5227.</p>'});
 }
 </script>

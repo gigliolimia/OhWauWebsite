@@ -104,8 +104,24 @@ export default async (req) => {
     const q = new URLSearchParams({ query: `metadata['booking']:'${code}' AND status:'succeeded'`, limit: "20" });
     const ps = await fetch(`https://api.stripe.com/v1/payment_intents/search?${q}`, { headers: { Authorization: `Bearer ${key}` } });
     const pj = await ps.json();
-    const hit = (pj.data || []).find((p) => (p.metadata?.kind || (/deposit/i.test(p.description || "") ? "dep" : "full")) === kind);
+    const hit = (pj.data || []).find((p) => (p.metadata?.kind || (/deposit/i.test(p.description || "") ? "dep" : "full")) === kind || (p.metadata?.kind || (/deposit/i.test(p.description || "") ? "dep" : "full")) === "full");
     if (hit) return json({ already: true, error: "already paid" }, 409);
+  } catch (e) { /* if the check fails, still let the client pay */ }
+
+  // María 12/18 paid, came back and paid again 44 and 60 seconds later. Payment search can lag up to a minute,
+  // so also read this booking's recent Checkout sessions, which are always up to date.
+  // A paid one of the same kind (or a full payment) stops a new charge; an open one for the same amount is reused,
+  // so tapping Pay again never opens a second checkout.
+  let reuse = null;
+  try {
+    const since = Math.floor(Date.now() / 1000) - 30 * 86400;
+    const cl = await fetch(`https://api.stripe.com/v1/checkout/sessions?limit=100&created[gte]=${since}`, { headers: { Authorization: `Bearer ${key}` } });
+    const cj = await cl.json();
+    const mine = (cj.data || []).filter((x) => x.client_reference_id === code);
+    const kindOf = (x) => x.metadata?.kind || (x.metadata?.deposit ? "dep" : "full");
+    if (mine.some((x) => x.payment_status === "paid" && (kindOf(x) === kind || kindOf(x) === "full")))
+      return json({ already: true, error: "already paid" }, 409);
+    reuse = mine.find((x) => x.status === "open" && kindOf(x) === kind && x.url && x.expires_at - Date.now() / 1000 > 600) || null;
   } catch (e) { /* if the check fails, still let the client pay */ }
 
   const amount = dep ? r2(Number(b.total) * pct / 100) : Number(b.total);
@@ -117,6 +133,8 @@ export default async (req) => {
 
   // Optional gift for Paws Fur Recovery added on the booking page. Capped at $500.
   const giftCents = Math.round(Math.min(Math.max(Number(url.searchParams.get("gift")) || 0, 0), 500) * 100);
+  if (reuse && reuse.amount_total === cents + (tipCents >= 50 ? tipCents : 0) + (giftCents >= 100 ? giftCents : 0)) return json({ url: reuse.url, reused: true });
+  const es = b.lang === "es";
   const gi = tipCents >= 50 ? 2 : 1;
   const form = new URLSearchParams({
     mode: "payment",
@@ -145,6 +163,8 @@ export default async (req) => {
     cancel_url: `${site}/booking.html?b=${code}`,
     client_reference_id: code,
     "metadata[booking]": code,
+    "metadata[kind]": kind,
+    ...(es ? { locale: "es" } : {}),
     "metadata[invoice]": b.invoiceNumber || "",
     "metadata[client]": b.client || "",
     ...(dep ? { "metadata[deposit]": `${pct}% of $${Number(b.total).toFixed(2)}` } : {}),
@@ -154,12 +174,18 @@ export default async (req) => {
     // Card on file: save the card so the rest of the bill, add-ons, tip or Paw Promise fees can be charged later.
     customer_creation: "always",
     "payment_intent_data[setup_future_usage]": "off_session",
-    "custom_text[submit][message]": "Your card will be saved securely with Stripe. By paying, you allow Oh Wau, Patitas! to charge this card for the rest of your balance, add-ons, tip, and any fees in the Paw Promise you signed.",
+    // We never see or keep card numbers: Stripe stores the card and we only get a reference to charge it.
+    "custom_text[submit][message]": es
+      ? "Su tarjeta se guardará de forma segura con Stripe. Al pagar, autoriza a Oh Wau, Patitas! a cobrar a esta tarjeta el resto de su saldo, los extras, la propina, futuros servicios que usted reserve y cualquier cargo de la Promesa Patitas que firmó."
+      : "Your card will be saved securely with Stripe. By paying, you allow Oh Wau, Patitas! to charge this card for the rest of your balance, add-ons, tip, future services you book, and any fees in the Paw Promise you signed.",
   });
 
+  // Two taps within the same minute get the very same checkout (Stripe idempotency key).
+  const raw = form.toString() + "|" + Math.floor(Date.now() / 60000);
+  const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw))), (x) => x.toString(16).padStart(2, "0")).join("");
   const s = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded", "Idempotency-Key": `owp-${code}-${digest.slice(0, 32)}` },
     body: form,
   });
   const out = await s.json();
