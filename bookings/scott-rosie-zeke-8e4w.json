@@ -13,17 +13,17 @@
   "stayStart": "2026-12-22",
   "stayEnd": "2026-12-22",
   "stayText": "Tue, Dec 22, 2026",
-  "dueText": "Before the first walk, Tue 12/22",
+  "dueText": "Before the 9 AM walk, Tue 12/22",
   "items": [
     {
-      "name": "30-min morning walk (Tue 12/22)",
+      "name": "30-min morning walk (Tue 12/22, 9 AM)",
       "n": 1,
       "qty": "1",
       "unit": 12.6,
       "total": 12.6
     },
     {
-      "name": "30-min afternoon walk (Tue 12/22)",
+      "name": "30-min afternoon walk (Tue 12/22, 4 PM)",
       "n": 1,
       "qty": "1",
       "unit": 12.6,
@@ -71,8 +71,8 @@
         "es": "Mañana"
       },
       "when": {
-        "en": "Tue 12/22",
-        "es": "mar 22/12"
+        "en": "Tue 12/22 · 9 AM",
+        "es": "mar 22/12 · 9 AM"
       },
       "detail": {
         "en": "30-min walk for Rosie & Zeke",
@@ -86,8 +86,8 @@
         "es": "Tarde"
       },
       "when": {
-        "en": "Tue 12/22",
-        "es": "mar 22/12"
+        "en": "Tue 12/22 · 4 PM",
+        "es": "mar 22/12 · 4 PM"
       },
       "detail": {
         "en": "30-min walk for Rosie & Zeke",
@@ -105,8 +105,8 @@
         "es": "mar 22/12"
       },
       "detail": {
-        "en": "Before the first walk",
-        "es": "Antes del primer paseo"
+        "en": "Before the 9 AM walk",
+        "es": "Antes del paseo de las 9 AM"
       }
     }
   ],
