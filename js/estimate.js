@@ -7,7 +7,7 @@
       const REQUEST_URL = "https://script.google.com/macros/s/AKfycbx0o566JSri7i_P2A850Po45BzWz727LXxqfgOTzA2jSJ72PqJvMtbOc8P77hj1hIw/exec";
 
       const CARD_FEE_RATE = 0.03;
-      const DROP_OFF_DISCOUNT = 20;
+      const DROP_OFF_DISCOUNT = 12; // kept at her old $12 (never lower a price)
       const MOBILE_TRAVEL_FEE = 0;
       // Long, double or curly coats (doodles, poodles, huskies) take longer: added to haircuts.
       const LONG_COAT_EXTRA = 20;
