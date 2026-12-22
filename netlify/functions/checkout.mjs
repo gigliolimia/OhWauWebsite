@@ -85,9 +85,11 @@ export default async (req) => {
 
   if (!code) return json({ error: "missing booking code" }, 400);
 
-  const res = await fetch(`${site}/bookings/${code}.json`, { cache: "no-store" });
-  if (!res.ok) return json({ error: "booking not found" }, 404);
-  const b = await res.json();
+  // Older bookings are files on the site; new ones are on the repo's client-links branch (no deploy per client).
+  const load = async (u) => { try { const r = await fetch(u, { cache: "no-store" }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  const b = (await load(`${site}/bookings/${code}.json`)) ||
+    (await load(`https://raw.githubusercontent.com/gigliolimia/OhWauWebsite/client-links/bookings/${code}.json`));
+  if (!b) return json({ error: "booking not found" }, 404);
 
   // Deposits (Paw Promise 2026-12-14), same rule as booking.html: grooming and boarding charge a 50% deposit now,
   // unless the booking says "deposit": false (full amount) or a number (that percent), or a deposit was already paid.
