@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help a rescue pup | Oh Wau, Patitas!</title>
+<meta name="description" content="Give to Paws Fur Recovery dog rescue and see how close we are to our goal.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:#fff;color:#3b2a1e;font-size:16px}
+.wrap{max-width:460px;margin:0 auto;padding:14px 16px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.top img{width:112px;height:auto}
+.lang{min-height:44px;padding:0 16px;border:2px solid #cfe6f6;border-radius:999px;background:#fff;font:800 15px Nunito,system-ui,sans-serif;color:#1f6fa5;cursor:pointer}
+video{width:100%;height:240px;object-fit:cover;object-position:center 60%;border-radius:20px;display:block;background:#eaf5fc}
+h1{font:700 29px/1.15 Fredoka,system-ui,sans-serif;margin:16px 0 4px;color:#1f6fa5;text-wrap:balance}
+h2{font:600 20px Fredoka,system-ui,sans-serif;margin:26px 0 10px}
+p{margin:0;line-height:1.45}.soft{color:#6f5a4b}
+.goal{margin-top:16px;background:#eaf5fc;border-radius:20px;padding:16px}
+.nums{display:flex;justify-content:space-between;align-items:baseline;font-weight:800}
+.nums b{font:700 32px Fredoka,system-ui,sans-serif;color:#1f6fa5}
+.bar{position:relative;height:26px;border-radius:999px;background:#fff;margin:10px 0 8px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;transition:width .7s ease-out}
+#you{background:repeating-linear-gradient(45deg,#f6c08f 0 7px,#fbe0c7 7px 14px)}#fill{background:#e5832d}
+.amts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.amts button{min-height:62px;border-radius:16px;border:2px solid #cfe6f6;background:#fff;font:700 21px Fredoka,system-ui,sans-serif;color:#3b2a1e;cursor:pointer}
+.amts button.on{background:#c96510;border-color:#c96510;color:#fff}
+.amts .w{grid-column:span 2;font-size:18px}
+.own{display:flex;align-items:center;gap:8px;margin-top:10px;font:700 21px Fredoka,system-ui,sans-serif}
+.own input{flex:1;min-width:0;min-height:54px;border:2px solid #cfe6f6;border-radius:14px;padding:0 14px;font:700 21px Nunito,system-ui,sans-serif;color:inherit}
+.pay{display:flex;width:100%;min-height:56px;align-items:center;justify-content:center;border:0;border-radius:16px;margin-top:10px;font:800 17px Nunito,system-ui,sans-serif;color:#fff;text-decoration:none;cursor:pointer;text-align:center;padding:8px 12px}
+.pay[disabled]{opacity:.6}.card{background:#fff;color:#6b4226;border:3px solid #6b4226}.z{background:#6d1ed4}.c{background:#007a2f}.p{background:#0061c4}
+.hint{font-size:14px;margin-top:8px}
+.err{color:#b3261e;font-weight:800;margin-top:8px}
+.thanks{background:#e9fbf2;color:#0f6b41;border-radius:20px;padding:18px;text-align:center;margin-bottom:14px}
+.thanks h2{margin:0 0 4px;font-size:25px}
+.foot{margin-top:26px;border-top:2px solid #eaf5fc;padding-top:16px;font-size:14px;text-align:center}
+.foot a{color:#1f6fa5;font-weight:800}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1f6fa5;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+/* Christmas look: on from Dec 1 to Jan 6, then the page goes back to its everyday look by itself (see XM below) */
+.lights{display:none}
+.xm .lights{display:block;width:100%;height:44px;margin-bottom:-6px}
+.xm .lights circle{animation:tw 2.4s ease-in-out infinite}.xm .lights circle:nth-of-type(2n){animation-delay:1.2s}
+@keyframes tw{50%{opacity:.45}}
+.xm h1{color:#b3192b}.xm .lang{border-color:#14532f;color:#14532f}
+.xm video{border:5px solid #b3192b}
+.xm .goal{position:relative;overflow:hidden;background:#14532f;color:#fff;padding:20px 18px}
+.xm .goal>*{position:relative}.xm .nums b{color:#ffd76a}
+.xm #fill{background:repeating-linear-gradient(45deg,#c8102e 0 10px,#fff 10px 18px);box-shadow:inset 0 0 0 2px #c8102e}
+.xm #you{background:#ffd76a}
+.xm .goal .fl{position:absolute;top:-12px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.55;animation:fall 7s linear infinite}
+@keyframes fall{to{transform:translate(14px,230px)}}
+.xm .amts button,.xm .own input{border-color:#14532f}
+.xm .amts button.on{background:#b3192b;border-color:#b3192b}
+.xm .card{color:#b3192b;border-color:#b3192b}.xm .thanks{background:#14532f;color:#fff}
+.xm .foot{border-color:#14532f}.xm .foot a{color:#b3192b}
+@media (prefers-reduced-motion:reduce){.xm .lights circle,.xm .goal .fl{animation:none}.xm .goal .fl{display:none}}
+</style></head><body><svg class="lights" viewBox="0 0 400 44" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 4Q50 34 100 4Q150 34 200 4Q250 34 300 4Q350 34 400 4" fill="none" stroke="#14532f" stroke-width="2.5"/><g id="bulbs"></g></svg><main class="wrap">
+<div class="top"><a href="/"><img src="/images/logo-card.png?v=1" alt="Oh Wau, Patitas!"></a><button class="lang" id="lang" type="button"></button></div>
+<div class="thanks" id="thanks" role="status" hidden><h2 data-t="tyH"></h2><p data-t="tyP"></p></div>
+<video src="/images/rescue-pups.mp4" poster="/images/rescue-pups.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Paws Fur Recovery"></video>
+<h1 data-t="h1"></h1><p class="soft" data-t="sub"></p>
+<section class="goal"><div class="nums"><span><b id="raised">…</b> <span data-t="raised"></span></span><span id="goalT"></span></div>
+<div class="bar" id="bar" role="progressbar" aria-valuemin="0"><i id="you"></i><i id="fill"></i></div><p id="left" aria-live="polite"></p></section>
+<h2 data-t="pick"></h2>
+<div class="amts" id="amts"><button type="button" data-a="5">$5</button><button type="button" data-a="15">$15</button><button type="button" data-a="25">$25</button><button type="button" data-a="50">$50</button><button type="button" class="w" data-a="own" data-t="own"></button></div>
+<label class="own" id="ownBox" hidden>$<input id="own" type="number" min="1" max="500" step="1" inputmode="decimal" placeholder="10" aria-label="Amount"></label>
+<h2 data-t="how"></h2>
+<button class="pay z" id="z" type="button"></button><p class="hint soft" id="zHint" hidden></p>
+<a class="pay c" id="c" href="https://cash.app/$ilorita"></a>
+<a class="pay p" href="https://www.paypal.com/qrcodes/p2pqrc/8664K6ZH2EPG2">PayPal</a>
+<button class="pay card" id="card" type="button"></button>
+<p class="err" id="err" role="alert"></p>
+<p class="hint soft" data-t="note"></p>
+<div class="foot soft"><p data-t="who"></p><p style="margin-top:8px"><span data-t="q"></span> <a href="tel:+17727755227">(772) 775-5227</a></p><p style="margin-top:8px" data-t="biz"></p></div>
+</main><script>
+(()=>{
+const T={en:{lang:"Español",h1:"Help a rescue pup find home",sub:"Your gift goes to Paws Fur Recovery, a local nonprofit dog rescue.",raised:"raised",goal:g=>"Goal "+g,left:(l,a)=>a?`Your ${a} gets us to ${l}!`:`Only ${l} to go. You've got this, hoomans!`,done:"We hit our goal! Every extra gift still helps.",bad:"We can't load the total right now, but you can still give.",
+pick:"Pick your gift",own:"My own amount",how:"Pick how to give",z:"Zelle",zH:a=>`In your bank app, send ${a} by Zelle to ohwaupatitas@hotmail.com (OH WAU PATITAS LLC). Write "rescue" in the note.`,zC:" Email copied!",c:"Cash App",card:a=>`Card or Apple Pay · ${a}`,wait:"Opening…",
+note:'Card gifts show on the bar right away. For Zelle, Cash App or PayPal, write "rescue" in the note and we add your gift by hand.',err:"Card checkout didn't open. Please try again or pick another way.",min:"Please pick an amount from $1 to $500.",
+tyH:"You're paw-some! Thank you!",tyP:"Somewhere, a rescue pup is wagging its tail because of you.",who:"Oh Wau, Patitas! collects these gifts and donates them to Paws Fur Recovery at the end of the year. This is not a tax receipt.",q:"Questions? Call or text",biz:"Oh Wau, Patitas! · Women-owned · Sebastian to Fort Lauderdale"},
+es:{lang:"English",h1:"Ayude a un perrito rescatado a encontrar hogar",sub:"Su regalo va para Paws Fur Recovery, un rescate de perritos local sin fines de lucro.",raised:"recaudados",goal:g=>"Meta "+g,left:(l,a)=>a?`¡Con sus ${a} llegamos a ${l}!`:`¡Solo faltan ${l}! ¡Vamos, humanos!`,done:"¡Llegamos a la meta! Cada regalo extra también ayuda.",bad:"No podemos mostrar el total ahora, pero igual puede donar.",
+pick:"Elija su regalo",own:"Otra cantidad",how:"Elija cómo donar",z:"Zelle",zH:a=>`En la app de su banco, envíe ${a} por Zelle a ohwaupatitas@hotmail.com (OH WAU PATITAS LLC). Escriba "rescate" en la nota.`,zC:" ¡Correo copiado!",c:"Cash App",card:a=>`Tarjeta o Apple Pay · ${a}`,wait:"Abriendo…",
+note:'Los regalos con tarjeta se ven en la barra enseguida. Con Zelle, Cash App o PayPal, escriba "rescate" en la nota y lo sumamos a mano.',err:"No se abrió el pago con tarjeta. Intente otra vez o elija otra forma.",min:"Elija una cantidad de $1 a $500.",
+tyH:"¡Gracias de todo corazón!",tyP:"Un perrito rescatado está moviendo la colita gracias a usted.",who:"Oh Wau, Patitas! junta estos regalos y los dona a Paws Fur Recovery a fin de año. Esto no es un recibo de impuestos.",q:"¿Preguntas? Llame o escriba al",biz:"Oh Wau, Patitas! · Negocio de mujeres · De Sebastian a Fort Lauderdale"}};
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
+const D=new Date(),XM=q.get("look")?q.get("look")==="xmas":D.getMonth()===11||(D.getMonth()===0&&D.getDate()<=6);
+if(XM){document.documentElement.classList.add("xm");
+ Object.assign(T.en,{h1:"Help a rescue pup get home for Christmas",left:(l,a)=>a?`Ho ho ho! Your ${a} gets us to ${l}!`:`Only ${l} to go, Santa Paws!`,pick:"Pick your Christmas gift",own:"My own amount",tyH:"Merry Christmas, Santa Paws!"});
+ Object.assign(T.es,{h1:"Regálele un hogar a un perrito esta Navidad",left:(l,a)=>a?`¡Jo jo jo! ¡Con sus ${a} llegamos a ${l}!`:`¡Solo faltan ${l} para la meta!`,pick:"Elija su regalo de Navidad",tyH:"¡Feliz Navidad y mil gracias!"});
+ const col=["#c8102e","#e0a100","#1f8a4c","#1f6fa5"];let h="";for(let i=0;i<16;i++){const t=((i%4)+.5)/4,x=(i>>2)*100+t*100,y=4+60*t*(1-t);h+=`<rect x="${x-2}" y="${y-1}" width="4" height="5" fill="#14532f"/><circle cx="${x}" cy="${y+9}" r="5.5" fill="${col[i%4]}"/>`}$("bulbs").innerHTML=h;
+ const g=document.querySelector(".goal");for(let i=0;i<14;i++){const f=document.createElement("i");f.className="fl";f.style.left=(i*37%100)+"%";f.style.animationDelay=-(i*1.7%7)+"s";f.style.animationDuration=6+i%4+"s";g.prepend(f)}}
+let L=q.get("lang")||(/^es/i.test(navigator.language)?"es":"en");if(!T[L])L="en";
+let R=null,G=500,A=15,own=false,zOpen=false,copied=false;
+const m=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const ok=()=>A>=1&&A<=500;
+const draw=()=>{const t=T[L];document.documentElement.lang=L;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+ $("lang").textContent=t.lang;$("z").textContent=t.z;$("c").textContent=t.c;$("card").textContent=ok()?t.card(m(A)):t.card("$");
+ $("c").href="https://cash.app/$ilorita"+(ok()?"/"+A.toFixed(2):"");
+ $("zHint").hidden=!zOpen;$("zHint").textContent=t.zH(ok()?m(A):"$")+(copied?t.zC:"");
+ $("goalT").textContent=t.goal(m(G));
+ document.querySelectorAll("#amts button").forEach(b=>{const on=own?b.dataset.a==="own":+b.dataset.a===A;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ $("ownBox").hidden=!own;
+ if(R===null){$("left").textContent=R_ERR?t.bad:"";if(R_ERR)$("raised").textContent="–";return}
+ const pc=v=>Math.min(100,v/G*100)+"%";$("raised").textContent=m(R);$("fill").style.width=pc(R);$("you").style.width=pc(R+(ok()&&!TY?A:0));
+ $("bar").setAttribute("aria-valuemax",G);$("bar").setAttribute("aria-valuenow",Math.min(R,G));
+ $("left").textContent=R>=G?t.done:touched&&ok()?t.left(m(R+A),m(A)):t.left(m(G-R));
+};
+let R_ERR=false,touched=false;const TY=q.get("thanks")==="1";$("thanks").hidden=!TY;
+document.querySelectorAll("#amts button").forEach(b=>b.onclick=()=>{touched=true;$("err").textContent="";own=b.dataset.a==="own";A=own?Number($("own").value)||0:+b.dataset.a;draw();if(own)$("own").focus()});
+$("own").oninput=()=>{A=Math.round((Number($("own").value)||0)*100)/100;draw()};
+$("lang").onclick=()=>{L=L==="en"?"es":"en";$("err").textContent="";draw()};
+$("z").onclick=async()=>{zOpen=true;try{await navigator.clipboard.writeText("ohwaupatitas@hotmail.com");copied=true}catch(e){}draw()};
+$("card").onclick=async()=>{if(!ok()){$("err").textContent=T[L].min;return}const b=$("card");b.disabled=true;b.textContent=T[L].wait;$("err").textContent="";
+ try{const r=await fetch(`/.netlify/functions/give?amount=${A}&lang=${L}`,{method:"POST"});const j=await r.json();if(!j.url)throw 0;location.href=j.url}
+ catch(e){$("err").textContent=T[L].err;b.disabled=false;draw()}};
+addEventListener("pageshow",()=>{$("card").disabled=false;draw()});
+draw();
+(async()=>{for(const u of["/.netlify/functions/give","/rescue.json"]){try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)continue;const j=await r.json();if(Number.isFinite(+j.raised)){R=+j.raised;G=+j.goal||500;break}}catch(e){}}R_ERR=R===null;draw()})();
+})();
+</script></body></html>

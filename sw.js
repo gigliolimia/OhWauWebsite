@@ -1,7 +1,7 @@
 /* Oh Wau, Patitas! app helper: newest pages first, last saved copy when offline.
    Never saves payments, Stripe, client bookings or private pages. */
 const V = "ow-app-v1";
-const NEVER = [/\/bookings\//, /\/\.netlify\//, /booking\.html/, /pay\.html/, /invoice-link\.html/, /admin\.html/, /office\.html/, /account\.html/, /profile\.html/, /formcheck\.html/, /rescue\.json/, /stripe/i];
+const NEVER = [/\/bookings\//, /\/\.netlify\//, /booking\.html/, /pay\.html/, /\/give/, /functions\/give/, /invoice-link\.html/, /admin\.html/, /office\.html/, /account\.html/, /profile\.html/, /formcheck\.html/, /rescue\.json/, /stripe/i];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(["/app.html"])).catch(() => {})); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

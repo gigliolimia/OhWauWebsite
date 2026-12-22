@@ -1,0 +1,5 @@
+# Private folders: never served to visitors
+/bookings/*  /index.html  404!
+/netlify/*  /index.html  404!
+/README.md  /index.html  404!
+/request-notifier.gs  /index.html  404!

@@ -1,6 +1,8 @@
-// Creates a Stripe Checkout page for a booking, with the exact amount from bookings/<code>.json.
+// Creates a Stripe Checkout page for a booking, with the exact amount from the private booking record.
 // Needs one Netlify environment variable: STRIPE_SECRET_KEY (from Stripe > Developers > API keys).
 // The booking page calls POST /.netlify/functions/checkout?b=<code> and sends the client to the returned url.
+
+import { loadBooking } from "../lib/bookings.mjs";
 
 export default async (req) => {
   const json = (body, status = 200) =>
@@ -85,10 +87,8 @@ export default async (req) => {
 
   if (!code) return json({ error: "missing booking code" }, 400);
 
-  // Older bookings are files on the site; new ones are on the repo's client-links branch (no deploy per client).
-  const load = async (u) => { try { const r = await fetch(u, { cache: "no-store" }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
-  const b = (await load(`${site}/bookings/${code}.json`)) ||
-    (await load(`https://raw.githubusercontent.com/gigliolimia/OhWauWebsite/client-links/bookings/${code}.json`));
+  let b = null;
+  try { b = await loadBooking(code, key); } catch (e) { return json({ error: "please try again" }, 502); }
   if (!b) return json({ error: "booking not found" }, 404);
 
   // Deposits (Paw Promise 2026-12-14), same rule as booking.html: grooming and boarding charge a 50% deposit now,
