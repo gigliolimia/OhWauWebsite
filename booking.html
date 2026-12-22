@@ -539,7 +539,7 @@ function wire(){
  let RAISED=0,GOAL=500;
  const gbar=()=>{const f=$("#gFill");if(!f)return;const pc=v=>Math.min(100,v/GOAL*100)+"%";f.style.width=pc(RAISED);$("#gYou").style.width=pc(RAISED+GIFT);
   $("#gRaised").textContent="$"+RAISED.toLocaleString("en-US",{maximumFractionDigits:0})+(GIFT?" + $"+GIFT.toLocaleString("en-US",{maximumFractionDigits:2}):"");$("#gGoal").textContent="$"+GOAL.toLocaleString("en-US")};
- fetch("rescue.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{RAISED=Math.max(0,Number(d.raised)||0);GOAL=Math.max(1,Number(d.goal)||500);gbar()}).catch(()=>{});
+ fetch("/.netlify/functions/give",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch("/rescue.json",{cache:"no-store"}).then(r=>r.json())).then(d=>{RAISED=Math.max(0,Number(d.raised)||0);GOAL=Math.max(1,Number(d.goal)||500);gbar()}).catch(()=>{});
  const fly=(box,el,bar)=>{const br=box.getBoundingClientRect(),er=el.getBoundingClientRect(),gr=bar.getBoundingClientRect(),fill=bar.querySelector("i.you"),fw=fill?fill.getBoundingClientRect().width:gr.width/2;
    const sx=er.left-br.left+er.width/2-10,sy=er.top-br.top+er.height/3,tx=gr.left-br.left+Math.max(8,fw)-10,ty=gr.top-br.top-4;const sym=["✨","💖","✨","💕","✨","💗","🐾","✨"];
    if(matchMedia("(prefers-reduced-motion: reduce)").matches){bar.classList.remove("glow");void bar.offsetWidth;bar.classList.add("glow");return}

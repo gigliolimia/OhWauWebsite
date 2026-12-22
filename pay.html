@@ -201,7 +201,7 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#1f6fa5;padding-top:12px}
    $("gifts").querySelectorAll(".tip").forEach(b=>b.onclick=()=>{$("gifts").querySelectorAll(".tip").forEach(x=>x.classList.toggle("on",x===b));
     if(b.dataset.g==="custom"){$("giftC").hidden=false;setG($("giftIn").value);$("giftIn").focus()}else{$("giftC").hidden=true;setG(b.dataset.g);if(GIFT)cheer(b)}upd();if(!GIFT)$("gThanks").textContent=""});
    let gt;$("giftIn").addEventListener("input",()=>{setG($("giftIn").value);upd();clearTimeout(gt);gt=setTimeout(()=>{if(GIFT)cheer($("giftIn"))},500)});
-   fetch("rescue.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{RAISED=Math.max(0,Number(d.raised)||0);GOAL=Math.max(1,Number(d.goal)||500);$("gGoal").textContent="$"+GOAL.toLocaleString("en-US");upd()}).catch(()=>{});
+   fetch("/.netlify/functions/give",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch("/rescue.json",{cache:"no-store"}).then(r=>r.json())).then(d=>{RAISED=Math.max(0,Number(d.raised)||0);GOAL=Math.max(1,Number(d.goal)||500);$("gGoal").textContent="$"+GOAL.toLocaleString("en-US");upd()}).catch(()=>{});
   }
  }else{
   pick($("tips2"),p=>{pct=+p});$("cAmt").addEventListener("input",upd);
