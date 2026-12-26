@@ -39,9 +39,9 @@ export default async (req) => {
     const itemize = !isDep && rawItems.length > 1 && rawItems.every((x) => x.c >= 1) && rawItems.reduce((t, x) => t + x.c, 0) === amtCents;
     const lines = itemize ? [...rawItems] : [{ n: label, c: amtCents, d: name ? `For ${name}` : "" }];
     if (tipCents >= 50 && !isDep) lines.push({ n: "Tip for your pet's care team", c: tipCents });
-    // Optional gift for Paws Fur Recovery chosen on the pay page. Capped at $500.
+    // Optional gift for local nonprofit rescues chosen on the pay page. Capped at $500.
     const giftCents = Math.round(Math.min(Math.max(Number(url.searchParams.get("gift")) || 0, 0), 500) * 100);
-    if (giftCents >= 100) lines.push({ n: "Gift for Paws Fur Recovery rescue pups 💕", c: giftCents, d: "100% goes to Paws Fur Recovery" });
+    if (giftCents >= 100) lines.push({ n: "Gift for local nonprofit rescues", c: giftCents, d: "100% goes to local nonprofit rescues" });
     const li = {};
     lines.forEach((x, i) => {
       li[`line_items[${i}][quantity]`] = "1";
@@ -135,7 +135,7 @@ export default async (req) => {
   // Optional tip (dollars) chosen on the page; capped so a typo can't overcharge. No tip on a deposit (it comes after the service).
   const tipCents = dep ? 0 : Math.round(Math.min(Math.max(Number(url.searchParams.get("tip")) || 0, 0), Math.max(Number(b.total) * 2, 100)) * 100);
 
-  // Optional gift for Paws Fur Recovery added on the booking page. Capped at $500.
+  // Optional gift for local nonprofit rescues added on the booking page. Capped at $500.
   const giftCents = Math.round(Math.min(Math.max(Number(url.searchParams.get("gift")) || 0, 0), 500) * 100);
   if (reuse && reuse.amount_total === cents + (tipCents >= 50 ? tipCents : 0) + (giftCents >= 100 ? giftCents : 0)) return json({ url: reuse.url, reused: true });
   const es = b.lang === "es";
@@ -159,8 +159,8 @@ export default async (req) => {
       [`line_items[${gi}][quantity]`]: "1",
       [`line_items[${gi}][price_data][currency]`]: "usd",
       [`line_items[${gi}][price_data][unit_amount]`]: String(giftCents),
-      [`line_items[${gi}][price_data][product_data][name]`]: "Gift for Paws Fur Recovery rescue pups 💕",
-      [`line_items[${gi}][price_data][product_data][description]`]: "100% goes to Paws Fur Recovery",
+      [`line_items[${gi}][price_data][product_data][name]`]: "Gift for local nonprofit rescues",
+      [`line_items[${gi}][price_data][product_data][description]`]: "100% goes to local nonprofit rescues",
       "metadata[gift_pfr]": (giftCents / 100).toFixed(2),
     } : {}),
     success_url: `${site}/booking.html?b=${code}&paid=${dep ? "dep" : "1"}`,

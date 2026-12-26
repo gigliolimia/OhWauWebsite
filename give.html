@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Help a rescue pup | Oh Wau, Patitas!</title>
-<meta name="description" content="Give to Paws Fur Recovery dog rescue and see how close we are to our goal.">
+<meta name="description" content="Give to local nonprofit rescues and see how close we are to our goal.">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -57,7 +57,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1f6f
 </style></head><body><svg class="lights" viewBox="0 0 400 44" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 4Q50 34 100 4Q150 34 200 4Q250 34 300 4Q350 34 400 4" fill="none" stroke="#14532f" stroke-width="2.5"/><g id="bulbs"></g></svg><main class="wrap">
 <div class="top"><a href="/"><img src="/images/logo-card.png?v=1" alt="Oh Wau, Patitas!"></a><button class="lang" id="lang" type="button"></button></div>
 <div class="thanks" id="thanks" role="status" hidden><h2 data-t="tyH"></h2><p data-t="tyP"></p></div>
-<video src="/images/rescue-pups.mp4" poster="/images/rescue-pups.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Paws Fur Recovery"></video>
+<video src="/images/rescue-pups.mp4" poster="/images/rescue-pups.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Rescue pups"></video>
 <h1 data-t="h1"></h1><p class="soft" data-t="sub"></p>
 <section class="goal"><div class="nums"><span><b id="raised">…</b> <span data-t="raised"></span></span><span id="goalT"></span></div>
 <div class="bar" id="bar" role="progressbar" aria-valuemin="0"><i id="you"></i><i id="fill"></i></div><p id="left" aria-live="polite"></p></section>
@@ -74,14 +74,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1f6f
 <div class="foot soft"><p data-t="who"></p><p style="margin-top:8px"><span data-t="q"></span> <a href="tel:+17727755227">(772) 775-5227</a></p><p style="margin-top:8px" data-t="biz"></p></div>
 </main><script>
 (()=>{
-const T={en:{lang:"Español",h1:"Help a rescue pup find home",sub:"Your gift goes to Paws Fur Recovery, a local nonprofit dog rescue.",raised:"raised",goal:g=>"Goal "+g,left:(l,a)=>a?`Your ${a} gets us to ${l}!`:`Only ${l} to go. You've got this, hoomans!`,done:"We hit our goal! Every extra gift still helps.",bad:"We can't load the total right now, but you can still give.",
+const T={en:{lang:"Español",h1:"Help a rescue pup find home",sub:"Your gift goes to local nonprofit rescues.",raised:"raised",goal:g=>"Goal "+g,left:(l,a)=>a?`Your ${a} gets us to ${l}!`:`Only ${l} to go. You've got this, hoomans!`,done:"We hit our goal! Every extra gift still helps.",bad:"We can't load the total right now, but you can still give.",
 pick:"Pick your gift",own:"My own amount",how:"Pick how to give",z:"Zelle",zH:a=>`In your bank app, send ${a} by Zelle to ohwaupatitas@hotmail.com (OH WAU PATITAS LLC). Write "rescue" in the note.`,zC:" Email copied!",c:"Cash App",card:a=>`Card or Apple Pay · ${a}`,wait:"Opening…",
 note:'Card gifts show on the bar right away. For Zelle, Cash App or PayPal, write "rescue" in the note and we add your gift by hand.',err:"Card checkout didn't open. Please try again or pick another way.",min:"Please pick an amount from $1 to $500.",
-tyH:"You're paw-some! Thank you!",tyP:"Somewhere, a rescue pup is wagging its tail because of you.",who:"Oh Wau, Patitas! collects these gifts and donates them to Paws Fur Recovery at the end of the year. This is not a tax receipt.",q:"Questions? Call or text",biz:"Oh Wau, Patitas! · Women-owned · Sebastian to Fort Lauderdale"},
-es:{lang:"English",h1:"Ayude a un perrito rescatado a encontrar hogar",sub:"Su regalo va para Paws Fur Recovery, un rescate de perritos local sin fines de lucro.",raised:"recaudados",goal:g=>"Meta "+g,left:(l,a)=>a?`¡Con sus ${a} llegamos a ${l}!`:`¡Solo faltan ${l}! ¡Vamos, humanos!`,done:"¡Llegamos a la meta! Cada regalo extra también ayuda.",bad:"No podemos mostrar el total ahora, pero igual puede donar.",
+tyH:"You're paw-some! Thank you!",tyP:"Somewhere, a rescue pup is wagging its tail because of you.",who:"Oh Wau, Patitas! collects these gifts and donates them to local nonprofit rescues at the end of the year. This is not a tax receipt.",q:"Questions? Call or text",biz:"Oh Wau, Patitas! · Women-owned · Sebastian to Fort Lauderdale"},
+es:{lang:"English",h1:"Ayude a un perrito rescatado a encontrar hogar",sub:"Su regalo va para rescates locales sin fines de lucro.",raised:"recaudados",goal:g=>"Meta "+g,left:(l,a)=>a?`¡Con sus ${a} llegamos a ${l}!`:`¡Solo faltan ${l}! ¡Vamos, humanos!`,done:"¡Llegamos a la meta! Cada regalo extra también ayuda.",bad:"No podemos mostrar el total ahora, pero igual puede donar.",
 pick:"Elija su regalo",own:"Otra cantidad",how:"Elija cómo donar",z:"Zelle",zH:a=>`En la app de su banco, envíe ${a} por Zelle a ohwaupatitas@hotmail.com (OH WAU PATITAS LLC). Escriba "rescate" en la nota.`,zC:" ¡Correo copiado!",c:"Cash App",card:a=>`Tarjeta o Apple Pay · ${a}`,wait:"Abriendo…",
 note:'Los regalos con tarjeta se ven en la barra enseguida. Con Zelle, Cash App o PayPal, escriba "rescate" en la nota y lo sumamos a mano.',err:"No se abrió el pago con tarjeta. Intente otra vez o elija otra forma.",min:"Elija una cantidad de $1 a $500.",
-tyH:"¡Gracias de todo corazón!",tyP:"Un perrito rescatado está moviendo la colita gracias a usted.",who:"Oh Wau, Patitas! junta estos regalos y los dona a Paws Fur Recovery a fin de año. Esto no es un recibo de impuestos.",q:"¿Preguntas? Llame o escriba al",biz:"Oh Wau, Patitas! · Negocio de mujeres · De Sebastian a Fort Lauderdale"}};
+tyH:"¡Gracias de todo corazón!",tyP:"Un perrito rescatado está moviendo la colita gracias a usted.",who:"Oh Wau, Patitas! junta estos regalos y los dona a rescates locales sin fines de lucro a fin de año. Esto no es un recibo de impuestos.",q:"¿Preguntas? Llame o escriba al",biz:"Oh Wau, Patitas! · Negocio de mujeres · De Sebastian a Fort Lauderdale"}};
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
 const D=new Date(),XM=q.get("look")?q.get("look")==="xmas":D.getMonth()===11||(D.getMonth()===0&&D.getDate()<=6);
 if(XM){document.documentElement.classList.add("xm");

@@ -1,8 +1,8 @@
 // Oh Wau, Patitas! Paw Promise (EN/ES): one core policy for every service plus a short add-on per service.
 // Generated text. Used by booking.html and policy.html. Each service's terms = core + its add-on(s).
 // Boarding, daycare and pet rides use OWP_TERMS; grooming OWP_TERMS_GROOM; walks OWP_TERMS_WALK; visits/check-ins OWP_TERMS_VISIT.
-// One version for all; changing any wording means a new version (repeat clients re-sign).
-window.OWP_AGREEMENT_VERSION=window.OWP_GROOM_VERSION=window.OWP_WALK_VERSION=window.OWP_VISIT_VERSION="2026-12-19a";
+// Each policy has its own version; changing its wording means a new version (repeat clients of that service re-sign).
+window.OWP_AGREEMENT_VERSION="2026-12-26a";window.OWP_GROOM_VERSION=window.OWP_WALK_VERSION=window.OWP_VISIT_VERSION="2026-12-19a";
 window.OWP_TERMS={
  "en": [
   [
@@ -118,7 +118,7 @@ window.OWP_TERMS={
    [
     "Deposit: 50% at booking. The rest is due at drop-off. We send boarding details once payment is confirmed.",
     "Cancel at least 48 hours before (7 days on holidays) to keep your deposit as credit. Later cancellations and no-shows keep the deposit. Early pickup doesn't change the price of the booked stay.",
-    "Holiday nights (December 20 to January 2) are $60/night, or $75/night for a Non-Social Stay.",
+    "Holiday nights are $60/night, or $75/night for a Non-Social Stay. This is only for nights that fall on a US holiday: New Year's Eve, New Year's Day, Martin Luther King Jr. Day, Presidents' Day, Memorial Day, Juneteenth, Fourth of July, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, Christmas Eve and Christmas Day.",
     "Pets may play together unless you choose a Non-Social Stay ($65/night). Dogs over 7 months must be spayed or neutered for group play; otherwise they stay Non-Social. Even with supervision, play can cause scratches or minor injuries.",
     "If your dog shows aggression toward other dogs or people, we move them to a Non-Social Stay ($65/night) for the rest of the stay, or ask you to pick them up within 24 hours. Unused nights are not refunded.",
     "Fleas found during a stay add a $50 cleaning fee plus treatment.",
@@ -257,7 +257,7 @@ window.OWP_TERMS={
    [
     "Depósito: 50% al reservar. El resto se paga al dejar a la mascota. Enviamos los detalles cuando confirmamos el pago.",
     "Cancele al menos 48 horas antes (7 días en días festivos) para guardar su depósito como crédito. Las cancelaciones más tarde y las ausencias pierden el depósito. Recoger antes no cambia el precio de la estadía reservada.",
-    "Las noches festivas (del 20 de diciembre al 2 de enero) cuestan $60/noche, o $75/noche en Estadía No Social.",
+    "Las noches festivas cuestan $60/noche, o $75/noche en Estadía No Social. Solo aplica a las noches que caen en un día festivo de EE. UU.: Nochevieja, Año Nuevo, Día de Martin Luther King Jr., Día de los Presidentes, Memorial Day, Juneteenth, 4 de julio, Labor Day, Día de Colón, Día de los Veteranos, Día de Acción de Gracias, Nochebuena y Navidad.",
     "Las mascotas pueden jugar juntas, salvo que elija una Estadía No Social ($65/noche). Los perros mayores de 7 meses deben estar esterilizados para jugar en grupo; si no, se quedan en Estadía No Social. Aun con supervisión, el juego puede causar rasguños o lesiones leves.",
     "Si su perro muestra agresión hacia otros perros o personas, lo pasamos a Estadía No Social ($65/noche) por el resto de la estadía, o le pedimos recogerlo dentro de 24 horas. No se reembolsan noches sin usar.",
     "Si aparecen pulgas durante una estadía, se agregan $50 de limpieza más el tratamiento.",
@@ -1199,7 +1199,7 @@ window.OWP_TERMS_ALL={
    [
     "Deposit: 50% at booking. The rest is due at drop-off. We send boarding details once payment is confirmed.",
     "Cancel at least 48 hours before (7 days on holidays) to keep your deposit as credit. Later cancellations and no-shows keep the deposit. Early pickup doesn't change the price of the booked stay.",
-    "Holiday nights (December 20 to January 2) are $60/night, or $75/night for a Non-Social Stay.",
+    "Holiday nights are $60/night, or $75/night for a Non-Social Stay. This is only for nights that fall on a US holiday: New Year's Eve, New Year's Day, Martin Luther King Jr. Day, Presidents' Day, Memorial Day, Juneteenth, Fourth of July, Labor Day, Columbus Day, Veterans Day, Thanksgiving Day, Christmas Eve and Christmas Day.",
     "Pets may play together unless you choose a Non-Social Stay ($65/night). Dogs over 7 months must be spayed or neutered for group play; otherwise they stay Non-Social. Even with supervision, play can cause scratches or minor injuries.",
     "If your dog shows aggression toward other dogs or people, we move them to a Non-Social Stay ($65/night) for the rest of the stay, or ask you to pick them up within 24 hours. Unused nights are not refunded.",
     "Fleas found during a stay add a $50 cleaning fee plus treatment.",
@@ -1390,7 +1390,7 @@ window.OWP_TERMS_ALL={
    [
     "Depósito: 50% al reservar. El resto se paga al dejar a la mascota. Enviamos los detalles cuando confirmamos el pago.",
     "Cancele al menos 48 horas antes (7 días en días festivos) para guardar su depósito como crédito. Las cancelaciones más tarde y las ausencias pierden el depósito. Recoger antes no cambia el precio de la estadía reservada.",
-    "Las noches festivas (del 20 de diciembre al 2 de enero) cuestan $60/noche, o $75/noche en Estadía No Social.",
+    "Las noches festivas cuestan $60/noche, o $75/noche en Estadía No Social. Solo aplica a las noches que caen en un día festivo de EE. UU.: Nochevieja, Año Nuevo, Día de Martin Luther King Jr., Día de los Presidentes, Memorial Day, Juneteenth, 4 de julio, Labor Day, Día de Colón, Día de los Veteranos, Día de Acción de Gracias, Nochebuena y Navidad.",
     "Las mascotas pueden jugar juntas, salvo que elija una Estadía No Social ($65/noche). Los perros mayores de 7 meses deben estar esterilizados para jugar en grupo; si no, se quedan en Estadía No Social. Aun con supervisión, el juego puede causar rasguños o lesiones leves.",
     "Si su perro muestra agresión hacia otros perros o personas, lo pasamos a Estadía No Social ($65/noche) por el resto de la estadía, o le pedimos recogerlo dentro de 24 horas. No se reembolsan noches sin usar.",
     "Si aparecen pulgas durante una estadía, se agregan $50 de limpieza más el tratamiento.",

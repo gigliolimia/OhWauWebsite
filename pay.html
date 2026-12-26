@@ -95,16 +95,16 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#1f6fa5;padding-top:12px}
  <div class="grand"><span>Total to pay</span><b id="grand">$0.00</b></div>
 </div>
 
-<!-- 2b. Optional gift for Paws Fur Recovery (like Petco/PetSmart round-up). "raised" comes from rescue.json. -->
+<!-- 2b. Optional gift for local nonprofit rescues (like Petco/PetSmart round-up). "raised" comes from rescue.json. -->
 <div class="card give" id="giveBox" hidden>
- <video class="gvid" src="images/rescue-pups.mp4" poster="images/rescue-pups.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Rescue pups from Paws Fur Recovery"></video>
- <h2 class="pink" style="margin-top:12px">Help a rescue pup find home 🐶</h2><p class="small">Add a little gift for Paws Fur Recovery, a local nonprofit dog rescue. Totally optional!</p>
+ <video class="gvid" src="images/rescue-pups.mp4" poster="images/rescue-pups.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Rescue pups"></video>
+ <h2 class="pink" style="margin-top:12px">Help a rescue pup find home</h2><p class="small">Add a little gift for local nonprofit rescues. Totally optional!</p>
  <div class="gbar" aria-hidden="true"><i class="you" id="gYou" style="width:0"></i><i id="gFill" style="width:0"></i></div>
  <div class="gnum"><span><b id="gRaised">$0</b> raised</span><span>Goal <b id="gGoal">$500</b></span></div>
  <div class="tips" id="gifts"><button type="button" class="tip on" data-g="0">No thanks</button><button type="button" class="tip" data-g="5">$5</button><button type="button" class="tip" data-g="15">$15</button><button type="button" class="tip" data-g="custom">Other</button></div>
  <label class="tipc" id="giftC" hidden>Gift $<input id="giftIn" type="number" min="0" max="500" step="1" inputmode="decimal"></label>
   <p class="gthanks" id="gThanks" aria-live="polite"></p>
- <p class="gnote">100% of your gift goes to Paws Fur Recovery. Thank you! 💕</p>
+ <p class="gnote">100% of your gift goes to local nonprofit rescues. Thank you!</p>
 </div>
 
 <p id="payStep" hidden style="margin:4px 4px 10px"><span class="step" id="payStepNo">Step 2</span> <b>Pick how to pay</b></p>
@@ -193,7 +193,7 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#1f6fa5;padding-top:12px}
     const an=sp.animate([{transform:`translate(${sx}px,${sy}px) scale(.4)`,opacity:1},{transform:`translate(${mx}px,${my}px) scale(1.15) rotate(${Math.random()*60-30}deg)`,opacity:1,offset:.45},{transform:`translate(${ex}px,${ty}px) scale(.5)`,opacity:.9}],{duration:d,delay:i*35,easing:"cubic-bezier(.3,.6,.4,1)",fill:"both"});
     an.onfinish=()=>sp.remove()}
    setTimeout(()=>{bar.classList.remove("glow");void bar.offsetWidth;bar.classList.add("glow")},700)};
-  const cheer=el=>{fly($("giveBox"),el,document.querySelector("#giveBox .gbar"));$("gThanks").textContent="Thank you! A rescue pup just did a happy dance! 🐶💖"};
+  const cheer=el=>{fly($("giveBox"),el,document.querySelector("#giveBox .gbar"));$("gThanks").textContent="Thank you! A rescue pup just did a happy dance!"};
   // rescue gift
   if(!PAID){$("giveBox").hidden=false;
    if(DEP)$("payStepNo").hidden=true;
@@ -201,7 +201,7 @@ tr.tot td{border:0;font:700 20px Fredoka;color:#1f6fa5;padding-top:12px}
    $("gifts").querySelectorAll(".tip").forEach(b=>b.onclick=()=>{$("gifts").querySelectorAll(".tip").forEach(x=>x.classList.toggle("on",x===b));
     if(b.dataset.g==="custom"){$("giftC").hidden=false;setG($("giftIn").value);$("giftIn").focus()}else{$("giftC").hidden=true;setG(b.dataset.g);if(GIFT)cheer(b)}upd();if(!GIFT)$("gThanks").textContent=""});
    let gt;$("giftIn").addEventListener("input",()=>{setG($("giftIn").value);upd();clearTimeout(gt);gt=setTimeout(()=>{if(GIFT)cheer($("giftIn"))},500)});
-   fetch("rescue.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{RAISED=Math.max(0,Number(d.raised)||0);GOAL=Math.max(1,Number(d.goal)||500);$("gGoal").textContent="$"+GOAL.toLocaleString("en-US");upd()}).catch(()=>{});
+   fetch("/.netlify/functions/give",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch("/rescue.json",{cache:"no-store"}).then(r=>r.json())).then(d=>{RAISED=Math.max(0,Number(d.raised)||0);GOAL=Math.max(1,Number(d.goal)||500);$("gGoal").textContent="$"+GOAL.toLocaleString("en-US");upd()}).catch(()=>{});
   }
  }else{
   pick($("tips2"),p=>{pct=+p});$("cAmt").addEventListener("input",upd);
@@ -265,7 +265,7 @@ html.holiday .inv,html.holiday .card.white{background:linear-gradient(#fff,#fff)
 .hlights b{position:absolute;top:24px;width:2px;background:#2d1a0d}
 .hlights b::after{content:"";position:absolute;left:-8px;bottom:-16px;width:18px;height:18px;border-radius:50%;background:var(--orn);box-shadow:inset -4px -4px 0 rgba(0,0,0,.15),inset 3px 3px 0 rgba(255,255,255,.45)}
 .hlights b::before{content:"";position:absolute;left:-3px;bottom:0;width:8px;height:5px;border-radius:2px;background:#c9a15a}
-.hlights{height:62px}
+.hlights{height:74px}
 .hpill{position:relative;display:inline-block;margin:10px auto 2px;padding:5px 16px 5px 26px;background:#e5832d;color:#fff4e6;font:700 16px Fredoka,Nunito,sans-serif;border:2px dashed #fff4e6;border-radius:6px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);box-shadow:0 3px 0 #b8611a}
 .hpill::before{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#fff4e6}
 .brandfoot{position:relative}

@@ -1,4 +1,4 @@
-// Donation page (give.html) for Paws Fur Recovery.
+// Donation page (give.html) for local nonprofit rescues.
 // GET  /.netlify/functions/give            -> { raised, goal } counted from real gifts
 // POST /.netlify/functions/give?amount=15  -> { url } Stripe Checkout for that gift
 // Uses the same STRIPE_SECRET_KEY as checkout.mjs.
@@ -70,18 +70,18 @@ export default async (req) => {
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "usd",
     "line_items[0][price_data][unit_amount]": cents,
-    "line_items[0][price_data][product_data][name]": es ? "Regalo para Paws Fur Recovery 🐶💖" : "Gift for Paws Fur Recovery 🐶💖",
+    "line_items[0][price_data][product_data][name]": es ? "Regalo para rescates locales" : "Gift for local nonprofit rescues",
     "custom_text[submit][message]": es
-      ? "Oh Wau, Patitas! junta los regalos y los dona a Paws Fur Recovery a fin de año 💖🐾"
-      : "Oh Wau, Patitas! collects the gifts and donates them to Paws Fur Recovery at the end of the year 💖🐾",
+      ? "Oh Wau, Patitas! junta los regalos y los dona a rescates locales sin fines de lucro a fin de año 💖🐾"
+      : "Oh Wau, Patitas! collects the gifts and donates them to local nonprofit rescues at the end of the year 💖🐾",
     success_url: `${site}/give.html?thanks=1${es ? "&lang=es" : ""}`,
     cancel_url: `${site}/give.html${es ? "?lang=es" : ""}`,
     "metadata[kind]": "rescue-gift",
-    "metadata[rescue]": "Paws Fur Recovery",
+    "metadata[rescue]": "Local nonprofit rescues",
     "metadata[source]": "give-page",
-    "payment_intent_data[description]": "Rescue gift for Paws Fur Recovery (via Oh Wau, Patitas!)",
+    "payment_intent_data[description]": "Rescue gift for local nonprofit rescues (via Oh Wau, Patitas!)",
     "payment_intent_data[metadata][kind]": "rescue-gift",
-    "payment_intent_data[metadata][rescue]": "Paws Fur Recovery",
+    "payment_intent_data[metadata][rescue]": "Local nonprofit rescues",
     "payment_intent_data[metadata][source]": "give-page",
   });
   const r = await fetch("https://api.stripe.com/v1/checkout/sessions", { method: "POST", headers: { ...auth, "Content-Type": "application/x-www-form-urlencoded" }, body: form });
